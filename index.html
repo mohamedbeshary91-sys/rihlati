@@ -163,6 +163,7 @@ h2.c-rev { color: #92400e; }
                 <button class="btn btn-primary" id="btnMemorized">حفظتُها</button>
                 <button class="btn btn-soft" id="btnHalf" style="display:none">حفظتُ النصف الأول</button>
                 <button class="btn btn-soft" id="btnMastered">متقنة</button>
+                <button class="btn btn-soft" id="btnWeak">☆ علّم كموضع ضعف</button>
                 <button class="btn btn-soft" id="btnResetPage">إعادة ضبط</button>
                 <button class="btn btn-soft" id="btnTestThis">اختبر نفسك</button>
             </div>
@@ -527,6 +528,8 @@ h2.c-rev { color: #92400e; }
     function fmtPage(p) { return 'صفحة ' + p + ' - سورة ' + surahOf(p)[1] + ' - الجزء ' + juzOf(p); }
 
     var RAMADAN_1448 = '2027-02-08';
+    function juzEndPage(n) { if (n <= 0) return 0; if (n >= 30) return KH_TOTAL; return KH_JUZZ[n] - 1; }
+    function goalDateStr() { return settings.goalDate || RAMADAN_1448; }
     function dailyPacePages() {
         if (settings.unit === 'rub3') return 2.6;
         if (settings.unit === 'hizb') return 10.1;
@@ -537,27 +540,34 @@ h2.c-rev { color: #92400e; }
         var box = el('goalCard');
         if (!box) return;
         var t = todayStr();
-        var daysLeft = Math.floor((new Date(RAMADAN_1448 + 'T00:00:00') - new Date(t + 'T00:00:00')) / 86400000);
+        var gd = goalDateStr();
+        var isRamadan = gd === RAMADAN_1448;
+        var daysLeft = Math.floor((new Date(gd + 'T00:00:00') - new Date(t + 'T00:00:00')) / 86400000);
         var remaining = 0;
         for (var p = settings.start; p <= KH_TOTAL; p++) { var r = pages[String(p)]; if (!r || r.st === undefined) remaining++; }
+        var html = '<h2>هدفك: ختمة بالحفظ والإتقان 🌙</h2>';
         if (!remaining) {
-            box.innerHTML = '<h2>هدفك: ختمة قبل رمضان</h2><div>ما شاء الله، أتممت كل الصفحات في خطتك. رمضان يبدأ بعد ' + daysLeft + ' يومًا بإذن الله — واصل المراجعة لتثبيت الحفظ.</div><div class="muted">موعد رمضان تقريبي حسب تقويم أم القرى، والتحديد الرسمي بالرؤية.</div>';
-            return;
-        }
-        var pace = dailyPacePages();
-        var need = Math.ceil(remaining / Math.max(1, daysLeft));
-        var daysNeeded = Math.ceil(remaining / pace);
-        var fin = addDays(t, daysNeeded);
-        var onTrack = daysNeeded <= daysLeft;
-        var html = '<h2>هدفك: ختمة قبل رمضان 🌙</h2>';
-        html += '<div>رمضان يبدأ ' + RAMADAN_1448 + ' تقريبًا — متبقٍ <b>' + daysLeft + '</b> يومًا، ومتبقٍ لك <b>' + remaining + '</b> صفحة حفظًا جديدًا.</div>';
-        if (onTrack) {
-            html += '<div style="color:#0a5c33;font-weight:700">ماشي كويس: على وتيرتك الحالية تُتم الختمة حوالي ' + fin + '، قبل رمضان بإذن الله.</div>';
+            html += '<div>ما شاء الله، أتممت كل الصفحات في خطتك. واصل المراجعة لتثبيت الحفظ.</div>';
         } else {
-            html += '<div class="due-late" style="font-weight:700;font-size:0.94rem">على وتيرتك الحالية تُتم حوالي ' + fin + '، بعد بداية رمضان.</div>' +
-                '<div>لتُتم قبل رمضان: تحتاج حوالي <b>' + need + '</b> صفحة جديدة كل يوم.</div>';
+            var pace = dailyPacePages();
+            var daysNeeded = Math.ceil(remaining / pace);
+            var fin = addDays(t, daysNeeded);
+            var onTrack = daysNeeded <= daysLeft;
+            html += '<div>' + (isRamadan ? 'رمضان يبدأ ' + gd + ' تقريبًا — ' : 'تاريخ هدفك ' + gd + ' — ') + 'متبقٍ <b>' + daysLeft + '</b> يومًا، ومتبقٍ لك <b>' + remaining + '</b> صفحة حفظًا جديدًا.</div>';
+            if (onTrack) {
+                html += '<div style="color:#0a5c33;font-weight:700">ماشي كويس: على وتيرتك الحالية تُتم الختمة حوالي ' + fin + (isRamadan ? '، قبل رمضان بإذن الله.' : '، قبل هدفك بإذن الله.') + '</div>';
+            } else {
+                html += '<div style="color:#92400e;font-weight:700">على وتيرتك الحالية تُتم حوالي ' + fin + '، بعد التاريخ الذي حددته. إن أردت اللحاق: حوالي <b>' + Math.ceil(remaining / Math.max(1, daysLeft)) + '</b> صفحة جديدة كل يوم — وأنت أدرى بمقدورك، نظّمها على مزاجك.</div>';
+            }
         }
-        html += '<div class="muted">موعد رمضان تقريبي حسب تقويم أم القرى (الإثنين 8 فبراير 2027)، والتحديد الرسمي يكون بالرؤية.</div>';
+        html += '<div class="row" style="margin-top:4px"><span>ختمتُ حتى الآن</span>' +
+            '<input type="number" id="goalJuz" min="0" max="30" placeholder="0" style="width:64px"><span>جزءًا كاملاً</span>' +
+            '<button class="btn btn-primary btn-small" data-goaljuz="1">سجّل</button></div>' +
+            '<div class="row"><span class="muted">ولمزيد من الدقة: وصولاً إلى صفحة</span>' +
+            '<input type="number" id="goalJuzPage" min="1" max="604" placeholder="اختياري" style="width:86px"></div>' +
+            '<div class="muted">تُسجَّل تلك الصفحات كمحفوظ قديم وتبدأ مراجعتها، ويمكنك توزيعها ببطاقة الاستدراك. ولتسجيل نطاق آخر غير متصل بالبداية استخدم «تسجيل محفوظ سابق» بالأسفل.</div>' +
+            '<div class="row"><span>تاريخ الهدف:</span><input type="date" id="goalDate" value="' + gd + '"></div>' +
+            '<div class="muted">الافتراضي: أول رمضان 1448 (الإثنين 8 فبراير 2027 حسب تقويم أم القرى)، والتحديد الرسمي يكون بالرؤية. غيّر التاريخ كما يناسبك.</div>';
         box.innerHTML = html;
     }
     function renderSummary() {
@@ -603,7 +613,7 @@ h2.c-rev { color: #92400e; }
         }
         Object.keys(pages).forEach(function (k) {
             var r = pages[k];
-            if (r && r.due && r.due < t && (r.st || 0) >= 0 && (r.st || 0) < maxStage(r.cat || 'n')) out.push(+k);
+            if (r && r.due && r.due <= t && (r.st || 0) >= 0 && (r.st || 0) < maxStage(r.cat || 'n')) out.push(+k);
         });
         return out.sort(function (a, b) { var da = pages[String(a)].due, db = pages[String(b)].due; return da < db ? -1 : da > db ? 1 : a - b; });
     }
@@ -651,11 +661,13 @@ h2.c-rev { color: #92400e; }
         var cbx = el('catchupBox');
         if (cbx) {
             var od = overduePages();
-            if (!od.length) {
+            if (od.length <= 5) {
                 cbx.innerHTML = '';
             } else {
+                var lateN = od.filter(function (p) { var r = pages[String(p)]; return r.due && r.due < todayStr(); }).length;
+                var what = lateN > 0 ? (od.length + ' مراجعة متراكمة، منها ' + lateN + ' متأخرة') : (od.length + ' مراجعة مستحقة اليوم');
                 cbx.innerHTML = '<div class="card" style="border-color:#f0d9ae;background:#fdf6e3"><h2 style="color:#92400e">الاستدراك</h2>' +
-                    '<div>عندك ' + od.length + ' مراجعة متأخرة. وزّعها على الأيام الجاية لتظل الخطة منتظمة:</div>' +
+                    '<div>عندك ' + what + '. وزّعها على الأيام الجاية لتظل الخطة منتظمة:</div>' +
                     '<div class="row">' +
                     '<button class="btn btn-small" data-catchup="1">كلها اليوم</button>' +
                     '<button class="btn btn-small" data-catchup="2">على يومين</button>' +
@@ -676,7 +688,8 @@ h2.c-rev { color: #92400e; }
                 if (settings.review === 'weekly') late = d.near ? '<div class="pi-sub">مراجعة يومية</div>' : '<div class="due-late">مراجعة بعيدة</div>';
                 else late = d.due < todayStr() ? '<div class="due-late">مستحقة منذ ' + d.due + '</div>' : '<div class="pi-sub">مستحقة اليوم</div>';
                 var isOld = pages[String(d.p)] && pages[String(d.p)].cat === 'o';
-                return '<div class="planitem ' + (isOld ? 'old' : 'rev') + '"><div><div class="pi-name">' + fmtPage(d.p) + '</div>' + late + '</div>' +
+                var weakB = (pages[String(d.p)] && pages[String(d.p)].weak) ? ' <span class="badge b-r">ضعف</span>' : '';
+                return '<div class="planitem ' + (isOld ? 'old' : 'rev') + '"><div><div class="pi-name">' + fmtPage(d.p) + weakB + '</div>' + late + '</div>' +
                     '<button class="btn btn-primary btn-small" data-test="' + d.p + '">اختبر نفسك</button></div>';
             }
             var out = '';
@@ -700,6 +713,12 @@ h2.c-rev { color: #92400e; }
         el('surahSel').value = String(surahOf(curPage)[0]);
         var hb = el('btnHalf');
         if (hb) hb.style.display = (settings.dailyNew === 0.5 && (!pages[String(curPage)] || pages[String(curPage)].st === -0.5)) ? '' : 'none';
+        var wb = el('btnWeak');
+        if (wb) {
+            var wr = pages[String(curPage)];
+            wb.textContent = (wr && wr.weak) ? '⭐ موضع ضعف' : '☆ علّم كموضع ضعف';
+            wb.className = (wr && wr.weak) ? 'btn btn-primary' : 'btn btn-soft';
+        }
         if (curPage < KH_TOTAL) { var pre = new Image(); pre.src = khUrl(curPage + 1); }
     }
 
@@ -866,6 +885,18 @@ h2.c-rev { color: #92400e; }
     document.addEventListener('click', function (ev) {
         var t = ev.target;
         if (!t || !t.getAttribute) return;
+        if (t.getAttribute('data-goaljuz')) {
+            var jn = parseInt(el('goalJuz').value, 10) || 0;
+            var jp = parseInt(el('goalJuzPage').value, 10) || 0;
+            if (jn < 0) jn = 0; if (jn > 30) jn = 30;
+            var endP = juzEndPage(jn);
+            if (jp >= 1 && jp <= KH_TOTAL && jp > endP) endP = jp;
+            if (!endP) { alert('اكتب عدد الأجزاء التي ختمتها، أو صفحة وصلت إليها'); return; }
+            var added = recordRange(1, endP, 'o');
+            alert(added ? ('سُجّلت ' + added + ' صفحة كمحفوظ قديم. ستظهر في مراجعتك، ويمكنك توزيعها ببطاقة الاستدراك.') : 'هذه الصفحات مسجلة من قبل.');
+            render();
+            return;
+        }
         var cu = t.getAttribute('data-catchup');
         if (cu) {
             catchup(parseInt(cu, 10));
@@ -925,6 +956,20 @@ h2.c-rev { color: #92400e; }
         saveSettings(); render();
     });
     el('setUnit').addEventListener('change', function () { settings.unit = el('setUnit').value; saveSettings(); render(); });
+    document.addEventListener('change', function (ev) {
+        var t = ev.target;
+        if (t && t.id === 'goalDate') {
+            settings.goalDate = t.value || '2027-02-08';
+            saveSettings(); render();
+        }
+    });
+    el('btnWeak').addEventListener('click', function () {
+        var k = String(curPage);
+        var r = pages[k];
+        if (!r) { alert('سجّل الصفحة كمحفوظة أولًا (زر «حفظتُها»)، ثم علّمها كموضع ضعف.'); return; }
+        r.weak = !r.weak;
+        savePages(); renderMushaf();
+    });
     el('setReview').addEventListener('change', function () { settings.review = el('setReview').value; saveSettings(); render(); });
     el('setReveal').addEventListener('change', function () { settings.reveal = el('setReveal').value; saveSettings(); render(); });
     el('setFontSize').addEventListener('change', function () { settings.fontSize = el('setFontSize').value; saveSettings(); applyTypography(); });
