@@ -1,0 +1,15 @@
+{
+    "name": "رحلتي مع القرآن العظيم",
+    "short_name": "رحلتي مع القرآن",
+    "description": "حفظ القرآن الكريم ومراجعته حتى الإتقان",
+    "start_url": "./",
+    "scope": "./",
+    "display": "standalone",
+    "dir": "rtl",
+    "lang": "ar",
+    "background_color": "#f5f0e1",
+    "theme_color": "#4b5527",
+    "icons": [
+        { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+    ]
+}
