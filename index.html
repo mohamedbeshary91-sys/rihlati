@@ -20,7 +20,7 @@ body {
     -webkit-text-size-adjust: 100%;
 }
 .wrap { max-width: 560px; margin: 0 auto; padding: 20px 16px 120px; display: flex; flex-direction: column; gap: 16px; }
-.hero { background: linear-gradient(135deg, #6d28d9, #8b5cf6); border-radius: 16px; padding: 12px 16px; text-align: center; color: #f5f0e1; display: flex; flex-direction: column; gap: 3px; align-items: center; }
+.hero { background: linear-gradient(135deg, #17255c, #1e3a8a); border-radius: 16px; padding: 12px 16px; text-align: center; color: #f5f0e1; display: flex; flex-direction: column; gap: 3px; align-items: center; }
 .hero h1 { margin: 0; font-size: 1.18rem; font-weight: 700; color: #fdfbf3; }
 .hero .hijri { font-size: 0.82rem; opacity: .9; }
 .hero .verse { font-size: 0.88rem; color: #f2d98c; font-weight: 700; }
@@ -412,7 +412,7 @@ h2.c-salah { color: #6d28d9; }
 (function () {
     'use strict';
     var KH_TOTAL = 604;
-    var APP_VERSION = '18';
+    var APP_VERSION = '19';
     var PAGE_CACHE = 'mo3tani-pages-v1';
     var KH_IMG = 'https://cdn.jsdelivr.net/gh/tarekeldeeb/madina_images@w1024/w1024_page';
     var KH_SURAHS = [[1, "الفاتحة", 1], [2, "البقرة", 2], [3, "آل عمران", 50], [4, "النساء", 77], [5, "المائدة", 106], [6, "الأنعام", 128], [7, "الأعراف", 151], [8, "الأنفال", 177], [9, "التوبة", 187], [10, "يونس", 208], [11, "هود", 221], [12, "يوسف", 235], [13, "الرعد", 249], [14, "ابراهيم", 255], [15, "الحجر", 262], [16, "النحل", 267], [17, "الإسراء", 282], [18, "الكهف", 293], [19, "مريم", 305], [20, "طه", 312], [21, "الأنبياء", 322], [22, "الحج", 332], [23, "المؤمنون", 342], [24, "النور", 350], [25, "الفرقان", 359], [26, "الشعراء", 367], [27, "النمل", 377], [28, "القصص", 385], [29, "العنكبوت", 396], [30, "الروم", 404], [31, "لقمان", 411], [32, "السجدة", 415], [33, "الأحزاب", 418], [34, "سبإ", 428], [35, "فاطر", 434], [36, "يس", 440], [37, "الصافات", 446], [38, "ص", 453], [39, "الزمر", 458], [40, "غافر", 467], [41, "فصلت", 477], [42, "الشورى", 483], [43, "الزخرف", 489], [44, "الدخان", 496], [45, "الجاثية", 499], [46, "الأحقاف", 502], [47, "محمد", 507], [48, "الفتح", 511], [49, "الحجرات", 515], [50, "ق", 518], [51, "الذاريات", 520], [52, "الطور", 523], [53, "النجم", 526], [54, "القمر", 528], [55, "الرحمن", 531], [56, "الواقعة", 534], [57, "الحديد", 537], [58, "المجادلة", 542], [59, "الحشر", 545], [60, "الممتحنة", 549], [61, "الصف", 551], [62, "الجمعة", 553], [63, "المنافقون", 554], [64, "التغابن", 556], [65, "الطلاق", 558], [66, "التحريم", 560], [67, "الملك", 562], [68, "القلم", 564], [69, "الحاقة", 566], [70, "المعارج", 568], [71, "نوح", 570], [72, "الجن", 572], [73, "المزمل", 574], [74, "المدثر", 575], [75, "القيامة", 577], [76, "الانسان", 578], [77, "المرسلات", 580], [78, "النبإ", 582], [79, "النازعات", 583], [80, "عبس", 585], [81, "التكوير", 586], [82, "الإنفطار", 587], [83, "المطففين", 587], [84, "الإنشقاق", 589], [85, "البروج", 590], [86, "الطارق", 591], [87, "الأعلى", 591], [88, "الغاشية", 592], [89, "الفجر", 593], [90, "البلد", 594], [91, "الشمس", 595], [92, "الليل", 595], [93, "الضحى", 596], [94, "الشرح", 596], [95, "التين", 597], [96, "العلق", 597], [97, "القدر", 598], [98, "البينة", 598], [99, "الزلزلة", 599], [100, "العاديات", 599], [101, "القارعة", 600], [102, "التكاثر", 600], [103, "العصر", 601], [104, "الهمزة", 601], [105, "الفيل", 601], [106, "قريش", 602], [107, "الماعون", 602], [108, "الكوثر", 602], [109, "الكافرون", 603], [110, "النصر", 603], [111, "المسد", 603], [112, "الإخلاص", 604], [113, "الفلق", 604], [114, "الناس", 604]];
@@ -660,28 +660,48 @@ h2.c-salah { color: #6d28d9; }
         var dn = settings.dailyNew === 'custom' ? (settings.dailyNewN || 3) : settings.dailyNew;
         return dn || 1;
     }
+    function goalEndPage() {
+        var t = settings.goalType || 'full';
+        if (t === 'juz') { var n = parseInt(settings.goalN, 10) || 1; if (n < 1) n = 1; if (n > 30) n = 30; return juzEndPage(n); }
+        if (t === 'pages') { var m = parseInt(settings.goalN, 10) || 1; if (m < 1) m = 1; if (m > KH_TOTAL) m = KH_TOTAL; return m; }
+        return KH_TOTAL;
+    }
+    function goalTitle() {
+        var t = settings.goalType || 'full';
+        if (t === 'juz') { var n = parseInt(settings.goalN, 10) || 1; return 'حفظ ' + (n === 1 ? 'جزء واحد' : n === 2 ? 'جزأين' : n <= 10 ? n + ' أجزاء' : n + ' جزءًا'); }
+        if (t === 'pages') return 'حفظ ' + (parseInt(settings.goalN, 10) || 1) + ' صفحة';
+        return 'ختمة كاملة بالحفظ والإتقان 🌙';
+    }
+    function goalDeadlineDate() {
+        var d = settings.goalDeadline || (settings.goalDate ? 'date' : 'ramadan');
+        if (d === 'none') return '';
+        if (d === 'date' && settings.goalDate) return settings.goalDate;
+        return RAMADAN_1448;
+    }
     function renderGoal() {
         var box = el('goalCard');
         if (!box) return;
         var t = todayStr();
-        var gd = goalDateStr();
-        var isRamadan = gd === RAMADAN_1448;
-        var daysLeft = Math.floor((new Date(gd + 'T00:00:00') - new Date(t + 'T00:00:00')) / 86400000);
-        var remaining = 0;
-        for (var p = settings.start; p <= KH_TOTAL; p++) { var r = pages[String(p)]; if (!r || r.st === undefined) remaining++; }
-        var html = '<h2>هدفك: ختمة بالحفظ والإتقان 🌙</h2>';
-        if (!remaining) {
-            html += '<div style="font-weight:800;color:#0a5c33">ما شاء الله، أتممت كل صفحات خطتك ✓</div>';
-        } else {
-            var pace = dailyPacePages();
-            var daysNeeded = Math.ceil(remaining / pace);
-            var fin = addDays(t, daysNeeded);
-            var onTrack = daysNeeded <= daysLeft;
-            html += '<div style="font-weight:800">باقي على الختمة <b>' + remaining + '</b> صفحة • متبقٍ <b>' + daysLeft + '</b> يومًا</div>';
-            if (onTrack) html += '<div style="color:#0a5c33;font-weight:700">تحفظ يوميًا ' + pace + ' — تُتم حوالي ' + fin + ' ✓</div>';
-            else html += '<div style="color:#92400e;font-weight:700">لتلحق بتاريخك: حوالي <b>' + Math.ceil(remaining / Math.max(1, daysLeft)) + '</b> صفحة يوميًا</div>';
-        }
+        var gEnd = goalEndPage();
         var pref = memorizedPrefix();
+        var remaining = Math.max(0, gEnd - Math.min(pref, gEnd));
+        var dl = goalDeadlineDate();
+        var html = '<h2>هدفك: ' + goalTitle() + '</h2>';
+        if (!remaining) {
+            html += '<div style="font-weight:800;color:#0a5c33">ما شاء الله، وصلت لهدفك ✓ 🎉 تقدر تحط هدفًا جديدًا من الأسفل.</div>';
+        } else {
+            html += '<div style="font-weight:800">باقي على هدفك <b>' + remaining + '</b> صفحة (الهدف ' + gEnd + ' صفحة)</div>';
+            if (dl) {
+                var daysLeft = Math.floor((new Date(dl + 'T00:00:00') - new Date(t + 'T00:00:00')) / 86400000);
+                var pace = dailyPacePages();
+                var daysNeeded = Math.ceil(remaining / pace);
+                var onTrack = daysNeeded <= daysLeft;
+                if (onTrack) html += '<div style="color:#0a5c33;font-weight:700">متبقٍ ' + daysLeft + ' يومًا — تحفظ يوميًا ' + pace + ' ✓</div>';
+                else html += '<div style="color:#92400e;font-weight:700">لتلحق بتاريخك: حوالي <b>' + Math.ceil(remaining / Math.max(1, daysLeft)) + '</b> صفحة يوميًا</div>';
+            } else {
+                html += '<div style="color:#0a5c33;font-weight:700">بدون موعد نهائي — على راحتك، بكيفك ومزاجك 🌿</div>';
+            }
+        }
         var prefTxt = pref ? ('حتى صفحة ' + pref + ' — الجزء ' + juzOf(pref) + (pref === juzEndPage(juzOf(pref)) ? ' مكتملاً' : '')) : 'لا شيء بعد';
         html += '<div style="background:#d9efe7;border-radius:10px;padding:8px 10px">مسجَّل الآن: <b>' + prefTxt + '</b></div>';
         html += '<div class="row" style="margin-top:4px"><span>ختمتُ حتى الآن</span>' +
@@ -689,9 +709,21 @@ h2.c-salah { color: #6d28d9; }
             '<button class="btn btn-primary btn-small" data-goaljuz="1">سجّل</button></div>' +
             '<div class="row"><span class="muted">أو حتى صفحة</span>' +
             '<input type="number" id="goalJuzPage" min="1" max="604" placeholder="اختياري" style="width:86px"></div>' +
-            '<div class="muted">تُسجَّل كمحفوظ قديم وتبدأ مراجعتها. لنطاق غير متصل: «تسجيل محفوظ سابق» بالأسفل.</div>' +
-            '<div class="row"><span>تاريخ الهدف:</span><input type="date" id="goalDate" value="' + gd + '"> <button class="btn btn-small" data-goaldate-reset="1">رجّع الافتراضي</button></div>' +
-            '<div class="muted" style="font-size:12px">الافتراضي أول رمضان 1448 تقديريًا (أم القرى)، والرسمي بالرؤية.</div>';
+            '<div class="muted">تُسجَّل كمحفوظ قديم وتبدأ مراجعتها. لنطاق غير متصل: «تسجيل محفوظ سابق» بالأسفل.</div>';
+        var gt = settings.goalType || 'full';
+        var gdl = settings.goalDeadline || (settings.goalDate ? 'date' : 'ramadan');
+        html += '<div style="border-top:1px dashed #c9c19c;margin-top:2px"></div>' +
+            '<div class="row"><span>هدفي:</span><select id="goalType">' +
+            '<option value="full"' + (gt === 'full' ? ' selected' : '') + '>ختمة كاملة</option>' +
+            '<option value="juz"' + (gt === 'juz' ? ' selected' : '') + '>عدد أجزاء</option>' +
+            '<option value="pages"' + (gt === 'pages' ? ' selected' : '') + '>عدد صفحات</option></select>' +
+            '<input type="number" id="goalN" min="1" max="604" value="' + (parseInt(settings.goalN, 10) || 5) + '" style="width:70px;' + (gt === 'full' ? 'display:none' : '') + '"></div>' +
+            '<div class="row"><span>الموعد:</span><select id="goalDl">' +
+            '<option value="none"' + (gdl === 'none' ? ' selected' : '') + '>بدون موعد — على راحتي</option>' +
+            '<option value="ramadan"' + (gdl === 'ramadan' ? ' selected' : '') + '>أول رمضان 1448</option>' +
+            '<option value="date"' + (gdl === 'date' ? ' selected' : '') + '>تاريخ أحدده</option></select>' +
+            '<input type="date" id="goalDate" value="' + (settings.goalDate || RAMADAN_1448) + '" style="' + (gdl === 'date' ? '' : 'display:none') + '"></div>' +
+            '<div class="muted" style="font-size:12px">عدد الأجزاء أو الصفحات يُحسب من بداية المصحف. أول رمضان 1448 تقديريًا (أم القرى)، والرسمي بالرؤية.</div>';
         box.innerHTML = html;
     }
     function applySeg() {
@@ -1261,6 +1293,9 @@ h2.c-salah { color: #6d28d9; }
             settings.goalDate = t.value || '2027-02-08';
             saveSettings(); render();
         }
+        if (t && t.id === 'goalType') { settings.goalType = t.value; saveSettings(); render(); }
+        if (t && t.id === 'goalN') { var gn = parseInt(t.value, 10) || 1; if (gn < 1) gn = 1; if (gn > 604) gn = 604; settings.goalN = gn; saveSettings(); render(); }
+        if (t && t.id === 'goalDl') { settings.goalDeadline = t.value; saveSettings(); render(); }
     });
     el('btnWeak').addEventListener('click', function () {
         var k = String(curPage);
