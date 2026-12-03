@@ -105,6 +105,7 @@ h2.c-rev { color: #92400e; }
             <div class="bar"><i id="stBar" style="width:0%"></i></div>
             <div class="muted" id="stLine"></div>
         </div>
+        <div class="card" id="goalCard" style="border-color:#bfe6cf;background:#eef8f1"></div>
         <div class="card">
             <details>
                 <summary>تسجيل محفوظ سابق</summary>
@@ -525,6 +526,40 @@ h2.c-rev { color: #92400e; }
 
     function fmtPage(p) { return 'صفحة ' + p + ' - سورة ' + surahOf(p)[1] + ' - الجزء ' + juzOf(p); }
 
+    var RAMADAN_1448 = '2027-02-08';
+    function dailyPacePages() {
+        if (settings.unit === 'rub3') return 2.6;
+        if (settings.unit === 'hizb') return 10.1;
+        var dn = settings.dailyNew === 'custom' ? (settings.dailyNewN || 3) : settings.dailyNew;
+        return dn || 1;
+    }
+    function renderGoal() {
+        var box = el('goalCard');
+        if (!box) return;
+        var t = todayStr();
+        var daysLeft = Math.floor((new Date(RAMADAN_1448 + 'T00:00:00') - new Date(t + 'T00:00:00')) / 86400000);
+        var remaining = 0;
+        for (var p = settings.start; p <= KH_TOTAL; p++) { var r = pages[String(p)]; if (!r || r.st === undefined) remaining++; }
+        if (!remaining) {
+            box.innerHTML = '<h2>هدفك: ختمة قبل رمضان</h2><div>ما شاء الله، أتممت كل الصفحات في خطتك. رمضان يبدأ بعد ' + daysLeft + ' يومًا بإذن الله — واصل المراجعة لتثبيت الحفظ.</div><div class="muted">موعد رمضان تقريبي حسب تقويم أم القرى، والتحديد الرسمي بالرؤية.</div>';
+            return;
+        }
+        var pace = dailyPacePages();
+        var need = Math.ceil(remaining / Math.max(1, daysLeft));
+        var daysNeeded = Math.ceil(remaining / pace);
+        var fin = addDays(t, daysNeeded);
+        var onTrack = daysNeeded <= daysLeft;
+        var html = '<h2>هدفك: ختمة قبل رمضان 🌙</h2>';
+        html += '<div>رمضان يبدأ ' + RAMADAN_1448 + ' تقريبًا — متبقٍ <b>' + daysLeft + '</b> يومًا، ومتبقٍ لك <b>' + remaining + '</b> صفحة حفظًا جديدًا.</div>';
+        if (onTrack) {
+            html += '<div style="color:#0a5c33;font-weight:700">ماشي كويس: على وتيرتك الحالية تُتم الختمة حوالي ' + fin + '، قبل رمضان بإذن الله.</div>';
+        } else {
+            html += '<div class="due-late" style="font-weight:700;font-size:0.94rem">على وتيرتك الحالية تُتم حوالي ' + fin + '، بعد بداية رمضان.</div>' +
+                '<div>لتُتم قبل رمضان: تحتاج حوالي <b>' + need + '</b> صفحة جديدة كل يوم.</div>';
+        }
+        html += '<div class="muted">موعد رمضان تقريبي حسب تقويم أم القرى (الإثنين 8 فبراير 2027)، والتحديد الرسمي يكون بالرؤية.</div>';
+        box.innerHTML = html;
+    }
     function renderSummary() {
         var c = counts();
         var done = c.m + c.r + c.h;
@@ -715,6 +750,7 @@ h2.c-rev { color: #92400e; }
             b.classList.toggle('on', b.getAttribute('data-view') === view);
         });
         renderSummary();
+        renderGoal();
         if (view === 'home') renderPlan();
         if (view === 'mushaf') renderMushaf();
         if (view === 'test') renderTest();
