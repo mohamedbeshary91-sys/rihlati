@@ -136,6 +136,7 @@ h2.c-rev { color: #92400e; }
             </div>
             <div id="planNew"></div>
         </div>
+        <div id="catchupBox"></div>
         <div class="card">
             <h2 class="c-rev">مراجعة اليوم</h2>
             <div id="planRev"></div>
@@ -222,6 +223,8 @@ h2.c-rev { color: #92400e; }
                 <span>وحدة الحفظ</span>
                 <select id="setUnit">
                     <option value="page">بالصفحة</option>
+                    <option value="rub3">بالربع (ربع الحزب)</option>
+                    <option value="hizb">بالحزب</option>
                     <option value="surah">بالسورة</option>
                 </select>
             </div>
@@ -345,6 +348,26 @@ h2.c-rev { color: #92400e; }
         return cur;
     }
     function juzOf(n) { var j = 1; for (var i = 0; i < KH_JUZZ.length; i++) { if (KH_JUZZ[i] <= n) j = i + 1; else break; } return j; }
+    function unitBounds(p) {
+        var j = juzOf(p);
+        var js = KH_JUZZ[j - 1];
+        var je = (j < 30 ? KH_JUZZ[j] : KH_TOTAL + 1) - 1;
+        var len = je - js + 1;
+        if (settings.unit === 'hizb') {
+            var half = Math.ceil(len / 2);
+            var h = (p - js) < half ? 1 : 2;
+            var hs = h === 1 ? js : js + half;
+            var he = h === 1 ? js + half - 1 : je;
+            return { start: hs, end: he, label: 'الحزب ' + ((j - 1) * 2 + h) + ' - النصف ' + (h === 1 ? 'الأول' : 'الثاني') + ' من الجزء ' + j };
+        }
+        var rl = len / 8;
+        var edges = [];
+        for (var k = 0; k <= 8; k++) edges.push(js + Math.round(k * rl));
+        edges[8] = je + 1;
+        var idx = 0;
+        for (var c = 0; c < 8; c++) { if (p >= edges[c] && p <= edges[c + 1] - 1) { idx = c; break; } if (p >= edges[c + 1]) idx = Math.min(7, c + 1); }
+        return { start: edges[idx], end: edges[idx + 1] - 1, label: 'ربع الحزب ' + (idx + 1) + ' من 8 - الجزء ' + j };
+    }
     function todayStr(d) {
         var dt = d || new Date();
         return dt.getFullYear() + '-' + ('0' + (dt.getMonth() + 1)).slice(-2) + '-' + ('0' + dt.getDate()).slice(-2);
@@ -429,6 +452,14 @@ h2.c-rev { color: #92400e; }
     }
     function nextNewItems() {
         var out = [];
+        if (settings.unit === 'rub3' || settings.unit === 'hizb') {
+            var first = -1;
+            for (var f = settings.start; f <= KH_TOTAL; f++) { var rf = pages[String(f)]; if (!rf || rf.st === undefined) { first = f; break; } }
+            if (first < 0) return out;
+            var ub = unitBounds(first);
+            for (var u = ub.start; u <= ub.end; u++) { var ru = pages[String(u)]; if (!ru || ru.st === undefined) out.push({ p: u, half: null }); }
+            return out;
+        }
         var dn = settings.dailyNew === 'custom' ? (settings.dailyNewN || 3) : settings.dailyNew;
         if (dn === 0.5) {
             for (var p = settings.start; p <= KH_TOTAL && out.length < 1; p++) {
@@ -524,11 +555,46 @@ h2.c-rev { color: #92400e; }
         applyTypography();
     }
 
+    function overduePages() {
+        var t = todayStr();
+        var out = [];
+        if (settings.review === 'weekly') {
+            var weekAgo = addDays(t, -7);
+            Object.keys(pages).forEach(function (k) {
+                var r = pages[k];
+                if (r && (r.st || 0) >= 0 && (r.st || 0) < maxStage(r.cat || 'n') && (!r.memAt || r.memAt < weekAgo)) out.push(+k);
+            });
+            return out.sort(function (a, b) { return a - b; });
+        }
+        Object.keys(pages).forEach(function (k) {
+            var r = pages[k];
+            if (r && r.due && r.due < t && (r.st || 0) >= 0 && (r.st || 0) < maxStage(r.cat || 'n')) out.push(+k);
+        });
+        return out.sort(function (a, b) { var da = pages[String(a)].due, db = pages[String(b)].due; return da < db ? -1 : da > db ? 1 : a - b; });
+    }
+    function catchup(days) {
+        var od = overduePages();
+        if (!od.length) return 0;
+        var t = todayStr();
+        od.forEach(function (p, i) {
+            var dayIdx = Math.floor(i * days / od.length);
+            var r = pages[String(p)];
+            if (settings.review === 'weekly') r.memAt = addDays(t, -(days - 1 - dayIdx));
+            r.due = addDays(t, dayIdx);
+        });
+        savePages();
+        return od.length;
+    }
     function renderPlan() {
         var box = el('planNew');
         var nn = nextNewItems();
         if (!nn.length) {
             box.innerHTML = '<div class="empty">ما شاء الله، أتممت كل الصفحات من بداية خطتك.</div>';
+        } else if (settings.unit === 'rub3' || settings.unit === 'hizb') {
+            var ub = unitBounds(nn[0].p);
+            box.innerHTML = '<div class="planitem newi"><div><div class="pi-name">' + ub.label + '</div><div class="pi-sub">ورد اليوم: من صفحة ' + nn[0].p + ' إلى صفحة ' + nn[nn.length - 1].p + ' (' + nn.length + ' صفحة)</div></div>' +
+                '<button class="btn btn-primary btn-small" data-open="' + nn[0].p + '">ابدأ الحفظ</button></div>' +
+                '<div class="muted">حدود الربع والحزب مقرّبة على حدود الصفحات، فقد تزيد أو تنقص آية يسيرة عن علامة المصحف.</div>';
         } else if (settings.unit === 'surah') {
             var first = nn[0].p;
             var s = surahOf(first);
@@ -546,6 +612,22 @@ h2.c-rev { color: #92400e; }
                 return '<div class="planitem newi"><div><div class="pi-name">' + fmtPage(it.p) + '</div><div class="pi-sub">' + sub + '</div></div>' +
                     '<button class="btn btn-primary btn-small" data-open="' + it.p + '">ابدأ الحفظ</button></div>';
             }).join('');
+        }
+        var cbx = el('catchupBox');
+        if (cbx) {
+            var od = overduePages();
+            if (!od.length) {
+                cbx.innerHTML = '';
+            } else {
+                cbx.innerHTML = '<div class="card" style="border-color:#f0d9ae;background:#fdf6e3"><h2 style="color:#92400e">الاستدراك</h2>' +
+                    '<div>عندك ' + od.length + ' مراجعة متأخرة. وزّعها على الأيام الجاية لتظل الخطة منتظمة:</div>' +
+                    '<div class="row">' +
+                    '<button class="btn btn-small" data-catchup="1">كلها اليوم</button>' +
+                    '<button class="btn btn-small" data-catchup="2">على يومين</button>' +
+                    '<button class="btn btn-small" data-catchup="3">على ٣ أيام</button>' +
+                    '<button class="btn btn-small" data-catchup="7">على أسبوع</button>' +
+                    '</div></div>';
+            }
         }
         var rb = el('planRev');
         var due = duePages();
@@ -748,6 +830,12 @@ h2.c-rev { color: #92400e; }
     document.addEventListener('click', function (ev) {
         var t = ev.target;
         if (!t || !t.getAttribute) return;
+        var cu = t.getAttribute('data-catchup');
+        if (cu) {
+            catchup(parseInt(cu, 10));
+            render();
+            return;
+        }
         var key = t.getAttribute('data-gap-key');
         if (!key) return;
         var v = parseInt(t.getAttribute('data-gap-val'), 10);
