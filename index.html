@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>رحلتي مع القرآن العظيم</title>
-<meta name="theme-color" content="#4b5527">
+<meta name="theme-color" content="#14532d">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <style>
 * { box-sizing: border-box; }
 html, body { margin: 0; min-height: 100%; }
 body {
-    background: #f5f0e1;
+    background: #f7f2e4;
     color: #33301f;
     font-family: "Segoe UI", "Cairo", Tahoma, Arial, sans-serif;
     font-size: 17px;
@@ -19,16 +19,16 @@ body {
     -webkit-text-size-adjust: 100%;
 }
 .wrap { max-width: 560px; margin: 0 auto; padding: 20px 16px 120px; display: flex; flex-direction: column; gap: 16px; }
-.hero { background: #4b5527; border-radius: 16px; padding: 12px 16px; text-align: center; color: #f5f0e1; display: flex; flex-direction: column; gap: 3px; align-items: center; }
+.hero { background: linear-gradient(135deg, #14532d, #1d8a50); border-radius: 16px; padding: 12px 16px; text-align: center; color: #f5f0e1; display: flex; flex-direction: column; gap: 3px; align-items: center; }
 .hero h1 { margin: 0; font-size: 20px; font-weight: 700; color: #fdfbf3; }
 .hero .hijri { font-size: 14px; opacity: .9; }
-.hero .verse { font-size: 15px; opacity: .95; }
+.hero .verse { font-size: 15px; color: #f2d98c; font-weight: 700; }
 .card { background: #fdfbf3; border: 1px solid #e3dcc4; border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
-.card h2 { margin: 0; font-size: 19px; color: #4b5527; }
+.card h2 { margin: 0; font-size: 19px; color: #0a5c33; }
 .muted { color: #7a7355; font-size: 14px; }
 .btn { appearance: none; border: 1px solid #c9c19c; background: #f3eeda; color: #33301f; border-radius: 12px; padding: 10px 14px; font-size: 16px; font-family: inherit; cursor: pointer; text-align: center; }
 .btn:active { transform: scale(.98); }
-.btn-primary { background: #4b5527; border-color: #4b5527; color: #fdfbf3; font-weight: 700; }
+.btn-primary { background: #0e7a44; border-color: #0e7a44; color: #fdfbf3; font-weight: 700; }
 .btn-soft { background: #f3eeda; }
 .btn-small { padding: 6px 10px; font-size: 14px; }
 .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
@@ -38,18 +38,18 @@ body {
 .stat b { display: block; font-size: 22px; color: #4b5527; }
 .stat span { font-size: 12px; color: #7a7355; }
 .bar { height: 10px; background: #e8e2cc; border-radius: 999px; overflow: hidden; }
-.bar i { display: block; height: 100%; background: #6a7537; border-radius: 999px; transition: width .3s; }
+.bar i { display: block; height: 100%; background: linear-gradient(90deg, #0e7a44, #d4a017); border-radius: 999px; transition: width .3s; }
 .planitem { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: #f3eeda; border: 1px solid #e3dcc4; border-radius: 12px; padding: 10px 12px; }
 .planitem .pi-name { font-weight: 700; color: #4b5527; }
 .planitem .pi-sub { font-size: 13px; color: #7a7355; }
 .badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; }
 .b-new { background: #eee8d2; color: #7a7355; }
-.b-h { background: #dbe4c0; color: #4b5527; }
-.b-r { background: #e8d9b0; color: #7c5a1e; }
-.b-m { background: #4b5527; color: #fdfbf3; }
+.b-h { background: #c8ecd6; color: #0a5c33; }
+.b-r { background: #fbdfae; color: #92400e; }
+.b-m { background: #0f766e; color: #fdfbf3; }
 .mushafbox { position: relative; background: #fff; border: 1px solid #e3dcc4; border-radius: 12px; overflow: hidden; }
 .mushafbox img { display: block; width: 100%; height: auto; }
-.cover { position: absolute; inset: 0; background: #4b5527; color: #f5f0e1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; padding: 20px; }
+.cover { position: absolute; inset: 0; background: linear-gradient(135deg, #14532d, #1d8a50); color: #f5f0e1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; padding: 20px; }
 .cover.hint { top: 15%; }
 .cover p { font-size: 18px; font-weight: 700; margin: 0; }
 .cover span { font-size: 14px; opacity: .85; }
@@ -58,19 +58,19 @@ select, input[type=file] { font-family: inherit; font-size: 16px; padding: 8px 1
 .navbar { position: fixed; bottom: 0; right: 0; left: 0; background: #fdfbf3; border-top: 1px solid #e3dcc4; display: flex; z-index: 10; padding-bottom: env(safe-area-inset-bottom); }
 .navbar button { flex: 1; border: 0; background: none; font-family: inherit; font-size: 13px; color: #7a7355; padding: 8px 0 10px; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; }
 .navbar button .ic { font-size: 20px; }
-.navbar button.on { color: #4b5527; font-weight: 700; }
+.navbar button.on { color: #0e7a44; font-weight: 700; }
 .empty { text-align: center; color: #7a7355; padding: 18px 8px; }
-.due-late { color: #9a3b2e; font-size: 13px; }
-details summary { cursor: pointer; color: #4b5527; font-weight: 700; }
-.planitem.newi { border-right: 4px solid #6a7537; }
-.planitem.rev { border-right: 4px solid #c9a227; background: #f7efdb; }
-.planitem.old { border-right: 4px solid #8b5e34; background: #f0e6d8; }
-.b-o { background: #e3d0bd; color: #6e4520; }
-h2.c-new { color: #4b5527; }
-h2.c-rev { color: #7c5a1e; }
-.stat b.c-m { color: #2f5233; }
-.stat b.c-r { color: #7c5a1e; }
-.stat b.c-h { color: #6a7537; }
+.due-late { color: #b91c1c; font-size: 13px; }
+details summary { cursor: pointer; color: #0a5c33; font-weight: 700; }
+.planitem.newi { border-right: 4px solid #0e7a44; background: #e9f6ee; }
+.planitem.rev { border-right: 4px solid #d97706; background: #fdf0da; }
+.planitem.old { border-right: 4px solid #7c2d12; background: #f6e4d7; }
+.b-o { background: #ecc9b0; color: #7c2d12; }
+h2.c-new { color: #0a5c33; }
+h2.c-rev { color: #92400e; }
+.stat b.c-m { color: #0f766e; }
+.stat b.c-r { color: #d97706; }
+.stat b.c-h { color: #0e7a44; }
 
 </style>
 </head>
@@ -97,7 +97,7 @@ h2.c-rev { color: #7c5a1e; }
         <div class="card">
             <details>
                 <summary>تسجيل محفوظ سابق</summary>
-                <div class="muted">سجّل ما حفظته من قبل التطبيق: من صفحة إلى صفحة، وحدد نوعه. الحديث يدخل دورة مراجعة بفتراته، والقديم تبدأ مراجعته اليوم.</div>
+                <div class="muted">سجّل ما حفظته من قبل التطبيق: من صفحة إلى صفحة، وحدد نوعه. الماضي الجديد يدخل دورة مراجعة بفتراته، والماضي القديم تبدأ مراجعته اليوم.</div>
                 <div class="row">
                     <span>من صفحة</span>
                     <input type="number" id="rngFrom" min="1" max="604" style="width:75px">
@@ -106,15 +106,19 @@ h2.c-rev { color: #7c5a1e; }
                 </div>
                 <div class="muted" id="rngInfo"></div>
                 <div class="row">
-                    <label><input type="radio" name="rngCat" value="n" checked> حديث</label>
-                    <label><input type="radio" name="rngCat" value="o"> قديم</label>
+                    <label><input type="radio" name="rngCat" value="n" checked> ماضٍ جديد</label>
+                    <label><input type="radio" name="rngCat" value="o"> ماضٍ قديم</label>
                 </div>
                 <button class="btn btn-primary" id="btnRange">سجّل النطاق</button>
                 <div class="muted">الصفحات المسجلة من قبل لن تتغيّر.</div>
             </details>
         </div>
         <div class="card">
-            <h2 class="c-new">ورد اليوم الجديد</h2>
+            <h2 class="c-new">حفظ اليوم الجديد (الحاضر)</h2>
+            <div class="row between">
+                <span class="muted">بداية الحفظ</span>
+                <select id="planStart" aria-label="بداية الحفظ"></select>
+            </div>
             <div id="planNew"></div>
         </div>
         <div class="card">
@@ -221,11 +225,11 @@ h2.c-rev { color: #7c5a1e; }
                 </select>
             </div>
             <div class="row between">
-                <span>فترات مراجعة الحديث (أيام)</span>
+                <span>فترات مراجعة الماضي الجديد (أيام)</span>
                 <input type="text" id="setGapsNew" dir="ltr" style="width:150px">
             </div>
             <div class="row between">
-                <span>فترات مراجعة القديم (أيام)</span>
+                <span>فترات مراجعة الماضي القديم (أيام)</span>
                 <input type="text" id="setGapsOld" dir="ltr" style="width:150px">
             </div>
             <div class="muted">اكتب الفترات بالأيام مفصولة بفواصل، مثل: 1, 3, 7, 30 — بأي قيم تريدها.</div>
@@ -456,6 +460,11 @@ h2.c-rev { color: #7c5a1e; }
         var nMastered = c.m;
         el('prLine').textContent = nMastered > 0 ? 'أتقنت ' + nMastered + ' صفحة، تقبّل الله.' : 'لم تصل أي صفحة إلى الإتقان بعد.';
         el('setStartInfo').textContent = fmtPage(settings.start);
+        var ps = el('planStart');
+        if (ps && !ps.options.length) {
+            ps.innerHTML = KH_SURAHS.map(function (s) { return '<option value="' + s[2] + '">سورة ' + s[1] + '</option>'; }).join('');
+        }
+        if (ps) ps.value = String(surahOf(settings.start)[2]);
         el('setDaily').value = String(settings.dailyNew);
         el('setUnit').value = settings.unit;
         el('setReview').value = settings.review;
@@ -494,15 +503,20 @@ h2.c-rev { color: #7c5a1e; }
         if (!due.length) {
             rb.innerHTML = '<div class="empty">لا مراجعة مستحقة اليوم.</div>';
         } else {
-            rb.innerHTML = due.map(function (d) {
+            var dueN = due.filter(function (d) { return !(pages[String(d.p)] && pages[String(d.p)].cat === 'o'); });
+            var dueO = due.filter(function (d) { return pages[String(d.p)] && pages[String(d.p)].cat === 'o'; });
+            function revItem(d) {
                 var late;
-                if (settings.review === 'weekly') late = d.near ? '<div class="pi-sub">مراجعة قريبة يومية</div>' : '<div class="due-late">مراجعة بعيدة (حفظ قديم)</div>';
+                if (settings.review === 'weekly') late = d.near ? '<div class="pi-sub">مراجعة يومية</div>' : '<div class="due-late">مراجعة بعيدة</div>';
                 else late = d.due < todayStr() ? '<div class="due-late">مستحقة منذ ' + d.due + '</div>' : '<div class="pi-sub">مستحقة اليوم</div>';
                 var isOld = pages[String(d.p)] && pages[String(d.p)].cat === 'o';
-                var chip = isOld ? '<span class="badge b-o">قديم</span>' : '<span class="badge b-h">حديث</span>';
-                return '<div class="planitem ' + (isOld ? 'old' : 'rev') + '"><div><div class="pi-name">' + fmtPage(d.p) + ' ' + chip + '</div>' + late + '</div>' +
+                return '<div class="planitem ' + (isOld ? 'old' : 'rev') + '"><div><div class="pi-name">' + fmtPage(d.p) + '</div>' + late + '</div>' +
                     '<button class="btn btn-primary btn-small" data-test="' + d.p + '">اختبر نفسك</button></div>';
-            }).join('');
+            }
+            var out = '';
+            if (dueN.length) out += '<div class="muted" style="font-weight:700;color:#92400e">مراجعة الجديد</div>' + dueN.map(revItem).join('');
+            if (dueO.length) out += '<div class="muted" style="font-weight:700;color:#7c2d12">مراجعة القديم</div>' + dueO.map(revItem).join('');
+            rb.innerHTML = out;
         }
     }
 
@@ -707,6 +721,10 @@ h2.c-rev { color: #7c5a1e; }
         var n = recordRange(a, b, cat);
         el('rngInfo').textContent = n > 0 ? 'تم تسجيل ' + n + ' صفحة (' + (cat === 'o' ? 'قديم' : 'حديث') + ').' : 'كل صفحات هذا النطاق مسجلة من قبل.';
         render();
+    });
+    el('planStart').addEventListener('change', function () {
+        settings.start = parseInt(el('planStart').value, 10) || 1;
+        saveSettings(); render();
     });
     el('setUnit').addEventListener('change', function () { settings.unit = el('setUnit').value; saveSettings(); render(); });
     el('setReview').addEventListener('change', function () { settings.review = el('setReview').value; saveSettings(); render(); });
