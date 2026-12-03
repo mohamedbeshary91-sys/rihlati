@@ -62,6 +62,16 @@ select, input[type=file] { font-family: inherit; font-size: 16px; padding: 8px 1
 .empty { text-align: center; color: #7a7355; padding: 18px 8px; }
 .due-late { color: #9a3b2e; font-size: 13px; }
 details summary { cursor: pointer; color: #4b5527; font-weight: 700; }
+.planitem.newi { border-right: 4px solid #6a7537; }
+.planitem.rev { border-right: 4px solid #c9a227; background: #f7efdb; }
+.planitem.old { border-right: 4px solid #8b5e34; background: #f0e6d8; }
+.b-o { background: #e3d0bd; color: #6e4520; }
+h2.c-new { color: #4b5527; }
+h2.c-rev { color: #7c5a1e; }
+.stat b.c-m { color: #2f5233; }
+.stat b.c-r { color: #7c5a1e; }
+.stat b.c-h { color: #6a7537; }
+
 </style>
 </head>
 <body>
@@ -76,20 +86,39 @@ details summary { cursor: pointer; color: #4b5527; font-weight: 700; }
         <div class="card">
             <h2>ملخّص الحفظ</h2>
             <div class="statgrid">
-                <div class="stat"><b id="stM">0</b><span>متقن</span></div>
-                <div class="stat"><b id="stR">0</b><span>أُراجع</span></div>
-                <div class="stat"><b id="stH">0</b><span>أحفظ</span></div>
+                <div class="stat"><b id="stM" class="c-m">0</b><span>متقن</span></div>
+                <div class="stat"><b id="stR" class="c-r">0</b><span>أُراجع</span></div>
+                <div class="stat"><b id="stH" class="c-h">0</b><span>أحفظ</span></div>
                 <div class="stat"><b id="stLeft">604</b><span>الباقي</span></div>
             </div>
             <div class="bar"><i id="stBar" style="width:0%"></i></div>
             <div class="muted" id="stLine"></div>
         </div>
         <div class="card">
-            <h2>ورد اليوم الجديد</h2>
+            <details>
+                <summary>تسجيل محفوظ سابق</summary>
+                <div class="muted">سجّل ما حفظته من قبل التطبيق: من صفحة إلى صفحة، وحدد نوعه. الحديث يدخل دورة مراجعة بفتراته، والقديم تبدأ مراجعته اليوم.</div>
+                <div class="row">
+                    <span>من صفحة</span>
+                    <input type="number" id="rngFrom" min="1" max="604" style="width:75px">
+                    <span>إلى صفحة</span>
+                    <input type="number" id="rngTo" min="1" max="604" style="width:75px">
+                </div>
+                <div class="muted" id="rngInfo"></div>
+                <div class="row">
+                    <label><input type="radio" name="rngCat" value="n" checked> حديث</label>
+                    <label><input type="radio" name="rngCat" value="o"> قديم</label>
+                </div>
+                <button class="btn btn-primary" id="btnRange">سجّل النطاق</button>
+                <div class="muted">الصفحات المسجلة من قبل لن تتغيّر.</div>
+            </details>
+        </div>
+        <div class="card">
+            <h2 class="c-new">ورد اليوم الجديد</h2>
             <div id="planNew"></div>
         </div>
         <div class="card">
-            <h2>مراجعة اليوم</h2>
+            <h2 class="c-rev">مراجعة اليوم</h2>
             <div id="planRev"></div>
         </div>
     </section>
@@ -154,9 +183,9 @@ details summary { cursor: pointer; color: #4b5527; font-weight: 700; }
         <div class="card">
             <h2>تقدّمي</h2>
             <div class="statgrid">
-                <div class="stat"><b id="prM">0</b><span>متقن</span></div>
-                <div class="stat"><b id="prR">0</b><span>أُراجع</span></div>
-                <div class="stat"><b id="prH">0</b><span>أحفظ</span></div>
+                <div class="stat"><b id="prM" class="c-m">0</b><span>متقن</span></div>
+                <div class="stat"><b id="prR" class="c-r">0</b><span>أُراجع</span></div>
+                <div class="stat"><b id="prH" class="c-h">0</b><span>أحفظ</span></div>
                 <div class="stat"><b id="prP">0٪</b><span>من المصحف</span></div>
             </div>
             <div class="bar"><i id="prBar" style="width:0%"></i></div>
@@ -191,6 +220,15 @@ details summary { cursor: pointer; color: #4b5527; font-weight: 700; }
                     <option value="weekly">حلقة أسبوعية (آخر 7 أيام يوميًا)</option>
                 </select>
             </div>
+            <div class="row between">
+                <span>فترات مراجعة الحديث (أيام)</span>
+                <input type="text" id="setGapsNew" dir="ltr" style="width:150px">
+            </div>
+            <div class="row between">
+                <span>فترات مراجعة القديم (أيام)</span>
+                <input type="text" id="setGapsOld" dir="ltr" style="width:150px">
+            </div>
+            <div class="muted">اكتب الفترات بالأيام مفصولة بفواصل، مثل: 1, 3, 7, 30 — بأي قيم تريدها.</div>
             <div class="row between">
                 <span>أسلوب الكشف في الاختبار</span>
                 <select id="setReveal">
@@ -237,6 +275,16 @@ details summary { cursor: pointer; color: #4b5527; font-weight: 700; }
     var KH_SURAHS = [[1, "الفاتحة", 1], [2, "البقرة", 2], [3, "آل عمران", 50], [4, "النساء", 77], [5, "المائدة", 106], [6, "الأنعام", 128], [7, "الأعراف", 151], [8, "الأنفال", 177], [9, "التوبة", 187], [10, "يونس", 208], [11, "هود", 221], [12, "يوسف", 235], [13, "الرعد", 249], [14, "ابراهيم", 255], [15, "الحجر", 262], [16, "النحل", 267], [17, "الإسراء", 282], [18, "الكهف", 293], [19, "مريم", 305], [20, "طه", 312], [21, "الأنبياء", 322], [22, "الحج", 332], [23, "المؤمنون", 342], [24, "النور", 350], [25, "الفرقان", 359], [26, "الشعراء", 367], [27, "النمل", 377], [28, "القصص", 385], [29, "العنكبوت", 396], [30, "الروم", 404], [31, "لقمان", 411], [32, "السجدة", 415], [33, "الأحزاب", 418], [34, "سبإ", 428], [35, "فاطر", 434], [36, "يس", 440], [37, "الصافات", 446], [38, "ص", 453], [39, "الزمر", 458], [40, "غافر", 467], [41, "فصلت", 477], [42, "الشورى", 483], [43, "الزخرف", 489], [44, "الدخان", 496], [45, "الجاثية", 499], [46, "الأحقاف", 502], [47, "محمد", 507], [48, "الفتح", 511], [49, "الحجرات", 515], [50, "ق", 518], [51, "الذاريات", 520], [52, "الطور", 523], [53, "النجم", 526], [54, "القمر", 528], [55, "الرحمن", 531], [56, "الواقعة", 534], [57, "الحديد", 537], [58, "المجادلة", 542], [59, "الحشر", 545], [60, "الممتحنة", 549], [61, "الصف", 551], [62, "الجمعة", 553], [63, "المنافقون", 554], [64, "التغابن", 556], [65, "الطلاق", 558], [66, "التحريم", 560], [67, "الملك", 562], [68, "القلم", 564], [69, "الحاقة", 566], [70, "المعارج", 568], [71, "نوح", 570], [72, "الجن", 572], [73, "المزمل", 574], [74, "المدثر", 575], [75, "القيامة", 577], [76, "الانسان", 578], [77, "المرسلات", 580], [78, "النبإ", 582], [79, "النازعات", 583], [80, "عبس", 585], [81, "التكوير", 586], [82, "الإنفطار", 587], [83, "المطففين", 587], [84, "الإنشقاق", 589], [85, "البروج", 590], [86, "الطارق", 591], [87, "الأعلى", 591], [88, "الغاشية", 592], [89, "الفجر", 593], [90, "البلد", 594], [91, "الشمس", 595], [92, "الليل", 595], [93, "الضحى", 596], [94, "الشرح", 596], [95, "التين", 597], [96, "العلق", 597], [97, "القدر", 598], [98, "البينة", 598], [99, "الزلزلة", 599], [100, "العاديات", 599], [101, "القارعة", 600], [102, "التكاثر", 600], [103, "العصر", 601], [104, "الهمزة", 601], [105, "الفيل", 601], [106, "قريش", 602], [107, "الماعون", 602], [108, "الكوثر", 602], [109, "الكافرون", 603], [110, "النصر", 603], [111, "المسد", 603], [112, "الإخلاص", 604], [113, "الفلق", 604], [114, "الناس", 604]];
     var KH_JUZZ = [1, 22, 42, 62, 82, 102, 121, 142, 162, 182, 201, 222, 242, 262, 282, 302, 322, 342, 362, 382, 402, 422, 442, 462, 482, 502, 522, 542, 562, 582];
     var GAP = [1, 3, 7, 14, 30, 60];
+    function gapsFor(cat) { var g = cat === 'o' ? settings.gapsOld : settings.gapsNew; return (g && g.length) ? g : [1, 3, 7, 14, 30, 60]; }
+    function maxStage(cat) { return gapsFor(cat).length; }
+    function parseGaps(str) {
+        if (!str) return null;
+        var s = String(str).replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); });
+        var parts = s.split(/[,،\s]+/).map(function (x) { return parseInt(x, 10); }).filter(function (n) { return n > 0 && n < 10000; });
+        if (!parts.length) return null;
+        return parts.filter(function (v, i) { return parts.indexOf(v) === i; }).sort(function (a, b) { return a - b; });
+    }
+    function gapsStr(g) { return (g || []).join(', '); }
     var PAGES_KEY = 'hifz.pages.v1';
     var SETTINGS_KEY = 'hifz.settings.v1';
     var DL_KEY = 'hifz.dl.v1';
@@ -260,9 +308,9 @@ details summary { cursor: pointer; color: #4b5527; font-weight: 700; }
     }
 
     var pages = {};
-    var settings = { start: 1, dailyNew: 1, unit: 'page', review: 'spaced', reveal: 'gradual' };
+    var settings = { start: 1, dailyNew: 1, unit: 'page', review: 'spaced', reveal: 'gradual', gapsNew: [1, 3, 7, 14, 30, 60], gapsOld: [7, 30, 90] };
     try { pages = JSON.parse(localStorage.getItem(PAGES_KEY) || '{}'); } catch (e) { pages = {}; }
-    try { var s2 = JSON.parse(localStorage.getItem(SETTINGS_KEY) || 'null'); if (s2) settings = s2; } catch (e) {}
+    try { var s2 = JSON.parse(localStorage.getItem(SETTINGS_KEY) || 'null'); if (s2) { for (var k in s2) settings[k] = s2[k]; } } catch (e) {}
     function savePages() { localStorage.setItem(PAGES_KEY, JSON.stringify(pages)); }
     function saveSettings() { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); }
 
@@ -273,7 +321,7 @@ details summary { cursor: pointer; color: #4b5527; font-weight: 700; }
         if (st === -0.5) return { label: 'أحفظ (النصف الأول)', cls: 'b-h' };
         if (st < 0) return { label: 'جديد', cls: 'b-new' };
         if (st === 0) return { label: 'أحفظ', cls: 'b-h' };
-        if (st >= GAP.length) return { label: 'متقن', cls: 'b-m' };
+        if (st >= maxStage(r.cat || 'n')) return { label: 'متقن', cls: 'b-m' };
         return { label: 'أُراجع', cls: 'b-r' };
     }
     function stageOfRaw(p) { var r = pages[String(p)]; return r && r.st !== undefined ? r.st : -1; }
@@ -281,26 +329,43 @@ details summary { cursor: pointer; color: #4b5527; font-weight: 700; }
 
     function markMemorized(p, day) {
         var t = day || todayStr();
-        pages[String(p)] = { st: 0, due: settings.review === 'weekly' ? addDays(t, 1) : addDays(t, GAP[0]), memAt: t };
+        pages[String(p)] = { st: 0, cat: 'n', due: settings.review === 'weekly' ? addDays(t, 1) : addDays(t, gapsFor('n')[0]), memAt: t };
         savePages();
+    }
+    function recordRange(a, b, cat) {
+        var t = todayStr();
+        var n = 0;
+        for (var p = a; p <= b; p++) {
+            if (pages[String(p)]) continue;
+            pages[String(p)] = { st: 0, cat: cat, memAt: t, due: cat === 'o' ? t : (settings.review === 'weekly' ? addDays(t, 1) : addDays(t, gapsFor(cat)[0])) };
+            n++;
+        }
+        savePages();
+        return n;
     }
     function markHalf(p, day) {
         var r = pages[String(p)];
         if (r && (r.st || 0) >= 0) return;
         var t = day || todayStr();
-        pages[String(p)] = { st: -0.5, due: null, memAt: t, half: 1 };
+        pages[String(p)] = { st: -0.5, cat: 'n', due: null, memAt: t, half: 1 };
         savePages();
     }
-    function markMastered(p) { pages[String(p)] = { st: GAP.length, due: null, memAt: todayStr() }; savePages(); }
+    function markMastered(p) {
+        var r = pages[String(p)];
+        var cat = (r && r.cat) || 'n';
+        pages[String(p)] = { st: maxStage(cat), due: null, memAt: todayStr(), cat: cat };
+        savePages();
+    }
     function resetPage(p) { delete pages[String(p)]; savePages(); }
     function grade(p, pass, day) {
         var t = day || todayStr();
         var r = pages[String(p)];
         if (!r) return;
+        var gaps = gapsFor(r.cat || 'n');
         if (pass) {
             r.st = Math.floor(r.st || 0) + 1;
-            if (r.st >= GAP.length) { r.st = GAP.length; r.due = null; }
-            else r.due = settings.review === 'weekly' ? addDays(t, 1) : addDays(t, GAP[r.st]);
+            if (r.st >= gaps.length) { r.st = gaps.length; r.due = null; }
+            else r.due = settings.review === 'weekly' ? addDays(t, 1) : addDays(t, gaps[r.st]);
         } else {
             r.st = 0;
             r.due = addDays(t, 1);
@@ -332,13 +397,13 @@ details summary { cursor: pointer; color: #4b5527; font-weight: 700; }
             var weekAgo = addDays(t, -7);
             Object.keys(pages).forEach(function (k) {
                 var r = pages[k];
-                if (r && (r.st || 0) >= 0 && (r.st || 0) < GAP.length && r.memAt && r.memAt >= weekAgo) out.push({ p: +k, due: t, st: r.st || 0, near: true });
+                if (r && (r.st || 0) >= 0 && (r.st || 0) < maxStage(r.cat || 'n') && r.memAt && r.memAt >= weekAgo) out.push({ p: +k, due: t, st: r.st || 0, near: true });
             });
             out.sort(function (a, b) { return a.p - b.p; });
             var oldest = null;
             Object.keys(pages).forEach(function (k) {
                 var r = pages[k];
-                if (r && (r.st || 0) >= 0 && (r.st || 0) < GAP.length && (!r.memAt || r.memAt < weekAgo)) {
+                if (r && (r.st || 0) >= 0 && (r.st || 0) < maxStage(r.cat || 'n') && (!r.memAt || r.memAt < weekAgo)) {
                     if (!oldest || +k < oldest.p) oldest = { p: +k, due: r.memAt || '', st: r.st || 0, near: false };
                 }
             });
@@ -347,7 +412,7 @@ details summary { cursor: pointer; color: #4b5527; font-weight: 700; }
         }
         Object.keys(pages).forEach(function (k) {
             var r = pages[k];
-            if (r && r.due && r.due <= t && (r.st || 0) >= 0 && (r.st || 0) < GAP.length) out.push({ p: +k, due: r.due, st: r.st || 0, near: true });
+            if (r && r.due && r.due <= t && (r.st || 0) >= 0 && (r.st || 0) < maxStage(r.cat || 'n')) out.push({ p: +k, due: r.due, st: r.st || 0, near: true });
         });
         out.sort(function (a, b) { return a.due < b.due ? -1 : a.due > b.due ? 1 : a.p - b.p; });
         return out;
@@ -355,8 +420,9 @@ details summary { cursor: pointer; color: #4b5527; font-weight: 700; }
     function counts() {
         var c = { m: 0, r: 0, h: 0 };
         Object.keys(pages).forEach(function (k) {
-            var st = pages[k] ? (pages[k].st || 0) : -1;
-            if (st >= GAP.length) c.m++;
+            var r = pages[k];
+            var st = r ? (r.st || 0) : -1;
+            if (st >= maxStage((r && r.cat) || 'n')) c.m++;
             else if (st > 0) c.r++;
             else if (st >= 0) c.h++;
         });
@@ -396,6 +462,8 @@ details summary { cursor: pointer; color: #4b5527; font-weight: 700; }
         el('setReveal').value = settings.reveal;
         el('customRow').style.display = settings.dailyNew === 'custom' ? 'flex' : 'none';
         el('setDailyN').value = String(settings.dailyNewN || 3);
+        el('setGapsNew').value = gapsStr(settings.gapsNew);
+        el('setGapsOld').value = gapsStr(settings.gapsOld);
     }
 
     function renderPlan() {
@@ -411,13 +479,13 @@ details summary { cursor: pointer; color: #4b5527; font-weight: 700; }
             var total = end - s[2] + 1;
             var doneIn = 0;
             for (var q = s[2]; q <= end; q++) { if (pages[String(q)] && pages[String(q)].st >= 0) doneIn++; }
-            box.innerHTML = '<div class="planitem"><div><div class="pi-name">سورة ' + s[1] + '</div><div class="pi-sub">صفحات ' + s[2] + ' إلى ' + end + ' • أتممت ' + doneIn + ' من ' + total + '</div></div>' +
+            box.innerHTML = '<div class="planitem newi"><div><div class="pi-name">سورة ' + s[1] + '</div><div class="pi-sub">صفحات ' + s[2] + ' إلى ' + end + ' • أتممت ' + doneIn + ' من ' + total + '</div></div>' +
                 '<button class="btn btn-primary btn-small" data-open="' + first + '">ابدأ الحفظ</button></div>' +
                 '<div class="muted">الورد اليومي: ' + nn.map(function (it) { return 'صفحة ' + it.p + (it.half ? (it.half === 1 ? ' (النصف الأول)' : ' (النصف الثاني)') : ''); }).join('، ') + '</div>';
         } else {
             box.innerHTML = nn.map(function (it) {
                 var sub = it.half ? (it.half === 1 ? 'النصف الأول من الصفحة' : 'النصف الثاني من الصفحة') : 'صفحة جديدة للحفظ';
-                return '<div class="planitem"><div><div class="pi-name">' + fmtPage(it.p) + '</div><div class="pi-sub">' + sub + '</div></div>' +
+                return '<div class="planitem newi"><div><div class="pi-name">' + fmtPage(it.p) + '</div><div class="pi-sub">' + sub + '</div></div>' +
                     '<button class="btn btn-primary btn-small" data-open="' + it.p + '">ابدأ الحفظ</button></div>';
             }).join('');
         }
@@ -430,7 +498,9 @@ details summary { cursor: pointer; color: #4b5527; font-weight: 700; }
                 var late;
                 if (settings.review === 'weekly') late = d.near ? '<div class="pi-sub">مراجعة قريبة يومية</div>' : '<div class="due-late">مراجعة بعيدة (حفظ قديم)</div>';
                 else late = d.due < todayStr() ? '<div class="due-late">مستحقة منذ ' + d.due + '</div>' : '<div class="pi-sub">مستحقة اليوم</div>';
-                return '<div class="planitem"><div><div class="pi-name">' + fmtPage(d.p) + '</div>' + late + '</div>' +
+                var isOld = pages[String(d.p)] && pages[String(d.p)].cat === 'o';
+                var chip = isOld ? '<span class="badge b-o">قديم</span>' : '<span class="badge b-h">حديث</span>';
+                return '<div class="planitem ' + (isOld ? 'old' : 'rev') + '"><div><div class="pi-name">' + fmtPage(d.p) + ' ' + chip + '</div>' + late + '</div>' +
                     '<button class="btn btn-primary btn-small" data-test="' + d.p + '">اختبر نفسك</button></div>';
             }).join('');
         }
@@ -612,6 +682,32 @@ details summary { cursor: pointer; color: #4b5527; font-weight: 700; }
         settings.dailyNewN = n;
         saveSettings(); render();
     });
+    function bindGaps(id, key) {
+        el(id).addEventListener('change', function () {
+            var g = parseGaps(el(id).value);
+            if (!g) { alert('اكتب الفترات أرقامًا مفصولة بفواصل، مثل: 1, 3, 7, 30'); el(id).value = gapsStr(settings[key]); return; }
+            settings[key] = g;
+            saveSettings(); render();
+        });
+    }
+    bindGaps('setGapsNew', 'gapsNew');
+    bindGaps('setGapsOld', 'gapsOld');
+    function rngInfoUpdate() {
+        var a = parseInt(el('rngFrom').value, 10), b = parseInt(el('rngTo').value, 10);
+        el('rngInfo').textContent = (a >= 1 && b <= KH_TOTAL && a <= b && b >= 1 && a <= 604)
+            ? 'من ' + surahOf(a)[1] + ' (صفحة ' + a + ') إلى ' + surahOf(b)[1] + ' (صفحة ' + b + ') • ' + (b - a + 1) + ' صفحة'
+            : '';
+    }
+    el('rngFrom').addEventListener('input', rngInfoUpdate);
+    el('rngTo').addEventListener('input', rngInfoUpdate);
+    el('btnRange').addEventListener('click', function () {
+        var a = parseInt(el('rngFrom').value, 10), b = parseInt(el('rngTo').value, 10);
+        if (!(a >= 1 && b <= KH_TOTAL && a <= b && b >= 1)) { alert('اكتب نطاقًا صحيحًا بين صفحة 1 و 604.'); return; }
+        var cat = document.querySelector('input[name=rngCat]:checked').value;
+        var n = recordRange(a, b, cat);
+        el('rngInfo').textContent = n > 0 ? 'تم تسجيل ' + n + ' صفحة (' + (cat === 'o' ? 'قديم' : 'حديث') + ').' : 'كل صفحات هذا النطاق مسجلة من قبل.';
+        render();
+    });
     el('setUnit').addEventListener('change', function () { settings.unit = el('setUnit').value; saveSettings(); render(); });
     el('setReview').addEventListener('change', function () { settings.review = el('setReview').value; saveSettings(); render(); });
     el('setReveal').addEventListener('change', function () { settings.reveal = el('setReveal').value; saveSettings(); render(); });
@@ -635,7 +731,7 @@ details summary { cursor: pointer; color: #4b5527; font-weight: 700; }
                 var d = JSON.parse(rd.result);
                 if (d && (d.app === 'rihlati' || d.app === 'mo3tani') && d.pages) {
                     pages = d.pages;
-                    if (d.settings) settings = d.settings;
+                    if (d.settings) { for (var k in d.settings) settings[k] = d.settings[k]; }
                     savePages(); saveSettings();
                     render();
                     alert('تم استيراد النسخة الاحتياطية بنجاح.');
