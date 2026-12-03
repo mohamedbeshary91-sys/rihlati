@@ -91,9 +91,20 @@ h2.c-rev { color: #92400e; }
         <h1>رحلتي مع القرآن العظيم</h1>
         <div class="hijri" id="hijri"></div>
         <div class="verse">وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا</div>
+        <div class="hijri" style="opacity:.75" id="appVerHome"></div>
     </header>
 
     <section id="view-home" class="view" style="display:none; flex-direction:column; gap:16px;">
+        <details class="card" id="guideCard">
+            <summary>دليل الاستخدام — ٥ خطوات</summary>
+            <ol style="margin:6px 0 0;padding-right:20px;display:flex;flex-direction:column;gap:6px">
+                <li>سجّل ما ختمته: اكتب عدد الأجزاء في كارت «هدفك» بالأسفل ودوس «سجّل».</li>
+                <li>اضبط وردك من «الضبط»: وحدة الحفظ، الورد اليومي، فترات المراجعة.</li>
+                <li>احفظ ورد اليوم من «حفظ اليوم الجديد (الحاضر)».</li>
+                <li>راجع المستحق من «مراجعة اليوم» واختبر نفسك.</li>
+                <li>لو تأخرت، وزّع المراجعات من بطاقة «الاستدراك».</li>
+            </ol>
+        </details>
         <div class="card">
             <h2>ملخّص الحفظ</h2>
             <div class="statgrid">
@@ -108,7 +119,8 @@ h2.c-rev { color: #92400e; }
         <div class="card" id="goalCard" style="border-color:#bfe6cf;background:#eef8f1"></div>
         <div class="card">
             <details>
-                <summary>تسجيل محفوظ سابق</summary>
+                <summary>تسجيل محفوظ سابق (بالصفحات)</summary>
+                <div class="muted">لتسجيل أجزاء كاملة من بداية المصحف، استخدم خانة «ختمتُ حتى الآن» في كارت الهدف بالأعلى — أسرع وأدق.</div>
                 <div class="muted">سجّل ما حفظته من قبل التطبيق: من صفحة إلى صفحة، وحدد نوعه. الماضي الجديد يدخل دورة مراجعة بفتراته، والماضي القديم تبدأ مراجعته اليوم.</div>
                 <div class="row">
                     <span>من صفحة</span>
@@ -237,6 +249,19 @@ h2.c-rev { color: #92400e; }
                 </select>
             </div>
             <div class="row between">
+                <span>يوم الاستدراك الأسبوعي</span>
+                <select id="setCatchDay">
+                    <option value="">بدون</option>
+                    <option value="5">الجمعة</option>
+                    <option value="6">السبت</option>
+                    <option value="0">الأحد</option>
+                    <option value="1">الإثنين</option>
+                    <option value="2">الثلاثاء</option>
+                    <option value="3">الأربعاء</option>
+                    <option value="4">الخميس</option>
+                </select>
+            </div>
+            <div class="row between">
                 <span>الورد الجديد يوميًا</span>
                 <select id="setDaily">
                     <option value="0.5">نصف صفحة</option>
@@ -310,7 +335,7 @@ h2.c-rev { color: #92400e; }
 (function () {
     'use strict';
     var KH_TOTAL = 604;
-    var APP_VERSION = '10';
+    var APP_VERSION = '12';
     var PAGE_CACHE = 'mo3tani-pages-v1';
     var KH_IMG = 'https://cdn.jsdelivr.net/gh/tarekeldeeb/madina_images@w1024/w1024_page';
     var KH_SURAHS = [[1, "الفاتحة", 1], [2, "البقرة", 2], [3, "آل عمران", 50], [4, "النساء", 77], [5, "المائدة", 106], [6, "الأنعام", 128], [7, "الأعراف", 151], [8, "الأنفال", 177], [9, "التوبة", 187], [10, "يونس", 208], [11, "هود", 221], [12, "يوسف", 235], [13, "الرعد", 249], [14, "ابراهيم", 255], [15, "الحجر", 262], [16, "النحل", 267], [17, "الإسراء", 282], [18, "الكهف", 293], [19, "مريم", 305], [20, "طه", 312], [21, "الأنبياء", 322], [22, "الحج", 332], [23, "المؤمنون", 342], [24, "النور", 350], [25, "الفرقان", 359], [26, "الشعراء", 367], [27, "النمل", 377], [28, "القصص", 385], [29, "العنكبوت", 396], [30, "الروم", 404], [31, "لقمان", 411], [32, "السجدة", 415], [33, "الأحزاب", 418], [34, "سبإ", 428], [35, "فاطر", 434], [36, "يس", 440], [37, "الصافات", 446], [38, "ص", 453], [39, "الزمر", 458], [40, "غافر", 467], [41, "فصلت", 477], [42, "الشورى", 483], [43, "الزخرف", 489], [44, "الدخان", 496], [45, "الجاثية", 499], [46, "الأحقاف", 502], [47, "محمد", 507], [48, "الفتح", 511], [49, "الحجرات", 515], [50, "ق", 518], [51, "الذاريات", 520], [52, "الطور", 523], [53, "النجم", 526], [54, "القمر", 528], [55, "الرحمن", 531], [56, "الواقعة", 534], [57, "الحديد", 537], [58, "المجادلة", 542], [59, "الحشر", 545], [60, "الممتحنة", 549], [61, "الصف", 551], [62, "الجمعة", 553], [63, "المنافقون", 554], [64, "التغابن", 556], [65, "الطلاق", 558], [66, "التحريم", 560], [67, "الملك", 562], [68, "القلم", 564], [69, "الحاقة", 566], [70, "المعارج", 568], [71, "نوح", 570], [72, "الجن", 572], [73, "المزمل", 574], [74, "المدثر", 575], [75, "القيامة", 577], [76, "الانسان", 578], [77, "المرسلات", 580], [78, "النبإ", 582], [79, "النازعات", 583], [80, "عبس", 585], [81, "التكوير", 586], [82, "الإنفطار", 587], [83, "المطففين", 587], [84, "الإنشقاق", 589], [85, "البروج", 590], [86, "الطارق", 591], [87, "الأعلى", 591], [88, "الغاشية", 592], [89, "الفجر", 593], [90, "البلد", 594], [91, "الشمس", 595], [92, "الليل", 595], [93, "الضحى", 596], [94, "الشرح", 596], [95, "التين", 597], [96, "العلق", 597], [97, "القدر", 598], [98, "البينة", 598], [99, "الزلزلة", 599], [100, "العاديات", 599], [101, "القارعة", 600], [102, "التكاثر", 600], [103, "العصر", 601], [104, "الهمزة", 601], [105, "الفيل", 601], [106, "قريش", 602], [107, "الماعون", 602], [108, "الكوثر", 602], [109, "الكافرون", 603], [110, "النصر", 603], [111, "المسد", 603], [112, "الإخلاص", 604], [113, "الفلق", 604], [114, "الناس", 604]];
@@ -388,7 +413,7 @@ h2.c-rev { color: #92400e; }
     }
 
     var pages = {};
-    var settings = { start: 1, dailyNew: 1, unit: 'page', review: 'spaced', reveal: 'gradual', gapsNew: [1, 3, 7, 14, 30, 60], gapsOld: [7, 30, 90], fontSize: 'm', fontW: 'reg' };
+    var settings = { start: 1, dailyNew: 1, unit: 'page', review: 'spaced', reveal: 'gradual', gapsNew: [1, 3, 7, 14, 30, 60], gapsOld: [7, 30, 90], fontSize: 'm', fontW: 'reg', catchDay: '' };
     var FONT_SIZES = { s: '15px', m: '17px', l: '20px', xl: '23px' };
     function applyTypography() {
         document.documentElement.style.fontSize = FONT_SIZES[settings.fontSize] || '17px';
@@ -536,6 +561,12 @@ h2.c-rev { color: #92400e; }
 
     var RAMADAN_1448 = '2027-02-08';
     function juzEndPage(n) { if (n <= 0) return 0; if (n >= 30) return KH_TOTAL; return KH_JUZZ[n] - 1; }
+    var DAY_NAMES = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+    function memorizedPrefix() {
+        var last = 0;
+        for (var i = 1; i <= KH_TOTAL; i++) { var r = pages[String(i)]; if (r && r.st !== undefined) last = i; else break; }
+        return last;
+    }
     function goalDateStr() { return settings.goalDate || RAMADAN_1448; }
     function dailyPacePages() {
         if (settings.unit === 'rub3') return 2.6;
@@ -567,8 +598,11 @@ h2.c-rev { color: #92400e; }
                 html += '<div style="color:#92400e;font-weight:700">على وتيرتك الحالية تُتم حوالي ' + fin + '، بعد التاريخ الذي حددته. إن أردت اللحاق: حوالي <b>' + Math.ceil(remaining / Math.max(1, daysLeft)) + '</b> صفحة جديدة كل يوم — وأنت أدرى بمقدورك، نظّمها على مزاجك.</div>';
             }
         }
+        var pref = memorizedPrefix();
+        var prefTxt = pref ? ('حتى صفحة ' + pref + ' — الجزء ' + juzOf(pref) + (pref === juzEndPage(juzOf(pref)) ? ' مكتملاً' : '')) : 'لا شيء بعد';
+        html += '<div style="background:#d9efe7;border-radius:10px;padding:8px 10px">مسجَّل الآن في التطبيق: <b>' + prefTxt + '</b></div>';
         html += '<div class="row" style="margin-top:4px"><span>ختمتُ حتى الآن</span>' +
-            '<input type="number" id="goalJuz" min="0" max="30" placeholder="0" style="width:64px"><span>جزءًا كاملاً</span>' +
+            '<input type="number" id="goalJuz" min="0" max="30" placeholder="0" value="' + (pref ? juzOf(pref) : 0) + '" style="width:64px"><span>جزءًا كاملاً</span>' +
             '<button class="btn btn-primary btn-small" data-goaljuz="1">سجّل</button></div>' +
             '<div class="row"><span class="muted">ولمزيد من الدقة: وصولاً إلى صفحة</span>' +
             '<input type="number" id="goalJuzPage" min="1" max="604" placeholder="اختياري" style="width:86px"></div>' +
@@ -602,6 +636,9 @@ h2.c-rev { color: #92400e; }
         el('setDailyN').value = String(settings.dailyNewN || 3);
         renderChips('chipsNew', 'gapsNew');
         renderChips('chipsOld', 'gapsOld');
+        el('setCatchDay').value = settings.catchDay === undefined ? '' : String(settings.catchDay);
+        var gc = el('guideCard');
+        if (gc) gc.open = !memorizedPrefix();
         el('setFontSize').value = settings.fontSize;
         el('setFontW').value = settings.fontW;
         applyTypography();
@@ -668,25 +705,44 @@ h2.c-rev { color: #92400e; }
         var cbx = el('catchupBox');
         if (cbx) {
             var od = overduePages();
-            if (od.length <= 5) {
-                cbx.innerHTML = '';
+            var ch = '<div class="card" style="border-color:#f0d9ae;background:#fdf6e3"><h2 style="color:#92400e">الاستدراك</h2>';
+            if (!od.length) {
+                ch += '<div>لا مراجعات متأخرة الآن ✓</div>';
             } else {
                 var lateN = od.filter(function (p) { var r = pages[String(p)]; return r.due && r.due < todayStr(); }).length;
                 var what = lateN > 0 ? (od.length + ' مراجعة متراكمة، منها ' + lateN + ' متأخرة') : (od.length + ' مراجعة مستحقة اليوم');
-                cbx.innerHTML = '<div class="card" style="border-color:#f0d9ae;background:#fdf6e3"><h2 style="color:#92400e">الاستدراك</h2>' +
-                    '<div>عندك ' + what + '. وزّعها على الأيام الجاية لتظل الخطة منتظمة:</div>' +
-                    '<div class="row">' +
-                    '<button class="btn btn-small" data-catchup="1">كلها اليوم</button>' +
-                    '<button class="btn btn-small" data-catchup="2">على يومين</button>' +
-                    '<button class="btn btn-small" data-catchup="3">على ٣ أيام</button>' +
-                    '<button class="btn btn-small" data-catchup="7">على أسبوع</button>' +
-                    '</div></div>';
+                ch += '<div>عندك ' + what + '.</div>';
+                if (od.length >= 2) {
+                    ch += '<div>وزّعها على الأيام الجاية لتظل الخطة منتظمة:</div>' +
+                        '<div class="row">' +
+                        '<button class="btn btn-small" data-catchup="1">كلها اليوم</button>' +
+                        '<button class="btn btn-small" data-catchup="2">على يومين</button>' +
+                        '<button class="btn btn-small" data-catchup="3">على ٣ أيام</button>' +
+                        '<button class="btn btn-small" data-catchup="7">على أسبوع</button>' +
+                        '</div>';
+                }
             }
+            if (settings.catchDay !== '' && settings.catchDay !== undefined) {
+                var dn = DAY_NAMES[+settings.catchDay];
+                ch += '<div class="muted">يوم استدراكك الأسبوعي: ' + dn + (new Date().getDay() === +settings.catchDay && od.length ? ' — وهو اليوم، لا تؤجّل.' : '.') + '</div>';
+            } else {
+                ch += '<div class="muted">الاستدراك يجمع المراجعات المتأخرة ويوزّعها على الأيام القادمة. ويمكنك اختيار يوم أسبوعي له من «الضبط».</div>';
+            }
+            cbx.innerHTML = ch + '</div>';
         }
         var rb = el('planRev');
         var due = duePages();
         if (!due.length) {
-            rb.innerHTML = '<div class="empty">لا مراجعة مستحقة اليوم.</div>';
+            var tdy = todayStr();
+            var nextD = null;
+            Object.keys(pages).forEach(function (k) {
+                var r = pages[k];
+                if (r && r.due && r.due > tdy && (r.st || 0) >= 0 && (r.st || 0) < maxStage(r.cat || 'n')) {
+                    if (!nextD || r.due < nextD.d) nextD = { d: r.due, p: +k };
+                }
+            });
+            rb.innerHTML = '<div class="empty">لا مراجعة مستحقة اليوم ✓' +
+                (nextD ? '<br>أقرب مراجعة قادمة: ' + nextD.d + ' — صفحة ' + nextD.p + '.' : '<br>احفظ وردك الجديد من «الحاضر» بالأعلى لتبدأ المراجعات.') + '</div>';
         } else {
             var dueN = due.filter(function (d) { return !(pages[String(d.p)] && pages[String(d.p)].cat === 'o'); });
             var dueO = due.filter(function (d) { return pages[String(d.p)] && pages[String(d.p)].cat === 'o'; });
@@ -900,7 +956,11 @@ h2.c-rev { color: #92400e; }
             if (jp >= 1 && jp <= KH_TOTAL && jp > endP) endP = jp;
             if (!endP) { alert('اكتب عدد الأجزاء التي ختمتها، أو صفحة وصلت إليها'); return; }
             var added = recordRange(1, endP, 'o');
-            alert(added ? ('سُجّلت ' + added + ' صفحة كمحفوظ قديم. ستظهر في مراجعتك، ويمكنك توزيعها ببطاقة الاستدراك.') : 'هذه الصفحات مسجلة من قبل.');
+            var pref = memorizedPrefix();
+            var msg = 'تم تسجيل ' + (pref === juzEndPage(juzOf(pref)) ? (juzOf(pref) + ' جزءًا (' + pref + ' صفحة)') : ('حتى صفحة ' + pref + ' — الجزء ' + juzOf(pref))) + ' ✓';
+            if (added) msg += ' أُضيفت ' + added + ' صفحة جديدة للمراجعة، ويمكنك توزيعها ببطاقة الاستدراك.';
+            if (pref > endP) msg += ' ملحوظة: لديك صفحات مسجلة بعد هذا الحد ولم تُمسَح.';
+            alert(msg);
             render();
             return;
         }
@@ -963,6 +1023,7 @@ h2.c-rev { color: #92400e; }
         saveSettings(); render();
     });
     el('setUnit').addEventListener('change', function () { settings.unit = el('setUnit').value; saveSettings(); render(); });
+    el('setCatchDay').addEventListener('change', function () { settings.catchDay = el('setCatchDay').value; saveSettings(); render(); });
     document.addEventListener('change', function (ev) {
         var t = ev.target;
         if (t && t.id === 'goalDate') {
@@ -1018,6 +1079,7 @@ h2.c-rev { color: #92400e; }
     applyTypography();
     render();
     el('appVer').textContent = 'الإصدار ' + APP_VERSION;
+    el('appVerHome').textContent = 'الإصدار ' + APP_VERSION;
     el('btnUpdate').addEventListener('click', function () {
         if (!('serviceWorker' in navigator)) { alert('افتح التطبيق من كروم لتحديثه'); return; }
         navigator.serviceWorker.getRegistration().then(function (r) {
