@@ -189,7 +189,7 @@ body { display: flex; flex-direction: column; }
 
         <div class="page" data-page="goal">
             <div class="card k-teal">
-                <h2>قد إيه حفظت من القرآن</h2>
+                <div class="row between"><h2>قد إيه حفظت من القرآن</h2><span class="muted" id="hijri"></span></div>
                 <div id="ringBox"></div>
                 <div class="statgrid">
                     <div class="stat tile-m"><b id="stM" class="c-m">0</b><span>متقن</span></div>
@@ -199,7 +199,7 @@ body { display: flex; flex-direction: column; }
                 </div>
                 <div class="bar"><i id="stBar" style="width:0%"></i></div>
                 <div class="muted" id="stLine"></div>
-                <div class="muted" id="hijri" style="text-align:center"></div>
+
             </div>
             <div class="card k-amber" id="goalCard"></div>
         </div>
@@ -628,7 +628,7 @@ body { display: flex; flex-direction: column; }
         var juzTxt = juzN >= 1 ? ' (' + arCount(juzN, 'جزء واحد', 'جزأين', 'أجزاء', 'جزءًا') + ')' : '';
         var cntTxt = arCount(cnt, 'صفحة واحدة', 'صفحتين', 'صفحات', 'صفحة');
         var perDayTxt = (perDay > 0 && perDay < 0.5) ? 'أقل من نص ربع' : ('حوالي ' + fmtHalf(perDay) + ' ربع');
-        return name + ': ' + cntTxt + juzTxt + ' ≈ ' + fmtHalf(rub3) + ' ربع. بفتراتك دي بتتقسّم على دورة ' + cyc + ' يوم فيها ' + arCount(g.length, 'مراجعة واحدة', 'مراجتين', 'مراجعات', 'مراجعة') + ' — يعني ورد مراجعة ' + perDayTxt + ' كل يوم.';
+        return name + ': ' + cntTxt + juzTxt + ' ≈ ' + fmtHalf(rub3) + ' ربع. دورة ' + cyc + ' يوم، فيها ' + arCount(g.length, 'مراجعة واحدة', 'مراجتين', 'مراجعات', 'مراجعة') + ' — يعني ' + perDayTxt + ' كل يوم.';
     }
     function renderGapCalcs() {
         var en = el('gapsNewCalc'); if (en) en.textContent = gapCalcText('n');
@@ -870,7 +870,7 @@ body { display: flex; flex-direction: column; }
         var pct = totMem * 100 / KH_TOTAL;
         var pctTxt = pct >= 10 ? String(Math.round(pct)) : (pct > 0 ? String(Math.round(pct * 10) / 10) : '0');
         var juzTxt = fmtHalf(totMem / 20.1);
-        var svg = '<svg viewBox="0 0 100 100" width="176" height="176" role="img" aria-label="نسبة المحفوظ من القرآن">' +
+        var svg = '<svg viewBox="0 0 100 100" width="150" height="150" role="img" aria-label="نسبة المحفوظ من القرآن">' +
             '<circle cx="50" cy="50" r="' + r + '" fill="none" stroke="#ece5d0" stroke-width="' + sw + '"/>' +
             (part ? '<path d="' + part + '" fill="none" stroke="#e0a92e" stroke-width="' + sw + '"/>' : '') +
             (full ? '<path d="' + full + '" fill="none" stroke="#0e7a44" stroke-width="' + sw + '"/>' : '') +
@@ -2058,4 +2058,4 @@ body { display: flex; flex-direction: column; }
 })();
 </script>
 </body>
-           </html>
+                    </html>
