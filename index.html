@@ -845,7 +845,7 @@ h2.c-salah { color: #6d28d9; }
         var out = '<div class="muted" style="font-weight:700;color:#0a5c33">تم النهارده ✓ — لو دُست بالغلط، اضغط «تراجع»</div>';
         out += e.map(function (x) {
             return '<div class="planitem" style="background:#eef8f1;border-color:#bfe6cf"><div><div class="pi-name">' + x.label + '</div>' +
-                '<div class="pi-sub">' + x.snaps.length + ' صفحة</div></div>' +
+                '<div class="pi-sub">' + arCount(x.snaps.length, 'صفحة واحدة', 'صفحتين', 'صفحات', 'صفحة') + '</div></div>' +
                 '<button class="btn btn-small" data-revundo="' + x.id + '">↩ تراجع</button></div>';
         }).join('');
         return out;
@@ -1649,7 +1649,7 @@ h2.c-salah { color: #6d28d9; }
             var ruId = t.getAttribute('data-revundo');
             var ruE = revEntries().filter(function (x) { return x.id === ruId; })[0];
             if (!ruE) return;
-            if (!confirm('تلغي «' + ruE.label + '» وترجّع ' + ruE.snaps.length + ' صفحة زي ما كانت؟')) return;
+            if (!confirm('تلغي «' + ruE.label + '» وترجّع ' + arCount(ruE.snaps.length, 'صفحة واحدة', 'صفحتين', 'صفحات', 'صفحة') + ' زي ما كانت؟')) return;
             revUndo(ruId);
             render();
             return;
@@ -1893,4 +1893,4 @@ h2.c-salah { color: #6d28d9; }
 })();
 </script>
 </body>
-</html>
+                </html>
