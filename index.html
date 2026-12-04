@@ -38,7 +38,7 @@ body {
 .chip { padding: 6px 13px; border-radius: 999px; border: 1px solid #c9c19c; background: #f3eeda; color: #33301f; font-size: 0.88rem; font-family: inherit; cursor: pointer; }
 .chip.on { background: #0e7a44; color: #fff; border-color: #0e7a44; font-weight: 700; }
 .row.between { justify-content: space-between; }
-.statgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; text-align: center; }
+.statgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; }
 .stat { background: #f3eeda; border: 1px solid #e3dcc4; border-radius: 12px; padding: 8px 4px; }
 .stat b { display: block; font-size: 1.29rem; color: #4b5527; }
 .stat span { font-size: 0.71rem; color: #7a7355; }
@@ -100,421 +100,310 @@ h2.c-salah { color: #6d28d9; }
 .salahbar { height: 10px; border-radius: 6px; background: #ece5f8; overflow: hidden; }
 .salahbar i { display: block; height: 100%; background: linear-gradient(90deg,#8b5cf6,#6d28d9); }
 
-
-/* ===== v22: شاشة واحدة بلا تمرير ===== */
-html, body { height: 100%; overflow: hidden; }
-body { display: flex; flex-direction: column; }
-.wrap { flex: 1 1 auto; min-height: 0; width: 100%; max-width: 560px; margin: 0 auto; padding: 8px 10px 0; display: flex; flex-direction: column; gap: 6px; overflow: hidden; }
-.navbar { position: static; flex: 0 0 auto; }
-.view { flex: 1 1 auto; min-height: 0; display: none; flex-direction: column; gap: 6px; overflow: hidden; }
-.view.on { display: flex; }
-.pgbar { flex: 0 0 auto; display: flex; gap: 4px; }
-.pgbar button { flex: 1; padding: 7px 2px; font-size: 0.78rem; font-weight: 800; border-radius: 10px; border: 1.5px solid #ddd3bd; background: #fffdf8; color: #6b6252; font-family: inherit; cursor: pointer; }
-.pgbar button.on { background: #17255c; border-color: #17255c; color: #fff; }
-.page { flex: 1 1 auto; min-height: 0; display: none; flex-direction: column; gap: 5px; overflow: hidden; }
-.page.on { display: flex; }
-.card { flex: 0 0 auto; padding: 8px 10px; gap: 5px; }
-.card h2 { font-size: 1rem; }
-.card.fill { flex: 1 1 auto; min-height: 0; overflow: hidden; }
-.mushafbox.fit { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; }
-.mushafbox.fit img { height: 100%; width: auto; max-width: 100%; object-fit: contain; }
-#planRev { max-height: none; overflow: hidden; flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 6px; }
-.listpager { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-.listpager button { padding: 5px 12px; font-size: 0.8rem; }
-.revlist { flex: 1 1 auto; min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: 6px; }
-.mini { gap: 4px; }
-.mini button { padding: 6px 2px; font-size: 0.74rem; }
-.planitem { padding: 7px 10px; }
-.planitem .pi-name { font-size: 0.88rem; }
-.planitem .pi-sub { font-size: 0.72rem; }
-.btn { padding: 8px 12px; font-size: 0.88rem; }
-.btn-small { padding: 5px 9px; font-size: 0.78rem; }
-.muted { font-size: 0.76rem; }
-
-/* ===== v23: ألوان وهوية لكل قسم ===== */
-.pgbar button.on.k-green { background: #0e7a44; border-color: #0e7a44; }
-.pgbar button.on.k-teal  { background: #0f766e; border-color: #0f766e; }
-.pgbar button.on.k-amber { background: #b45309; border-color: #b45309; }
-.pgbar button.on.k-violet{ background: #6d28d9; border-color: #6d28d9; }
-.pgbar button.on.k-slate { background: #334155; border-color: #334155; }
-.card.k-green  { background: #eef8f1; border-color: #bfe6cf; }
-.card.k-blue   { background: #f1f7fd; border-color: #cfe3f7; }
-.card.k-teal   { background: #edfaf7; border-color: #b7ddd0; }
-.card.k-amber  { background: #fdf6e7; border-color: #f0d9ae; }
-.card.k-violet { background: #f8f4fe; border-color: #ddd0f5; }
-.card.k-slate  { background: #f5f7f9; border-color: #d7dde4; }
-.card.k-green h2  { color: #0a5c33; }
-.card.k-blue h2   { color: #17255c; }
-.card.k-teal h2   { color: #0f766e; }
-.card.k-amber h2  { color: #92400e; }
-.card.k-violet h2 { color: #6d28d9; }
-.card.k-slate h2  { color: #334155; }
-.navbar button.on { color: #0e7a44; }
-.sg { margin: 6px 0 2px; padding: 6px 10px; border-radius: 10px; font-weight: 800; font-size: 0.86rem; color: #fff; }
-.sg-teal { background: linear-gradient(90deg,#14b8a6,#0f766e); }
-.sg-green { background: linear-gradient(90deg,#22b573,#0a5c33); }
-.sg-amber { background: linear-gradient(90deg,#f59e0b,#b45309); }
-.sg-violet { background: linear-gradient(90deg,#8b5cf6,#6d28d9); }
 </style>
 </head>
 <body>
 <div class="wrap">
+    <header class="hero">
+        <h1>رحلتي مع القرآن العظيم</h1>
+        <div class="hijri" id="hijri"></div>
+        <div class="verse">وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا</div>
+        <div class="hijri" style="opacity:.75" id="appVerHome"></div>
+    </header>
 
-        <section id="view-home" class="view">
-        <div class="pgbar" data-view="home">
-            <button type="button" data-pg="today" class="k-green">اليوم</button>
-            <button type="button" data-pg="goal" class="k-teal">الهدف</button>
-            <button type="button" data-pg="rev" class="k-amber">المراجعة</button>
+    <section id="view-home" class="view" style="display:none; flex-direction:column; gap:16px;">
+        <div class="segnav" id="segNav">
+            <button type="button" data-seg="today" class="seg-today">اليوم</button>
+            <button type="button" data-seg="goal" class="seg-goal">الهدف</button>
         </div>
-
-        <div class="page on" data-page="today">
-            <div class="card k-green">
-                <h2 class="c-new">حفظ اليوم الجديد</h2>
-                <div class="row between">
-                    <span class="muted">بداية الحفظ: سورة</span>
-                    <select id="planStart" aria-label="بداية الحفظ بالسورة"></select>
-                </div>
-                <div class="row between">
-                    <span class="muted">أو صفحة بعينها</span>
-                    <span><input type="number" id="planStartPage" min="1" max="604" style="width:75px"> <span class="muted" id="planStartPageInfo"></span></span>
-                </div>
-                <div id="planNew"></div>
+        <div class="card" data-seg="goal">
+            <h2>ملخّص الحفظ</h2>
+            <div class="statgrid">
+                <div class="stat tile-m"><b id="stM" class="c-m">0</b><span>متقن</span></div>
+                <div class="stat tile-r"><b id="stR" class="c-r">0</b><span>أُراجع</span></div>
+                <div class="stat tile-h"><b id="stH" class="c-h">0</b><span>أحفظ</span></div>
+                <div class="stat"><b id="stLeft">604</b><span>الباقي</span></div>
             </div>
-            <div class="card k-blue">
-                <h2>ورد المراجعة النهارده (قديم + جديد)</h2>
-                <div id="dayPlanBox"></div>
-            </div>
-            <div class="card k-violet" id="salahCard"></div>
+            <div class="bar"><i id="stBar" style="width:0%"></i></div>
+            <div class="muted" id="stLine"></div>
         </div>
-
-        <div class="page" data-page="goal">
-            <div class="card k-teal">
-                <div class="row between"><h2>قد إيه حفظت من القرآن</h2><span class="muted" id="hijri"></span></div>
-                <div id="ringBox"></div>
-                <div class="statgrid">
-                    <div class="stat tile-m"><b id="stM" class="c-m">0</b><span>متقن</span></div>
-                    <div class="stat tile-r"><b id="stR" class="c-r">0</b><span>أُراجع</span></div>
-                    <div class="stat tile-h"><b id="stH" class="c-h">0</b><span>أحفظ</span></div>
-                    <div class="stat"><b id="stLeft">604</b><span>الباقي</span></div>
+        <div class="card" id="goalCard" data-seg="goal" style="border-color:#bfe6cf;background:#eef8f1"></div>
+        <div class="card" data-seg="goal">
+            <details>
+                <summary>تسجيل محفوظ سابق (بالصفحات)</summary>
+                <div class="muted">لأجزاء كاملة من البداية: خانة «ختمتُ حتى الآن» أعلى هذا التبويب. هنا: سجّل نطاق صفحات وحدد نوعه — المسجَّل من قبل لن يتغيّر.</div>
+                <div class="row">
+                    <span>من صفحة</span>
+                    <input type="number" id="rngFrom" min="1" max="604" style="width:75px">
+                    <span>إلى صفحة</span>
+                    <input type="number" id="rngTo" min="1" max="604" style="width:75px">
                 </div>
-                <div class="bar"><i id="stBar" style="width:0%"></i></div>
-                <div class="muted" id="stLine"></div>
-
-            </div>
-            <div class="card k-amber" id="goalCard"></div>
+                <div class="muted" id="rngInfo"></div>
+                <div class="row">
+                    <label><input type="radio" name="rngCat" value="n" checked> ماضٍ جديد</label>
+                    <label><input type="radio" name="rngCat" value="o"> ماضٍ قديم</label>
+                </div>
+                <button class="btn btn-primary" id="btnRange">سجّل النطاق</button>
+            </details>
         </div>
+        <div class="card" data-seg="goal">
+            <details>
+                <summary>حذف تسجيل محفوظ (بالصفحات)</summary>
+                <div class="muted">لو سجّلت نطاقًا بالغلط: اكتب حدوده واحذفه. بيتمسح من المحفوظ والمراجعة معًا، ولا رجوع بعد الحذف.</div>
+                <div class="row">
+                    <span>من صفحة</span>
+                    <input type="number" id="delFrom" min="1" max="604" style="width:75px">
+                    <span>إلى صفحة</span>
+                    <input type="number" id="delTo" min="1" max="604" style="width:75px">
+                </div>
+                <div class="muted" id="delInfo"></div>
+                <button class="btn" id="btnDelRange" style="border-color:#e8c88a;color:#92400e">احذف النطاق</button>
+            </details>
+        </div>
+        <div class="card" data-seg="today">
+            <h2 class="c-new">حفظ اليوم الجديد (الحاضر)</h2>
+            <div class="row between">
+                <span class="muted">بداية الحفظ: سورة</span>
+                <select id="planStart" aria-label="بداية الحفظ بالسورة"></select>
+            </div>
+            <div class="row between">
+                <span class="muted">أو صفحة بعينها</span>
+                <span><input type="number" id="planStartPage" min="1" max="604" style="width:75px"> <span class="muted" id="planStartPageInfo"></span></span>
+            </div>
+            <div id="planNew"></div>
+        </div>
+        <div class="card" data-seg="today">
+            <h2 class="c-rev">مراجعة اليوم</h2>
+            <div id="planRev"></div>
+        </div>
+        <div id="catchupBox" data-seg="today"></div>
+        <div class="card" id="salahCard" data-seg="today" style="border-color:#ddd0f5;background:#f9f5fe"></div>
+    </section>
 
-        <div class="page" data-page="rev">
-            <div id="catchupBox"></div>
-            <div class="card fill k-amber">
-                <h2 class="c-rev">مراجعة اليوم</h2>
-                <div id="planRev"></div>
+    <section id="view-mushaf" class="view" style="display:none; flex-direction:column; gap:16px;">
+        <div class="card">
+            <div class="row between">
+                <select id="surahSel" aria-label="اختيار السورة"></select>
+                <button class="btn btn-small" id="btnSetStart">اجعلها بداية الخطة</button>
             </div>
-            <div class="card k-slate">
-                <details>
-                    <summary>تسجيل محفوظ سابق (بالصفحات)</summary>
-                    <div class="muted">سجّل نطاق صفحات وحدد نوعه — المسجَّل من قبل لن يتغيّر.</div>
-                    <div class="row">
-                        <span>من صفحة</span>
-                        <input type="number" id="rngFrom" min="1" max="604" style="width:75px">
-                        <span>إلى صفحة</span>
-                        <input type="number" id="rngTo" min="1" max="604" style="width:75px">
-                    </div>
-                    <div class="muted" id="rngInfo"></div>
-                    <div class="row">
-                        <label><input type="radio" name="rngCat" value="n" checked> ماضٍ جديد</label>
-                        <label><input type="radio" name="rngCat" value="o"> ماضٍ قديم</label>
-                    </div>
-                    <button class="btn btn-primary" id="btnRange">سجّل النطاق</button>
-                </details>
+            <div class="pagenav">
+                <button class="btn btn-small" id="pgPrev">الصفحة السابقة</button>
+                <b id="pgInfo"></b>
+                <button class="btn btn-small" id="pgNext">الصفحة التالية</button>
             </div>
-            <div class="card k-slate">
-                <details>
-                    <summary>حذف تسجيل محفوظ</summary>
-                    <div class="muted">لو سجّلت نطاقًا بالغلط: اكتب حدوده واحذفه. لا رجوع بعد الحذف.</div>
-                    <div class="row">
-                        <span>من صفحة</span>
-                        <input type="number" id="delFrom" min="1" max="604" style="width:75px">
-                        <span>إلى صفحة</span>
-                        <input type="number" id="delTo" min="1" max="604" style="width:75px">
-                    </div>
-                    <div class="muted" id="delInfo"></div>
-                    <button class="btn" id="btnDelRange" style="border-color:#e8c88a;color:#92400e">احذف النطاق</button>
-                </details>
+            <div class="mushafbox"><img id="pgImg" alt="صفحة من مصحف المدينة"></div>
+            <div class="row" id="pgStatusRow">
+                <span>الحالة:</span> <span class="badge b-new" id="pgBadge">جديد</span>
+            </div>
+            <div class="row">
+                <button class="btn btn-primary" id="btnMemorized">حفظتُها</button>
+                <button class="btn btn-soft" id="btnHalf" style="display:none">حفظتُ النصف الأول</button>
+                <button class="btn btn-soft" id="btnMastered">متقنة</button>
+                <button class="btn btn-soft" id="btnWeak">☆ علّم كموضع ضعف</button>
+                <button class="btn btn-soft" id="btnResetPage">إعادة ضبط</button>
+                <button class="btn btn-soft" id="btnTestThis">اختبر نفسك</button>
             </div>
         </div>
     </section>
 
-        <section id="view-mushaf" class="view">
-        <div class="page on" data-page="mushaf">
-            <div class="card fill">
-                <div class="row between">
-                    <select id="surahSel" aria-label="اختيار السورة"></select>
-                    <button class="btn btn-small" id="btnSetStart">اجعلها بداية الخطة</button>
+    <section id="view-test" class="view" style="display:none; flex-direction:column; gap:16px;">
+        <div class="card" id="testCard">
+            <h2>اختبر نفسك</h2>
+            <div class="muted" id="testInfo"></div>
+            <div class="mushafbox" id="testBox">
+                <img id="testImg" alt="صفحة الاختبار">
+                <div class="cover" id="testCover">
+                    <p>اقرأ الصفحة من حفظك</p>
+                    <span>ثم اكشفها لتتحقق</span>
+                    <div class="row" style="justify-content:center">
+                        <button class="btn btn-small" id="btnHint" style="display:none">تلميح: أول الصفحة</button>
+                        <button class="btn btn-small btn-primary" id="btnStep">اكشف الجزء التالي</button>
+                        <button class="btn btn-small" id="btnReveal">اكشف كاملة</button>
+                    </div>
                 </div>
-                <div class="pagenav">
-                    <button class="btn btn-small" id="pgPrev">السابق</button>
-                    <b id="pgInfo"></b>
-                    <button class="btn btn-small" id="pgNext">التالي</button>
-                </div>
-                <div class="mushafbox fit"><img id="pgImg" alt="صفحة من مصحف المدينة"></div>
-                <div class="row" id="pgStatusRow">
-                    <span>الحالة:</span> <span class="badge b-new" id="pgBadge">جديد</span>
-                    <button class="btn btn-small" id="btnTestThis">اختبر نفسك</button>
-                </div>
-                <div class="row">
-                    <button class="btn btn-primary btn-small" id="btnMemorized">حفظتُها</button>
-                    <button class="btn btn-soft btn-small" id="btnHalf" style="display:none">حفظتُ النصف الأول</button>
-                    <button class="btn btn-soft btn-small" id="btnMastered">متقنة</button>
-                    <button class="btn btn-soft btn-small" id="btnWeak">☆ ضعف</button>
-                    <button class="btn btn-soft btn-small" id="btnResetPage">إعادة ضبط</button>
-                </div>
+            </div>
+            <div class="row" id="gradeRow" style="display:none">
+                <button class="btn btn-primary" id="btnPass">نجحتُ، الحمد لله</button>
+                <button class="btn btn-soft" id="btnFail">أحتاج مراجعة أخرى</button>
+            </div>
+            <div class="row" id="markRow" style="display:none">
+                <button class="btn btn-primary" id="btnMarkMem">سجّلها كمحفوظة</button>
+            </div>
+            <div class="row between">
+                <button class="btn btn-small" id="btnTestPrev">السابق</button>
+                <span class="muted" id="testCount"></span>
+                <button class="btn btn-small" id="btnTestNext">التالي</button>
             </div>
         </div>
     </section>
 
-        <section id="view-test" class="view">
-        <div class="page on" data-page="test">
-            <div class="card fill" id="testCard">
-                <div class="row between">
-                    <h2 style="margin:0">اختبر نفسك</h2>
-                    <span class="muted" id="testCount"></span>
-                </div>
-                <div class="muted" id="testInfo"></div>
-                <div class="mushafbox fit" id="testBox">
-                    <img id="testImg" alt="صفحة الاختبار">
-                    <div class="cover" id="testCover">
-                        <p>اقرأ الصفحة من حفظك</p>
-                        <span>ثم اكشفها لتتحقق</span>
-                        <div class="row" style="justify-content:center">
-                            <button class="btn btn-small" id="btnHint" style="display:none">تلميح: أول الصفحة</button>
-                            <button class="btn btn-small btn-primary" id="btnStep">اكشف الجزء التالي</button>
-                            <button class="btn btn-small" id="btnReveal">اكشف كاملة</button>
-                        </div>
-                    </div>
-                </div>
-                <div class="row" id="gradeRow" style="display:none">
-                    <button class="btn btn-primary" id="btnPass">نجحتُ، الحمد لله</button>
-                    <button class="btn btn-soft" id="btnFail">أحتاج مراجعة أخرى</button>
-                </div>
-                <div class="row" id="markRow" style="display:none">
-                    <button class="btn btn-primary" id="btnMarkMem">سجّلها كمحفوظة</button>
-                </div>
-                <div class="row between">
-                    <button class="btn btn-small" id="btnTestPrev">السابق</button>
-                    <button class="btn btn-small" id="btnTestNext">التالي</button>
-                </div>
+    <section id="view-progress" class="view" style="display:none; flex-direction:column; gap:16px;">
+        <details class="card" id="guideCard">
+            <summary>دليل الاستخدام — ٥ خطوات</summary>
+            <ol style="margin:6px 0 0;padding-right:20px;display:flex;flex-direction:column;gap:6px">
+                <li>سجّل ما ختمته: عدد الأجزاء في تبويب «الهدف» ثم «سجّل».</li>
+                <li>اضبط وردك من «الضبط»: وحدة الحفظ، الورد اليومي، فترات المراجعة.</li>
+                <li>احفظ ورد اليوم من تبويب «اليوم».</li>
+                <li>راجع المستحق من «مراجعة اليوم» واضغط ✓ لما تخلص.</li>
+                <li>لو تأخرت، وزّع المتأخر من كارت «المراجعة المتأخرة» تحت «مراجعة اليوم».</li>
+            </ol>
+        </details>
+        <div class="card">
+            <h2>الإعدادات</h2>
+            <div class="sg sg-slate">النظام والتحديث ⚙️</div>
+            <div class="row between">
+                <span>إصدار التطبيق</span>
+                <span class="muted" id="appVer"></span>
             </div>
+            <button class="btn" id="btnUpdate">تحديث التطبيق الآن</button>
+            <div class="muted">عند وجود تحديث سيُعاد فتح التطبيق تلقائيًا.</div>
+            <div class="row" style="margin-top:4px">
+                <button class="btn btn-small" id="btnResetAll" style="border-color:#e8c88a;color:#92400e">تصفير كل التقدّم</button>
+            </div>
+            <div class="muted">يمسح المحفوظ المسجَّل وختمة الصلاة بالمحفوظ ويرجّعهم صفر. إعداداتك بتفضل زي ما هي — خد نسخة احتياطية من أسفل الصفحة الأول لو محتاجها.</div>
+            <div class="sg sg-teal">المظهر والخط 🎨</div>
+            <div class="row between">
+                <span>حجم الخط</span>
+                <select id="setFontSize">
+                    <option value="s">صغير</option>
+                    <option value="m">متوسط</option>
+                    <option value="l">كبير</option>
+                    <option value="xl">كبير جدًا</option>
+                </select>
+            </div>
+            <div class="row between">
+                <span>وزن الخط</span>
+                <select id="setFontW">
+                    <option value="thin">رفيع</option>
+                    <option value="reg">عادي</option>
+                    <option value="bold">عريض</option>
+                </select>
+            </div>
+            <div class="sg sg-green">الحفظ الجديد 📖</div>
+            <div class="row between">
+                <span>بداية الخطة</span>
+                <span class="muted" id="setStartInfo"></span>
+            </div>
+            <div class="row between">
+                <span>وحدة الحفظ</span>
+                <select id="setUnit">
+                    <option value="page">بالصفحة</option>
+                    <option value="rub3">بالربع (ربع الحزب)</option>
+                    <option value="hizb">بالحزب</option>
+                    <option value="surah">بالسورة</option>
+                </select>
+            </div>
+            <div class="row between">
+                <span>الورد الجديد يوميًا</span>
+                <select id="setDaily">
+                    <option value="0.5">نصف صفحة</option>
+                    <option value="1">صفحة واحدة</option>
+                    <option value="2">صفحتان</option>
+                    <option value="custom">عدد مخصص</option>
+                </select>
+            </div>
+            <div class="row between" id="customRow" style="display:none">
+                <span>العدد المخصص (صفحات)</span>
+                <input type="number" id="setDailyN" min="1" max="20" value="3" style="width:70px">
+            </div>
+            <div class="sg sg-amber">المراجعة 🔁</div>
+            <div class="row between">
+                <span>نظام المراجعة</span>
+                <select id="setReview">
+                    <option value="spaced">تكرار متباعد (يوم، 3 أيام، أسبوع...)</option>
+                    <option value="weekly">حلقة أسبوعية (آخر 7 أيام يوميًا)</option>
+                </select>
+            </div>
+            <div class="row between">
+                <span>وحدة المراجعة</span>
+                <select id="setRevUnit">
+                    <option value="rub3">بالأرباع (ربع الحزب)</option>
+                    <option value="page">بالصفحات</option>
+                </select>
+            </div>
+            <div class="row between">
+                <span>أيام الاستدراك</span>
+                <span class="muted">يوم أو أكتر في الأسبوع للمراجعات المتأخرة</span>
+            </div>
+            <div class="chiprow" id="catchDaysChips"></div>
+            <div class="muted">لو مش عايز أيام استدراك، سيب الأيام كلها مطفية.</div>
+            <div class="row between">
+                <span>فترات الماضي الجديد (أيام)</span>
+                <span><input type="text" id="gapsNewText" dir="ltr" style="width:130px"> <button class="btn btn-small" id="gapsNewSave">حفظ</button></span>
+            </div>
+            <div class="muted" id="gapsNewCalc"></div>
+            <div class="row between">
+                <span>بداية مراجعة الماضي الجديد</span>
+                <span>
+                    <button class="btn btn-small sd-btn" data-sd="n" data-off="0">النهارده</button>
+                    <button class="btn btn-small sd-btn" data-sd="n" data-off="1">بكره</button>
+                    <button class="btn btn-small sd-btn" data-sd="n" data-off="2">بعد بكره</button>
+                    <button class="btn btn-small sd-btn" data-sd="n" data-off="-1">امسح</button>
+                </span>
+            </div>
+            <div class="row between">
+                <span class="muted">أو اختر تاريخًا</span>
+                <input type="date" id="startNew">
+            </div>
+            <div class="muted" id="startNewInfo"></div>
+            <div class="row between">
+                <span>فترات الماضي القديم (أيام)</span>
+                <span><input type="text" id="gapsOldText" dir="ltr" style="width:130px"> <button class="btn btn-small" id="gapsOldSave">حفظ</button></span>
+            </div>
+            <div class="muted" id="gapsOldCalc"></div>
+            <div class="row between">
+                <span>بداية مراجعة الماضي القديم</span>
+                <span>
+                    <button class="btn btn-small sd-btn" data-sd="o" data-off="0">النهارده</button>
+                    <button class="btn btn-small sd-btn" data-sd="o" data-off="1">بكره</button>
+                    <button class="btn btn-small sd-btn" data-sd="o" data-off="2">بعد بكره</button>
+                    <button class="btn btn-small sd-btn" data-sd="o" data-off="-1">امسح</button>
+                </span>
+            </div>
+            <div class="row between">
+                <span class="muted">أو اختر تاريخًا</span>
+                <input type="date" id="startOld">
+            </div>
+            <div class="muted" id="startOldInfo"></div>
+            <div class="muted">اكتب الفترات مفصولة بفواصل مثل: 1,3,7,14. تاريخ البداية يُطبَّق على التسجيلات الجديدة.</div>
+            <div class="row" style="margin-top:4px">
+                <button class="btn btn-small" id="btnResetReview" style="border-color:#e8c88a;color:#92400e">تصفير المراجعات</button>
+            </div>
+            <div class="muted">بيرجّع كل صفحاتك لأول مرحلة مراجعة وتبدأ من بكره. المحفوظ نفسه يفضل مسجَّل زي ما هو.</div>
+            <div class="sg sg-violet">الصلاة بالمحفوظ 🕌</div>
+            <div class="row between">
+                <span>هدف الصلاة بالمحفوظ أسبوعيًا</span>
+                <span><input type="number" id="setSalahN" min="1" max="100" value="1" style="width:64px">
+                <select id="setSalahUnit">
+                    <option value="juz">جزء / أسبوع</option>
+                    <option value="page">صفحة / أسبوع</option>
+                </select></span>
+            </div>
+            <div class="muted">بطاقتها في تبويب «اليوم» بالرئيسية، تحت المراجعة.</div>
+            <div class="row between">
+                <span>أسلوب الكشف في الاختبار</span>
+                <select id="setReveal">
+                    <option value="gradual">تدريجي (جزءًا جزءًا)</option>
+                    <option value="whole">الصفحة كاملة</option>
+                    <option value="hint">تلميح أول الصفحة ثم الكشف</option>
+                </select>
+            </div>
+
         </div>
-    </section>
-
-        <section id="view-progress" class="view">
-        <div class="pgbar" data-view="progress">
-            <button type="button" data-pg="gen" class="k-slate">عام</button>
-            <button type="button" data-pg="rev" class="k-amber">المراجعة</button>
-            <button type="button" data-pg="split" class="k-teal">التقسيم</button>
+        <div class="card" style="border-color:#bfe0dd;background:#eff7f6">
+            <h2 style="color:#0f766e">القراءة بلا إنترنت</h2>
+            <div class="muted" id="dlStatus"></div>
+            <div class="bar"><i id="dlBar" style="width:0%"></i></div>
+            <button class="btn btn-soft" id="btnDownload">تنزيل كل صفحات المصحف</button>
         </div>
-
-        <div class="page on" data-page="gen">
-
-            <div class="card k-slate">
-                <div class="row between">
-                    <span>إصدار التطبيق</span>
-                    <span class="muted" id="appVer"></span>
-                </div>
-                <button class="btn btn-small" id="btnUpdate">تحديث التطبيق الآن</button>
-                <div class="row between">
-                    <span>حجم الخط</span>
-                    <select id="setFontSize">
-                        <option value="s">صغير</option>
-                        <option value="m">متوسط</option>
-                        <option value="l">كبير</option>
-                        <option value="xl">كبير جدًا</option>
-                    </select>
-                </div>
-                <div class="row between">
-                    <span>وزن الخط</span>
-                    <select id="setFontW">
-                        <option value="thin">رفيع</option>
-                        <option value="reg">عادي</option>
-                        <option value="bold">عريض</option>
-                    </select>
-                </div>
-                <div class="row">
-                    <button class="btn btn-small" id="btnResetAll" style="border-color:#e8c88a;color:#92400e">تصفير كل التقدّم</button>
-                </div>
-                <div class="muted">يمسح المحفوظ وختمة الصلاة ويرجّعهم صفر. الإعدادات بتفضل زي ما هي.</div>
+        <div class="card" style="border-color:#f3d9a4;background:#fdf8ee">
+            <h2 style="color:#92400e">النسخ الاحتياطي</h2>
+            <div class="row">
+                <button class="btn btn-soft" id="btnExport">تصدير نسخة احتياطية</button>
+                <label class="btn btn-soft" for="importFile">استيراد نسخة</label>
+                <input type="file" id="importFile" accept="application/json" style="display:none">
             </div>
-            <div class="card">
-                <details id="guideCard">
-                    <summary>دليل الاستخدام — ٥ خطوات</summary>
-                    <ol style="margin:6px 0 0;padding-right:20px;display:flex;flex-direction:column;gap:6px">
-                        <li>سجّل ما ختمته من تبويب «الجديد» في الرئيسية.</li>
-                        <li>اضبط وردك من هنا: الحفظ، الفترات، التقسيم.</li>
-                        <li>احفظ ورد اليوم من «الجديد».</li>
-                        <li>راجع وردك من «الورد»، والمستحق من «المراجعة».</li>
-                        <li>لو تأخرت، وزّع المتأخر من كارت المراجعة المتأخرة.</li>
-                    </ol>
-                </details>
-            </div>
-
-            <div class="card k-green">
-                <div class="row between">
-                    <span>بداية الخطة</span>
-                    <span class="muted" id="setStartInfo"></span>
-                </div>
-                <div class="row between">
-                    <span>وحدة الحفظ</span>
-                    <select id="setUnit">
-                        <option value="page">بالصفحة</option>
-                        <option value="rub3">بالربع (ربع الحزب)</option>
-                        <option value="hizb">بالحزب</option>
-                        <option value="surah">بالسورة</option>
-                    </select>
-                </div>
-                <div class="row between">
-                    <span>الورد الجديد يوميًا</span>
-                    <select id="setDaily">
-                        <option value="0.5">نصف صفحة</option>
-                        <option value="1">صفحة واحدة</option>
-                        <option value="2">صفحتان</option>
-                        <option value="custom">عدد مخصص</option>
-                    </select>
-                </div>
-                <div class="row between" id="customRow" style="display:none">
-                    <span>العدد المخصص (صفحات)</span>
-                    <input type="number" id="setDailyN" min="1" max="20" value="3" style="width:70px">
-                </div>
-                <div class="row between">
-                    <span>أسلوب الكشف في الاختبار</span>
-                    <select id="setReveal">
-                        <option value="gradual">تدريجي (جزءًا جزءًا)</option>
-                        <option value="whole">الصفحة كاملة</option>
-                        <option value="hint">تلميح أول الصفحة ثم الكشف</option>
-                    </select>
-                </div>
-                <div class="row between">
-                    <span>هدف الصلاة بالمحفوظ أسبوعيًا</span>
-                    <span><input type="number" id="setSalahN" min="1" max="100" value="1" style="width:64px">
-                    <select id="setSalahUnit">
-                        <option value="juz">جزء / أسبوع</option>
-                        <option value="page">صفحة / أسبوع</option>
-                    </select></span>
-                </div>
-            </div>
-        </div>
-
-        <div class="page" data-page="rev">
-
-            <div class="card k-amber">
-                <div class="row between">
-                    <span>نظام المراجعة</span>
-                    <select id="setReview">
-                        <option value="spaced">تكرار متباعد</option>
-                        <option value="weekly">حلقة أسبوعية</option>
-                    </select>
-                </div>
-                <div class="row between">
-                    <span>وحدة المراجعة</span>
-                    <select id="setRevUnit">
-                        <option value="rub3">بالأرباع (ربع الحزب)</option>
-                        <option value="page">بالصفحات</option>
-                    </select>
-                </div>
-                <div class="row between">
-                    <span>أيام الاستدراك</span>
-                    <span class="muted">للمتأخر</span>
-                </div>
-                <div class="chiprow" id="catchDaysChips"></div>
-                <div class="row between">
-                    <span>فترات الجديد (أيام)</span>
-                    <span><input type="text" id="gapsNewText" dir="ltr" style="width:110px"> <button class="btn btn-small" id="gapsNewSave">حفظ</button></span>
-                </div>
-                <div class="muted" id="gapsNewCalc"></div>
-                <div class="row between">
-                    <span>فترات القديم (أيام)</span>
-                    <span><input type="text" id="gapsOldText" dir="ltr" style="width:110px"> <button class="btn btn-small" id="gapsOldSave">حفظ</button></span>
-                </div>
-                <div class="muted" id="gapsOldCalc"></div>
-                <div class="row between">
-                    <button class="btn btn-small" id="btnResetReview" style="border-color:#e8c88a;color:#92400e">تصفير المراجعات</button>
-                    <button class="btn btn-small" id="btnStartsToggle" data-starts="1">بدايات المراجعة</button>
-                </div>
-                <div id="revStartsBox" style="display:none">
-                    <div class="row between">
-                        <span class="muted">بداية الجديد</span>
-                        <span>
-                            <button class="btn btn-small sd-btn" data-sd="n" data-off="0">النهارده</button>
-                            <button class="btn btn-small sd-btn" data-sd="n" data-off="1">بكره</button>
-                            <button class="btn btn-small sd-btn" data-sd="n" data-off="-1">امسح</button>
-                        </span>
-                    </div>
-                    <div class="row between">
-                        <span class="muted">أو تاريخ</span>
-                        <input type="date" id="startNew">
-                    </div>
-                    <div class="muted" id="startNewInfo"></div>
-                    <div class="row between">
-                        <span class="muted">بداية القديم</span>
-                        <span>
-                            <button class="btn btn-small sd-btn" data-sd="o" data-off="0">النهارده</button>
-                            <button class="btn btn-small sd-btn" data-sd="o" data-off="1">بكره</button>
-                            <button class="btn btn-small sd-btn" data-sd="o" data-off="-1">امسح</button>
-                        </span>
-                    </div>
-                    <div class="row between">
-                        <span class="muted">أو تاريخ</span>
-                        <input type="date" id="startOld">
-                    </div>
-                    <div class="muted" id="startOldInfo"></div>
-                </div>
-            </div>
-
-            <div class="card k-slate" style="border-color:#bfe0dd;background:#eff7f6">
-                <h2 style="color:#0f766e">القراءة بلا إنترنت</h2>
-                <div class="muted" id="dlStatus"></div>
-                <div class="bar"><i id="dlBar" style="width:0%"></i></div>
-                <button class="btn btn-soft" id="btnDownload">تنزيل كل صفحات المصحف</button>
-            </div>
-            <div class="card" style="border-color:#f3d9a4;background:#fdf8ee">
-                <h2 style="color:#92400e">النسخ الاحتياطي</h2>
-                <div class="row">
-                    <button class="btn btn-soft" id="btnExport">تصدير نسخة احتياطية</button>
-                    <label class="btn btn-soft" for="importFile">استيراد نسخة</label>
-                    <input type="file" id="importFile" accept="application/json" style="display:none">
-                </div>
-                <div class="muted">بياناتك محفوظة على جهازك فقط. صدّر نسخة كل فترة.</div>
-            </div>
-        </div>
-
-        <div class="page" data-page="split">
-            <div class="card fill k-teal">
-                <div class="row between">
-                    <span>القديم: من الجزء</span>
-                    <span><input type="number" id="planOldJ1" min="1" max="30" style="width:58px"> إلى <input type="number" id="planOldJ2" min="1" max="30" style="width:58px"></span>
-                </div>
-                <div class="row between">
-                    <span>الجديد: من الجزء</span>
-                    <span><input type="number" id="planNewJ1" min="1" max="30" style="width:58px"> إلى <input type="number" id="planNewJ2" min="1" max="30" style="width:58px"></span>
-                </div>
-                <div class="muted" id="planSplitInfo"></div>
-                <div class="row between">
-                    <span>القديم على كام يوم؟</span>
-                    <input type="number" id="planOldDays" min="1" max="120" style="width:66px">
-                </div>
-                <div class="row between">
-                    <span>الجديد يلف كل كام يوم؟</span>
-                    <input type="number" id="planNewDays" min="1" max="120" style="width:66px">
-                </div>
-                <div class="muted" id="planCalcOld"></div>
-                <div class="muted" id="planCalcNew"></div>
-                <div class="muted" id="planCycleInfo"></div>
-                <div class="row">
-                    <button class="btn btn-small" id="btnPlanAuto">رتّبلي تلقائي</button>
-                    <button class="btn btn-small" id="btnPlanRestart">ابدأ الدورة النهارده</button>
-                </div>
-                <div id="planPreview"></div>
-            </div>
+            <div class="muted">بياناتك محفوظة على جهازك فقط. صدّر نسخة كل فترة.</div>
         </div>
     </section>
 </div>
@@ -529,7 +418,7 @@ body { display: flex; flex-direction: column; }
 (function () {
     'use strict';
     var KH_TOTAL = 604;
-    var APP_VERSION = '23';
+    var APP_VERSION = '20.1';
     var PAGE_CACHE = 'mo3tani-pages-v1';
     var KH_IMG = 'https://cdn.jsdelivr.net/gh/tarekeldeeb/madina_images@w1024/w1024_page';
     var KH_SURAHS = [[1, "الفاتحة", 1], [2, "البقرة", 2], [3, "آل عمران", 50], [4, "النساء", 77], [5, "المائدة", 106], [6, "الأنعام", 128], [7, "الأعراف", 151], [8, "الأنفال", 177], [9, "التوبة", 187], [10, "يونس", 208], [11, "هود", 221], [12, "يوسف", 235], [13, "الرعد", 249], [14, "ابراهيم", 255], [15, "الحجر", 262], [16, "النحل", 267], [17, "الإسراء", 282], [18, "الكهف", 293], [19, "مريم", 305], [20, "طه", 312], [21, "الأنبياء", 322], [22, "الحج", 332], [23, "المؤمنون", 342], [24, "النور", 350], [25, "الفرقان", 359], [26, "الشعراء", 367], [27, "النمل", 377], [28, "القصص", 385], [29, "العنكبوت", 396], [30, "الروم", 404], [31, "لقمان", 411], [32, "السجدة", 415], [33, "الأحزاب", 418], [34, "سبإ", 428], [35, "فاطر", 434], [36, "يس", 440], [37, "الصافات", 446], [38, "ص", 453], [39, "الزمر", 458], [40, "غافر", 467], [41, "فصلت", 477], [42, "الشورى", 483], [43, "الزخرف", 489], [44, "الدخان", 496], [45, "الجاثية", 499], [46, "الأحقاف", 502], [47, "محمد", 507], [48, "الفتح", 511], [49, "الحجرات", 515], [50, "ق", 518], [51, "الذاريات", 520], [52, "الطور", 523], [53, "النجم", 526], [54, "القمر", 528], [55, "الرحمن", 531], [56, "الواقعة", 534], [57, "الحديد", 537], [58, "المجادلة", 542], [59, "الحشر", 545], [60, "الممتحنة", 549], [61, "الصف", 551], [62, "الجمعة", 553], [63, "المنافقون", 554], [64, "التغابن", 556], [65, "الطلاق", 558], [66, "التحريم", 560], [67, "الملك", 562], [68, "القلم", 564], [69, "الحاقة", 566], [70, "المعارج", 568], [71, "نوح", 570], [72, "الجن", 572], [73, "المزمل", 574], [74, "المدثر", 575], [75, "القيامة", 577], [76, "الانسان", 578], [77, "المرسلات", 580], [78, "النبإ", 582], [79, "النازعات", 583], [80, "عبس", 585], [81, "التكوير", 586], [82, "الإنفطار", 587], [83, "المطففين", 587], [84, "الإنشقاق", 589], [85, "البروج", 590], [86, "الطارق", 591], [87, "الأعلى", 591], [88, "الغاشية", 592], [89, "الفجر", 593], [90, "البلد", 594], [91, "الشمس", 595], [92, "الليل", 595], [93, "الضحى", 596], [94, "الشرح", 596], [95, "التين", 597], [96, "العلق", 597], [97, "القدر", 598], [98, "البينة", 598], [99, "الزلزلة", 599], [100, "العاديات", 599], [101, "القارعة", 600], [102, "التكاثر", 600], [103, "العصر", 601], [104, "الهمزة", 601], [105, "الفيل", 601], [106, "قريش", 602], [107, "الماعون", 602], [108, "الكوثر", 602], [109, "الكافرون", 603], [110, "النصر", 603], [111, "المسد", 603], [112, "الإخلاص", 604], [113, "الفلق", 604], [114, "الناس", 604]];
@@ -628,321 +517,11 @@ body { display: flex; flex-direction: column; }
         var juzTxt = juzN >= 1 ? ' (' + arCount(juzN, 'جزء واحد', 'جزأين', 'أجزاء', 'جزءًا') + ')' : '';
         var cntTxt = arCount(cnt, 'صفحة واحدة', 'صفحتين', 'صفحات', 'صفحة');
         var perDayTxt = (perDay > 0 && perDay < 0.5) ? 'أقل من نص ربع' : ('حوالي ' + fmtHalf(perDay) + ' ربع');
-        return name + ': ' + cntTxt + juzTxt + ' ≈ ' + fmtHalf(rub3) + ' ربع. دورة ' + cyc + ' يوم، فيها ' + arCount(g.length, 'مراجعة واحدة', 'مراجتين', 'مراجعات', 'مراجعة') + ' — يعني ' + perDayTxt + ' كل يوم.';
+        return name + ': ' + cntTxt + juzTxt + ' ≈ ' + fmtHalf(rub3) + ' ربع. بفتراتك دي بتتقسّم على دورة ' + cyc + ' يوم فيها ' + arCount(g.length, 'مراجعة واحدة', 'مراجتين', 'مراجعات', 'مراجعة') + ' — يعني ورد مراجعة ' + perDayTxt + ' كل يوم.';
     }
     function renderGapCalcs() {
         var en = el('gapsNewCalc'); if (en) en.textContent = gapCalcText('n');
         var eo = el('gapsOldCalc'); if (eo) eo.textContent = gapCalcText('o');
-    }
-
-    // ===== خطة الورد اليومي: تقسيم الماضي القديم والجديد =====
-    function memJuzSpan() {
-        var f = 0, l = 0;
-        for (var i = 1; i <= KH_TOTAL; i++) {
-            var r = pages[String(i)];
-            if (r && r.st !== undefined) { if (!f) f = i; l = i; }
-        }
-        if (!f) return null;
-        return { j1: juzOf(f), j2: juzOf(l), p1: f, p2: l };
-    }
-    function planCfg() {
-        var span = memJuzSpan();
-        var j1 = span ? span.j1 : 1;
-        var j2 = span ? span.j2 : 10;
-        if (j2 < j1) j2 = j1;
-        var tot = j2 - j1 + 1;
-        var dNew = tot >= 3 ? 2 : 1;
-        var o1 = parseInt(settings.planOldJ1, 10) || j1;
-        var o2 = parseInt(settings.planOldJ2, 10) || (j2 - dNew);
-        var n1 = parseInt(settings.planNewJ1, 10) || (o2 + 1);
-        var n2 = parseInt(settings.planNewJ2, 10) || j2;
-        o1 = Math.max(1, Math.min(30, o1)); o2 = Math.max(1, Math.min(30, o2));
-        if (o2 < o1) o2 = o1;
-        n1 = Math.max(0, Math.min(30, n1)); n2 = Math.max(0, Math.min(30, n2));
-        var oldPages = [], newPages = [], j, p, k;
-        for (j = o1; j <= o2; j++) { for (p = KH_JUZZ[j - 1]; p <= juzEndPage(j); p++) oldPages.push(p); }
-        if (n1 >= 1 && n2 >= n1) { for (k = n1; k <= n2; k++) { for (p = KH_JUZZ[k - 1]; p <= juzEndPage(k); p++) newPages.push(p); } }
-        var od = parseInt(settings.planOldDays, 10) || Math.max(1, o2 - o1 + 1);
-        var nd = parseInt(settings.planNewDays, 10) || Math.max(1, ((n1 >= 1 && n2 >= n1) ? (n2 - n1 + 1) : 1) * 2);
-        od = Math.max(1, Math.min(120, od)); nd = Math.max(1, Math.min(120, nd));
-        return { o1: o1, o2: o2, n1: n1, n2: n2, tot: tot, oldPages: oldPages, newPages: newPages, od: od, nd: nd, hasNew: newPages.length > 0 };
-    }
-    function chunkPages(arr, n) {
-        var out = [], L = arr.length;
-        if (!L) return out;
-        n = Math.max(1, Math.min(n, L));
-        var base = Math.floor(L / n), rem = L % n, idx = 0;
-        for (var i = 0; i < n; i++) {
-            var sz = base + (i < rem ? 1 : 0);
-            if (sz <= 0) continue;
-            out.push(arr.slice(idx, idx + sz));
-            idx += sz;
-        }
-        return out;
-    }
-    function gcdN(a, b) { while (b) { var t = a % b; a = b; b = t; } return a; }
-    function planCycle() {
-        var c = planCfg();
-        c.oc = chunkPages(c.oldPages, c.od);
-        c.nc = chunkPages(c.newPages, c.nd);
-        c.cyc = c.hasNew ? Math.round(c.od * c.nd / gcdN(c.od, c.nd)) : c.od;
-        if (c.cyc > 120) c.cyc = Math.max(c.od, c.nd);
-        return c;
-    }
-    function planAnchor() { return settings.planStart || todayStr(); }
-    function planDayIdx(dstr) {
-        var a = new Date(planAnchor() + 'T12:00:00');
-        var b = new Date((dstr || todayStr()) + 'T12:00:00');
-        return Math.round((b.getTime() - a.getTime()) / 86400000);
-    }
-    function planPortion(dstr) {
-        var c = planCycle();
-        var i = planDayIdx(dstr);
-        if (i < 0) i = 0;
-        var oP = c.oc.length ? c.oc[i % c.oc.length] : [];
-        var nP = c.nc.length ? c.nc[i % c.nc.length] : [];
-        return { cfg: c, i: i, cycleDay: (i % c.cyc) + 1, oldP: oP, newP: nP };
-    }
-    function planRangeTxt(arr) {
-        if (!arr || !arr.length) return '';
-        var a = arr[0], b = arr[arr.length - 1];
-        var ja = juzOf(a), jb = juzOf(b);
-        var jz = ja === jb ? ('الجزء ' + ja) : ('الأجزاء ' + ja + '–' + jb);
-        return jz + ' · صفحات ' + a + '–' + b + ' (' + arr.length + ' صفحة)';
-    }
-    function planRangeShort(arr) {
-        if (!arr || !arr.length) return '';
-        var a = arr[0], b = arr[arr.length - 1];
-        var ja = juzOf(a), jb = juzOf(b);
-        var jz = ja === jb ? ('ج' + ja) : ('ج' + ja + '–' + jb);
-        return jz + ' ص' + a + '–' + b;
-    }
-    function planJuzTxt(n) { return arCount(n, 'جزء واحد', 'جزأين', 'أجزاء', 'جزءًا'); }
-    function planDayTxt(n) { return arCount(n, 'يوم واحد', 'يومين', 'أيام', 'يومًا'); }
-    function renderPlanSettings() {
-        var c = planCycle();
-        if (el('planOldJ1')) el('planOldJ1').value = String(c.o1);
-        if (el('planOldJ2')) el('planOldJ2').value = String(c.o2);
-        if (el('planNewJ1')) el('planNewJ1').value = String(c.n1);
-        if (el('planNewJ2')) el('planNewJ2').value = String(c.n2);
-        if (el('planOldDays')) el('planOldDays').value = String(c.od);
-        if (el('planNewDays')) el('planNewDays').value = String(c.nd);
-        var oldJ = c.o2 - c.o1 + 1;
-        var newJ = c.hasNew ? (c.n2 - c.n1 + 1) : 0;
-        var span = memJuzSpan();
-        if (el('planSplitInfo')) {
-            var t = 'القديم ' + planJuzTxt(oldJ) + ' (' + c.oldPages.length + ' صفحة)';
-            t += ' · الجديد ' + (newJ ? (planJuzTxt(newJ) + ' (' + c.newPages.length + ' صفحة)') : 'مفيش');
-            if (span) t += ' · محفوظك ' + planJuzTxt(c.tot) + ' (من الجزء ' + span.j1 + ' لـ ' + span.j2 + ')';
-            else t += ' · لسه مفيش محفوظ مسجَّل';
-            el('planSplitInfo').textContent = t;
-        }
-        var perOld = c.oldPages.length / c.od;
-        if (el('planCalcOld')) {
-            el('planCalcOld').textContent = 'القديم: ' + planJuzTxt(oldJ) + ' ÷ ' + planDayTxt(c.od) + ' = ' +
-                arCount(Math.max(1, Math.round(perOld)), 'صفحة واحدة', 'صفحتين', 'صفحات', 'صفحة') + ' يوميًا.';
-        }
-        var perNew = c.newPages.length / c.nd;
-        if (el('planCalcNew')) {
-            el('planCalcNew').textContent = c.hasNew
-                ? ('الجديد: ' + planJuzTxt(newJ) + ' ÷ ' + planDayTxt(c.nd) + ' = ' +
-                    arCount(Math.max(1, Math.round(perNew)), 'صفحة واحدة', 'صفحتين', 'صفحات', 'صفحة') + ' يوميًا، وبيلف ' +
-                    arCount(Math.max(1, Math.round(c.cyc / c.nd)), 'مرة واحدة', 'مرتين', 'مرات', 'مرة') + ' في الدورة.')
-                : 'الجديد: مفيش نطاق متحدد — القديم لوحده.';
-        }
-        if (el('planCycleInfo')) {
-            el('planCycleInfo').textContent = 'الدورة ' + planDayTxt(c.cyc) + ': القديم كل ' + planDayTxt(c.od) + '، والجديد يلف كل ' + planDayTxt(c.nd) + '.';
-        }
-        renderPlanPreview();
-    }
-    function renderPlanPreview() {
-        var box = el('planPreview');
-        if (!box) return;
-        if (!memJuzSpan()) { box.innerHTML = '<div class="muted">أول ما تسجّل محفوظك، هيظهر هنا ترتيب الدورة يوم بيوم.</div>'; return; }
-        var c = planCycle();
-        var anchor = planAnchor();
-        var per = 4;
-        var pages = Math.max(1, Math.ceil(c.cyc / per));
-        if (planPg >= pages) planPg = pages - 1;
-        var start = planPg * per;
-        var rows = Math.min(per, c.cyc - start);
-        var pager = '';
-        if (pages > 1) {
-            pager = '<span style="display:flex;gap:4px;align-items:center">' +
-                '<button class="btn btn-small" data-planpg="-1"' + (planPg <= 0 ? ' disabled' : '') + '>‹</button>' +
-                '<span class="muted">' + (planPg + 1) + ' من ' + pages + '</span>' +
-                '<button class="btn btn-small" data-planpg="1"' + (planPg >= pages - 1 ? ' disabled' : '') + '>›</button></span>';
-        }
-        var out = '<div class="row between" style="align-items:center;margin-top:2px">' +
-            '<span class="muted" style="font-weight:700">خطة الدورة (' + planDayTxt(c.cyc) + ')</span>' + pager + '</div>';
-        for (var i = start; i < start + rows; i++) {
-            var dstr = addDays(anchor, i);
-            var oP = c.oc.length ? c.oc[i % c.oc.length] : [];
-            var nP = c.nc.length ? c.nc[i % c.nc.length] : [];
-            var isToday = dstr === todayStr();
-            var bits = [];
-            if (oP.length) bits.push('قديم: ' + planRangeShort(oP));
-            if (nP.length) bits.push('جديد: ' + planRangeShort(nP));
-            out += '<div class="planitem ' + (isToday ? 'newi' : '') + '" style="flex-direction:column;align-items:stretch;gap:0;padding:4px 8px;flex:0 0 auto">' +
-                '<div class="pi-name">يوم ' + (i + 1) + (isToday ? ' (النهارده)' : '') + ' · ' + dstr.slice(8) + '/' + dstr.slice(5, 7) + '</div>' +
-                '<div class="pi-sub">' + (bits.length ? bits.join(' · ') : '—') + '</div>' +
-                '</div>';
-        }
-        box.innerHTML = out;
-    }
-    function renderDayPlan() {
-        var box = el('dayPlanBox');
-        if (!box) return;
-        var pp = planPortion(todayStr());
-        var c = pp.cfg;
-        if (!memJuzSpan()) {
-            box.innerHTML = '<div class="muted">سجّل محفوظك الأول، وبعدها هيظهر هنا ورد المراجعة النهارده: القديم فوق والجديد تحت.</div>';
-            return;
-        }
-        if (!c.oldPages.length && !c.newPages.length) {
-            box.innerHTML = '<div class="muted">سجّل محفوظك الأول، وبعدها هيظهر هنا ورد المراجعة النهارده: القديم فوق والجديد تحت.</div>';
-            return;
-        }
-        var done = !!(settings.planDone && settings.planDone[todayStr()]);
-        var out = '<div class="muted">يوم ' + pp.cycleDay + ' من دورة ' + planDayTxt(c.cyc) + (done ? ' · خلّصت ورد النهارده ✓' : '') + '</div>';
-        out += '<div class="planitem" style="flex-direction:column;align-items:stretch;gap:2px;background:#eef4fc;border-color:#cfe3f7">' +
-            '<div class="pi-name" style="color:#1e3a8a">الماضي القديم</div>' +
-            '<div class="pi-sub">' + (pp.oldP.length ? planRangeTxt(pp.oldP) : 'مفيش ورد قديم في اليوم ده') + '</div></div>';
-        out += '<div class="planitem" style="flex-direction:column;align-items:stretch;gap:2px">' +
-            '<div class="pi-name">الماضي الجديد</div>' +
-            '<div class="pi-sub">' + (pp.newP.length ? planRangeTxt(pp.newP) : 'مفيش ورد جديد في اليوم ده') + '</div></div>';
-        out += '<div class="row">' + (done
-            ? '<button class="btn btn-small" data-plandone="0">↩ تراجع عن «تم»</button>'
-            : '<button class="btn btn-primary btn-small" data-plandone="1">✓ تم — خلّصت ورد النهارده</button>') + '</div>';
-        box.innerHTML = out;
-    }
-
-    // ===== دايرة القرآن: نسبة المحفوظ =====
-    function ringUnits() {
-        var u = settings.ringUnit || 'juz';
-        var out = [], j, js, je, half, p;
-        if (u === 'hizb') {
-            for (j = 1; j <= 30; j++) {
-                js = KH_JUZZ[j - 1]; je = juzEndPage(j); half = Math.ceil((je - js + 1) / 2);
-                out.push({ s: js, e: js + half - 1 });
-                out.push({ s: js + half, e: je });
-            }
-        } else if (u === 'page') {
-            for (p = 1; p <= KH_TOTAL; p++) out.push({ s: p, e: p });
-        } else {
-            for (j = 1; j <= 30; j++) out.push({ s: KH_JUZZ[j - 1], e: juzEndPage(j) });
-        }
-        return out;
-    }
-    function arcD(a1, a2, r, cx, cy) {
-        var rad = Math.PI / 180;
-        var x1 = cx + r * Math.cos(a1 * rad), y1 = cy + r * Math.sin(a1 * rad);
-        var x2 = cx + r * Math.cos(a2 * rad), y2 = cy + r * Math.sin(a2 * rad);
-        var large = (a2 - a1) > 180 ? 1 : 0;
-        return 'M' + x1.toFixed(2) + ' ' + y1.toFixed(2) + 'A' + r + ' ' + r + ' 0 ' + large + ' 1 ' + x2.toFixed(2) + ' ' + y2.toFixed(2);
-    }
-    function renderRing() {
-        var box = el('ringBox');
-        if (!box) return;
-        var units = ringUnits();
-        var n = units.length;
-        var step = 360 / n;
-        var thin = n > 100;
-        var r = thin ? 41 : 37, sw = thin ? 6 : 11;
-        var part = '', full = '', mast = '';
-        var totMem = 0, totMas = 0;
-        units.forEach(function (u, i) {
-            var size = u.e - u.s + 1, cnt = 0, mc = 0, p, rr;
-            for (p = u.s; p <= u.e; p++) {
-                rr = pages[String(p)];
-                if (rr && rr.st !== undefined && (rr.st || 0) >= 0) { cnt++; if ((rr.st || 0) >= maxStage(rr.cat || 'n')) mc++; }
-            }
-            totMem += cnt; totMas += mc;
-            var gap = thin ? 0 : Math.min(step * 0.2, 1.4);
-            var a1 = i * step - 90 + gap / 2, a2 = (i + 1) * step - 90 - gap / 2;
-            if (a2 <= a1) a2 = a1 + 0.02;
-            var d = arcD(a1, a2, r, 50, 50);
-            if (!cnt) return;
-            if (cnt < size) part += d;
-            else if (mc >= size) mast += d;
-            else full += d;
-        });
-        var pct = totMem * 100 / KH_TOTAL;
-        var pctTxt = pct >= 10 ? String(Math.round(pct)) : (pct > 0 ? String(Math.round(pct * 10) / 10) : '0');
-        var juzTxt = fmtHalf(totMem / 20.1);
-        var svg = '<svg viewBox="0 0 100 100" width="146" height="146" role="img" aria-label="نسبة المحفوظ من القرآن">' +
-            '<circle cx="50" cy="50" r="' + r + '" fill="none" stroke="#ece5d0" stroke-width="' + sw + '"/>' +
-            (part ? '<path d="' + part + '" fill="none" stroke="#e0a92e" stroke-width="' + sw + '"/>' : '') +
-            (full ? '<path d="' + full + '" fill="none" stroke="#0e7a44" stroke-width="' + sw + '"/>' : '') +
-            (mast ? '<path d="' + mast + '" fill="none" stroke="#0f766e" stroke-width="' + sw + '"/>' : '') +
-            '<text x="50" y="48" text-anchor="middle" font-size="17" font-weight="700" fill="#17255c">' + pctTxt + '٪</text>' +
-            '<text x="50" y="59" text-anchor="middle" font-size="7" fill="#7a7355">من القرآن</text>' +
-            '<text x="50" y="69" text-anchor="middle" font-size="6.5" fill="#7a7355">≈ ' + juzTxt + ' جزء</text>' +
-            '</svg>';
-        var u = settings.ringUnit || 'juz';
-        var chips = '<div class="chiprow" style="justify-content:center">' +
-            [['juz', 'أجزاء'], ['hizb', 'أحزاب'], ['page', 'صفحات']].map(function (x) {
-                return '<button class="chip' + (u === x[0] ? ' on' : '') + '" data-ring="' + x[0] + '">' + x[1] + '</button>';
-            }).join('') + '</div>';
-        var legend = '';
-        box.innerHTML = '<div style="display:flex;justify-content:center">' + svg + '</div>' + legend + chips +
-            '<div class="muted" style="text-align:center">' + arCount(totMem, 'صفحة واحدة', 'صفحتين', 'صفحات', 'صفحة') + ' من ' + KH_TOTAL +
-            ' — والمتقن ' + arCount(totMas, 'صفحة واحدة', 'صفحتين', 'صفحات', 'صفحة') + '.</div>';
-    }
-
-    // ===== تراجع عن خطوات المراجعة (تم / تصفير) =====
-    var REVLOG_KEY = 'hifz.revlog.v1';
-    var revLog = null;
-    function loadRevLog() {
-        if (!revLog) {
-            try { revLog = JSON.parse(localStorage.getItem(REVLOG_KEY) || 'null'); } catch (e) { revLog = null; }
-            if (!revLog || !revLog.date || !revLog.entries) revLog = { date: '', entries: [] };
-        }
-        return revLog;
-    }
-    function saveRevLog() { localStorage.setItem(REVLOG_KEY, JSON.stringify(loadRevLog())); }
-    function revEntries() {
-        var l = loadRevLog();
-        var t = todayStr();
-        if (l.date !== t) { l.date = t; l.entries = []; saveRevLog(); }
-        return l.entries;
-    }
-    function revPush(kind, label, plist) {
-        var snaps = [];
-        plist.forEach(function (p) { var r = pages[String(p)]; if (r) snaps.push({ p: p, st: r.st, due: r.due }); });
-        if (!snaps.length) return;
-        var e = revEntries();
-        e.unshift({ id: 'r' + Date.now() + Math.floor(Math.random() * 1000), kind: kind, label: label, snaps: snaps });
-        if (e.length > 10) e.length = 10;
-        saveRevLog();
-    }
-    function revUndo(id) {
-        var e = revEntries();
-        for (var i = 0; i < e.length; i++) {
-            if (e[i].id === id) {
-                e[i].snaps.forEach(function (s) {
-                    var r = pages[String(s.p)];
-                    if (!r) return;
-                    if (s.st === undefined) { delete r.st; } else { r.st = s.st; }
-                    if (s.due === undefined || s.due === null) { r.due = null; } else { r.due = s.due; }
-                });
-                e.splice(i, 1);
-                savePages(); saveRevLog();
-                return true;
-            }
-        }
-        return false;
-    }
-    function revUndoHtml() {
-        var e = revEntries();
-        if (!e.length) return '';
-        var out = '<div class="muted" style="font-weight:700;color:#0a5c33">تم النهارده ✓ — لو دُست بالغلط، اضغط «تراجع»</div>';
-        out += e.map(function (x) {
-            return '<div class="planitem" style="background:#eef8f1;border-color:#bfe6cf"><div><div class="pi-name">' + x.label + '</div>' +
-                '<div class="pi-sub">' + arCount(x.snaps.length, 'صفحة واحدة', 'صفحتين', 'صفحات', 'صفحة') + '</div></div>' +
-                '<button class="btn btn-small" data-revundo="' + x.id + '">↩ تراجع</button></div>';
-        }).join('');
-        return out;
     }
     function todayStr(d) {
         var dt = d || new Date();
@@ -955,7 +534,7 @@ body { display: flex; flex-direction: column; }
     }
 
     var pages = {};
-    var settings = { start: 1, dailyNew: 1, unit: 'page', review: 'spaced', revUnit: 'rub3', reveal: 'gradual', gapsNew: [1, 3, 7, 14, 30, 60], gapsOld: [7, 30, 90], fontSize: 'm', fontW: 'reg', catchDay: '', catchDays: [], startNew: '', startOld: '', planOldJ1: 0, planOldJ2: 0, planNewJ1: 0, planNewJ2: 0, planOldDays: 0, planNewDays: 0, planStart: '', planDone: {}, ringUnit: 'juz' };
+    var settings = { start: 1, dailyNew: 1, unit: 'page', review: 'spaced', revUnit: 'rub3', reveal: 'gradual', gapsNew: [1, 3, 7, 14, 30, 60], gapsOld: [7, 30, 90], fontSize: 'm', fontW: 'reg', catchDay: '', catchDays: [], startNew: '', startOld: '' };
     var FONT_SIZES = { s: '15px', m: '17px', l: '20px', xl: '23px' };
     function applyTypography() {
         document.documentElement.style.fontSize = FONT_SIZES[settings.fontSize] || '17px';
@@ -1171,42 +750,37 @@ body { display: flex; flex-direction: column; }
             }
         }
         var prefTxt = pref ? ('حتى صفحة ' + pref + ' — الجزء ' + juzOf(pref) + (pref === juzEndPage(juzOf(pref)) ? ' مكتملاً' : '')) : 'لا شيء بعد';
-        html += '<div class="muted" style="background:#e9f6ee;border-radius:8px;padding:3px 8px">مسجَّل: <b>' + prefTxt + '</b></div>';
-        html += '<div class="row" style="margin-top:2px"><span>ختمتُ</span>' +
-            '<input type="number" id="goalJuz" min="0" max="30" placeholder="0" value="' + (pref ? juzOf(pref) : 0) + '" style="width:58px"><span>جزءًا</span>' +
-            '<span class="muted">أو صفحة</span><input type="number" id="goalJuzPage" min="1" max="604" placeholder="—" style="width:66px">' +
+        html += '<div style="background:#d9efe7;border-radius:10px;padding:8px 10px">مسجَّل الآن: <b>' + prefTxt + '</b></div>';
+        html += '<div class="row" style="margin-top:4px"><span>ختمتُ حتى الآن</span>' +
+            '<input type="number" id="goalJuz" min="0" max="30" placeholder="0" value="' + (pref ? juzOf(pref) : 0) + '" style="width:64px"><span>جزءًا كاملاً</span>' +
             '<button class="btn btn-primary btn-small" data-goaljuz="1">سجّل</button></div>' +
-            '';
+            '<div class="row"><span class="muted">أو حتى صفحة</span>' +
+            '<input type="number" id="goalJuzPage" min="1" max="604" placeholder="اختياري" style="width:86px"></div>' +
+            '<div class="muted">تُسجَّل كمحفوظ قديم وتبدأ مراجعتها. لنطاق غير متصل: «تسجيل محفوظ سابق» بالأسفل.</div>';
         var gt = settings.goalType || 'full';
         var gdl = settings.goalDeadline || (settings.goalDate ? 'date' : 'ramadan');
-        html += '<div class="row" style="border-top:1px dashed #c9c19c;padding-top:4px"><span>هدفي:</span><select id="goalType">' +
+        html += '<div style="border-top:1px dashed #c9c19c;margin-top:2px"></div>' +
+            '<div class="row"><span>هدفي:</span><select id="goalType">' +
             '<option value="full"' + (gt === 'full' ? ' selected' : '') + '>ختمة كاملة</option>' +
             '<option value="juz"' + (gt === 'juz' ? ' selected' : '') + '>عدد أجزاء</option>' +
             '<option value="pages"' + (gt === 'pages' ? ' selected' : '') + '>عدد صفحات</option></select>' +
-            '<input type="number" id="goalN" min="1" max="604" value="' + (parseInt(settings.goalN, 10) || 5) + '" style="width:62px;' + (gt === 'full' ? 'display:none' : '') + '">' +
-            '<span>الموعد:</span><select id="goalDl">' +
+            '<input type="number" id="goalN" min="1" max="604" value="' + (parseInt(settings.goalN, 10) || 5) + '" style="width:70px;' + (gt === 'full' ? 'display:none' : '') + '"></div>' +
+            '<div class="row"><span>الموعد:</span><select id="goalDl">' +
             '<option value="none"' + (gdl === 'none' ? ' selected' : '') + '>بدون موعد — على راحتي</option>' +
             '<option value="ramadan"' + (gdl === 'ramadan' ? ' selected' : '') + '>أول رمضان 1448</option>' +
             '<option value="date"' + (gdl === 'date' ? ' selected' : '') + '>تاريخ أحدده</option></select>' +
-            '<input type="date" id="goalDate" value="' + (settings.goalDate || RAMADAN_1448) + '" style="' + (gdl === 'date' ? '' : 'display:none') + '">' +
-            '<div class="muted" style="font-size:11px">يُحسب من بداية المصحف. أول رمضان 1448 تقديري (أم القرى)، والرسمي بالرؤية.</div>';
+            '<input type="date" id="goalDate" value="' + (settings.goalDate || RAMADAN_1448) + '" style="' + (gdl === 'date' ? '' : 'display:none') + '"></div>' +
+            '<div class="muted" style="font-size:12px">عدد الأجزاء أو الصفحات يُحسب من بداية المصحف. أول رمضان 1448 تقديريًا (أم القرى)، والرسمي بالرؤية.</div>';
         box.innerHTML = html;
     }
-    var ui = { home: 'today', progress: 'gen' };
-    var revPage = 0, revTab = 'due', REV_PER = 3, planPg = 0;
     function applySeg() {
-        ['home', 'progress'].forEach(function (v) {
-            var bar = document.querySelector('.pgbar[data-view="' + v + '"]');
-            if (!bar) return;
-            var cur = ui[v];
-            var btns = bar.querySelectorAll('button');
-            var ok = false;
-            btns.forEach(function (b) { if (b.getAttribute('data-pg') === cur) ok = true; });
-            if (!ok && btns.length) { cur = btns[0].getAttribute('data-pg'); ui[v] = cur; }
-            btns.forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-pg') === cur); });
-            el('view-' + v).querySelectorAll(':scope > .page').forEach(function (pg) {
-                pg.classList.toggle('on', pg.getAttribute('data-page') === cur);
-            });
+        var seg = settings.seg || 'today';
+        if (seg !== 'today' && seg !== 'goal') seg = 'today';
+        document.querySelectorAll('#view-home [data-seg]:not(button)').forEach(function (b) {
+            b.style.display = b.getAttribute('data-seg') === seg ? '' : 'none';
+        });
+        document.querySelectorAll('#segNav button').forEach(function (b) {
+            b.classList.toggle('on', b.getAttribute('data-seg') === seg);
         });
     }
     function weekStartStr(t) {
@@ -1248,6 +822,7 @@ body { display: flex; flex-direction: column; }
         if (!box) return;
         var end = memorizedPrefix();
         var html = '<h2 class="c-salah">قرآنك محفوظك — الصلاة بالمحفوظ</h2>';
+        html += '<div class="muted">ختمة منفصلة لمحفوظك: تقرأه في صلاتك بالترتيب من أوله، تخلصه وترجع له تاني.</div>';
         if (!end) {
             html += '<div style="background:#f1ebfc;border-radius:10px;padding:8px 10px">لا محفوظ مسجَّل بعد — سجّل ما حفظته من كارت الهدف بالأعلى («ختمتُ حتى الآن»)، وهتلاقي ختمتك هنا جاهزة.</div>';
         } else {
@@ -1315,8 +890,6 @@ body { display: flex; flex-direction: column; }
         el('gapsOldText').value = (settings.gapsOld || []).join(',');
         renderCatchChips();
         renderGapCalcs();
-        if (!settings.planStart) { settings.planStart = todayStr(); saveSettings(); }
-        renderPlanSettings();
         el('setSalahN').value = String(salah.paceVal || 1);
         el('setSalahUnit').value = salah.paceUnit || 'juz';
         el('startNew').value = settings.startNew || '';
@@ -1363,8 +936,6 @@ body { display: flex; flex-direction: column; }
         return od.length;
     }
     function renderPlan() {
-        renderDayPlan();
-        renderRing();
         var box = el('planNew');
         var nn = nextNewItems();
         if (!nn.length) {
@@ -1422,49 +993,25 @@ body { display: flex; flex-direction: column; }
         }
         var rb = el('planRev');
         var due = duePages();
-        var ents = revEntries();
-        var isOldP = function (p) { return pages[String(p)] && pages[String(p)].cat === 'o'; };
-        var weakP = function (p) { return pages[String(p)] && pages[String(p)].weak; };
-        var isLate = function (d) { return settings.review === 'weekly' ? !d.near : d.due < todayStr(); };
-        var tabs = '<div class="pgbar mini" style="flex:0 0 auto">' +
-            '<button type="button" data-revtab-btn="due" class="' + (revTab === 'due' ? 'on' : '') + '">المستحق (' + due.length + ')</button>' +
-            '<button type="button" data-revtab-btn="done" class="' + (revTab === 'done' ? 'on' : '') + '">تم النهارده (' + ents.length + ')</button>' +
-            '</div>';
-        var out = tabs;
-        if (revTab === 'done') {
-            if (!ents.length) {
-                out += '<div class="empty">لسه مفيش حاجة خلّصتها النهارده.</div>';
-            } else {
-                var dPages = Math.max(1, Math.ceil(ents.length / REV_PER));
-                if (revPage >= dPages) revPage = dPages - 1;
-                var dslice = ents.slice(revPage * REV_PER, revPage * REV_PER + REV_PER);
-                out += '<div class="revlist">' + dslice.map(function (e) {
-                    return '<div class="planitem" style="background:#eef8f1;border-color:#bfe6cf"><div><div class="pi-name">' + e.label + '</div>' +
-                        '<div class="pi-sub">' + arCount(e.snaps.length, 'صفحة واحدة', 'صفحتين', 'صفحات', 'صفحة') + '</div></div>' +
-                        '<button class="btn btn-small" data-revundo="' + e.id + '">↩ تراجع</button></div>';
-                }).join('') + '</div>';
-                out += revPagerHtml(revPage, dPages);
-            }
+        if (!due.length) {
+            var tdy = todayStr();
+            var nextD = null;
+            Object.keys(pages).forEach(function (k) {
+                var r = pages[k];
+                if (r && r.due && r.due > tdy && (r.st || 0) >= 0 && (r.st || 0) < maxStage(r.cat || 'n')) {
+                    if (!nextD || r.due < nextD.d) nextD = { d: r.due, p: +k };
+                }
+            });
+            rb.innerHTML = '<div class="empty">لا مراجعة مستحقة اليوم ✓' +
+                (nextD ? '<br>أقرب مراجعة قادمة: ' + nextD.d + ' — صفحة ' + nextD.p + '.' : '<br>احفظ وردك الجديد من «الحاضر» بالأعلى لتبدأ المراجعات.') + '</div>';
         } else {
-            out += '<div class="row" style="flex:0 0 auto">' + revActionsHtml() + '</div>';
-            if (ents.length) {
-                var lastE = ents[0];
-                out += '<div class="planitem" style="background:#eef8f1;border-color:#bfe6cf;flex:0 0 auto"><div><div class="pi-name">آخر خطوة: ' + lastE.label + '</div>' +
-                    '<div class="pi-sub">' + arCount(lastE.snaps.length, 'صفحة واحدة', 'صفحتين', 'صفحات', 'صفحة') + ' — بالغلط؟</div></div>' +
-                    '<button class="btn btn-small" data-revundo="' + lastE.id + '">↩ تراجع</button></div>';
-            }
-            if (!due.length) {
-                var tdy = todayStr();
-                var nextD = null;
-                Object.keys(pages).forEach(function (k) {
-                    var r = pages[k];
-                    if (r && r.due && r.due > tdy && (r.st || 0) >= 0 && (r.st || 0) < maxStage(r.cat || 'n')) {
-                        if (!nextD || r.due < nextD.d) nextD = { d: r.due, p: +k };
-                    }
-                });
-                out += '<div class="empty">لا مراجعة مستحقة اليوم ✓' +
-                    (nextD ? '<br>أقرب مراجعة: ' + nextD.d + ' — صفحة ' + nextD.p + '.' : '<br>سجّل وردك الجديد من تبويب «الجديد».') + '</div>';
-            } else if (settings.revUnit === 'rub3') {
+            var isOldP = function (p) { return pages[String(p)] && pages[String(p)].cat === 'o'; };
+            var weakP = function (p) { return pages[String(p)] && pages[String(p)].weak; };
+            var isLate = function (d) { return settings.review === 'weekly' ? !d.near : d.due < todayStr(); };
+            var out = '<div class="row">' +
+                '<button class="btn btn-primary btn-small" data-revdone="1">✓ تم — خلّصت مراجعة اليوم</button>' +
+                '<button class="btn btn-small" data-revreset="1" style="border-color:#e8c88a;color:#92400e">تصفير</button></div>';
+            if (settings.revUnit === 'rub3') {
                 var groups = {};
                 var order = [];
                 due.forEach(function (d) {
@@ -1478,47 +1025,32 @@ body { display: flex; flex-direction: column; }
                     if (weakP(d.p)) g.weak = true;
                 });
                 order.sort(function (a, b) { return a - b; });
-                var tPages = Math.max(1, Math.ceil(order.length / REV_PER));
-                if (revPage >= tPages) revPage = tPages - 1;
-                var oslice = order.slice(revPage * REV_PER, revPage * REV_PER + REV_PER);
-                out += '<div class="revlist">' + oslice.map(function (k) {
+                out += order.map(function (k) {
                     var g = groups[k];
                     var sub = 'صفحات ' + g.b.start + '–' + g.b.end;
-                    if (g.list.length > 1) sub += ' • مستحق ' + g.list.length + ' صفحات';
-                    if (g.late) sub += ' • متأخر';
+                    if (g.list.length > 1) sub += ' • مستحق منها ' + g.list.length + ' صفحات';
+                    if (g.late) sub += ' • فيها متأخر';
                     if (g.old) sub += ' • قديم';
                     var wb = g.weak ? ' <span class="badge b-r">ضعف</span>' : '';
                     return '<div class="planitem ' + (g.old ? 'old' : 'rev') + '"><div><div class="pi-name">' + g.b.label + wb + '</div><div class="pi-sub">' + sub + '</div></div>' +
                         '<button class="btn btn-primary btn-small" data-revd="' + g.list.join(',') + '">✓ تم</button></div>';
-                }).join('') + '</div>';
-                out += revPagerHtml(revPage, tPages);
+                }).join('');
             } else {
-                var pPages = Math.max(1, Math.ceil(due.length / REV_PER));
-                if (revPage >= pPages) revPage = pPages - 1;
-                var pslice = due.slice(revPage * REV_PER, revPage * REV_PER + REV_PER);
-                out += '<div class="revlist">' + pslice.map(function (d) {
-                    var late = (settings.review === 'weekly')
-                        ? (d.near ? '<div class="pi-sub">مراجعة يومية</div>' : '<div class="due-late">مراجعة بعيدة</div>')
-                        : (d.due < todayStr() ? '<div class="due-late">مستحقة منذ ' + d.due + '</div>' : '<div class="pi-sub">مستحقة اليوم</div>');
+                function revItem(d) {
+                    var late;
+                    if (settings.review === 'weekly') late = d.near ? '<div class="pi-sub">مراجعة يومية</div>' : '<div class="due-late">مراجعة بعيدة</div>';
+                    else late = d.due < todayStr() ? '<div class="due-late">مستحقة منذ ' + d.due + '</div>' : '<div class="pi-sub">مستحقة اليوم</div>';
                     var weakB = weakP(d.p) ? ' <span class="badge b-r">ضعف</span>' : '';
                     return '<div class="planitem ' + (isOldP(d.p) ? 'old' : 'rev') + '"><div><div class="pi-name">' + fmtPage(d.p) + weakB + '</div>' + late + '</div>' +
                         '<button class="btn btn-primary btn-small" data-revd="' + d.p + '">✓ تم</button></div>';
-                }).join('') + '</div>';
-                out += revPagerHtml(revPage, pPages);
+                }
+                var dueN = due.filter(function (d) { return !isOldP(d.p); });
+                var dueO = due.filter(function (d) { return isOldP(d.p); });
+                if (dueN.length) out += '<div class="muted" style="font-weight:700;color:#92400e">مراجعة الجديد</div>' + dueN.map(revItem).join('');
+                if (dueO.length) out += '<div class="muted" style="font-weight:700;color:#7c2d12">مراجعة القديم</div>' + dueO.map(revItem).join('');
             }
+            rb.innerHTML = out;
         }
-        rb.innerHTML = out;
-    }
-
-    function revActionsHtml() {
-        return '<button class="btn btn-primary btn-small" data-revdone="1">✓ تم — خلّصت مراجعة اليوم</button>' +
-            '<button class="btn btn-small" data-revreset="1" style="border-color:#e8c88a;color:#92400e">تصفير</button>';
-    }
-    function revPagerHtml(page, pages) {
-        if (pages <= 1) return '<div class="muted" style="text-align:center;flex:0 0 auto">' + (page + 1) + ' من ' + pages + '</div>';
-        return '<div class="listpager" style="flex:0 0 auto"><button class="btn btn-small" data-revpg="-1"' + (page <= 0 ? ' disabled' : '') + '>‹</button>' +
-            '<span class="muted">' + (page + 1) + ' من ' + pages + '</span>' +
-            '<button class="btn btn-small" data-revpg="1"' + (page >= pages - 1 ? ' disabled' : '') + '>›</button></div>';
     }
 
     function renderMushaf() {
@@ -1567,7 +1099,7 @@ body { display: flex; flex-direction: column; }
         var p = testQueue[testIdx];
         el('testImg').src = khUrl(p);
         el('testInfo').textContent = fmtPage(p) + ' • الحالة: ' + statusOf(p).label;
-        el('testCount').textContent = 'صفحة ' + (testIdx + 1) + ' من ' + testQueue.length;
+        el('testCount').textContent = (testIdx + 1) + ' / ' + testQueue.length;
         var cv = el('testCover');
         cv.style.display = 'flex';
         cv.style.top = '0';
@@ -1585,7 +1117,7 @@ body { display: flex; flex-direction: column; }
 
     function render() {
         ['home', 'mushaf', 'test', 'progress'].forEach(function (v) {
-            el('view-' + v).classList.toggle('on', v === view);
+            el('view-' + v).style.display = v === view ? 'flex' : 'none';
         });
         document.querySelectorAll('.navbar button').forEach(function (b) {
             b.classList.toggle('on', b.getAttribute('data-view') === view);
@@ -1709,39 +1241,6 @@ body { display: flex; flex-direction: column; }
     document.addEventListener('click', function (ev) {
         var t = ev.target;
         if (!t || !t.getAttribute) return;
-        if (t.getAttribute('data-pg')) {
-            var pgBar = t.closest('.pgbar');
-            var pgView = pgBar ? pgBar.getAttribute('data-view') : 'home';
-            ui[pgView] = t.getAttribute('data-pg');
-            revPage = 0;
-            applySeg();
-            if (pgView === 'progress') renderSummary();
-            if (pgView === 'home') renderPlan();
-            return;
-        }
-        if (t.getAttribute('data-revpg')) {
-            revPage += parseInt(t.getAttribute('data-revpg'), 10) || 0;
-            if (revPage < 0) revPage = 0;
-            render();
-            return;
-        }
-        if (t.getAttribute('data-revtab-btn')) {
-            revTab = t.getAttribute('data-revtab-btn');
-            revPage = 0;
-            render();
-            return;
-        }
-        if (t.getAttribute('data-planpg')) {
-            planPg += parseInt(t.getAttribute('data-planpg'), 10) || 0;
-            if (planPg < 0) planPg = 0;
-            renderPlanSettings();
-            return;
-        }
-        if (t.getAttribute('data-starts')) {
-            var sbx = el('revStartsBox');
-            if (sbx) sbx.style.display = sbx.style.display === 'none' ? '' : 'none';
-            return;
-        }
         if (t.getAttribute('data-goaljuz')) {
             var jn = parseInt(el('goalJuz').value, 10) || 0;
             var jp = parseInt(el('goalJuzPage').value, 10) || 0;
@@ -1799,7 +1298,6 @@ body { display: flex; flex-direction: column; }
             var allDue = duePages();
             if (!allDue.length) return;
             if (!confirm('تأكيد: خلّصت كل مراجعات النهارده (' + allDue.length + ' صفحة)؟')) return;
-            revPush('bulk', 'كل مراجعات النهارده', allDue.map(function (d) { return d.p; }));
             allDue.forEach(function (d) { grade(d.p, true); });
             render();
             return;
@@ -1808,44 +1306,14 @@ body { display: flex; flex-direction: column; }
             var dueR = duePages();
             if (!dueR.length) return;
             if (!confirm('تصفير مراجعات النهارده؟ هترجع ' + dueR.length + ' صفحة لأول مرحلة مراجعة وتفضل مستحقة النهارده.')) return;
-            revPush('reset', 'تصفير مراجعات النهارده', dueR.map(function (d) { return d.p; }));
             dueR.forEach(function (d) { var r = pages[String(d.p)]; if (r) { r.st = 0; r.due = todayStr(); } });
             savePages();
             render();
             return;
         }
-        if (t.hasAttribute('data-revundo')) {
-            var ruId = t.getAttribute('data-revundo');
-            var ruE = revEntries().filter(function (x) { return x.id === ruId; })[0];
-            if (!ruE) return;
-            if (!confirm('تلغي «' + ruE.label + '» وترجّع ' + arCount(ruE.snaps.length, 'صفحة واحدة', 'صفحتين', 'صفحات', 'صفحة') + ' زي ما كانت؟')) return;
-            revUndo(ruId);
-            render();
-            return;
-        }
-        if (t.hasAttribute('data-ring')) {
-            settings.ringUnit = t.getAttribute('data-ring');
-            saveSettings();
-            renderRing();
-            return;
-        }
-        if (t.hasAttribute('data-plandone')) {
-            var pdOn = t.getAttribute('data-plandone') === '1';
-            if (!pdOn && !confirm('تلغي «تم» بتاع ورد النهارده؟')) return;
-            settings.planDone = settings.planDone || {};
-            if (pdOn) settings.planDone[todayStr()] = true;
-            else delete settings.planDone[todayStr()];
-            saveSettings();
-            render();
-            return;
-        }
         var rd = t.getAttribute('data-revd');
         if (rd) {
-            var rdList = rd.split(',').map(function (x) { return parseInt(x, 10); }).filter(function (p) { return p >= 1 && p <= KH_TOTAL; });
-            if (!rdList.length) return;
-            var rdLabel = (settings.revUnit === 'rub3') ? rub3Bounds(rdList[0]).label : fmtPage(rdList[0]);
-            revPush('item', rdLabel, rdList);
-            rdList.forEach(function (p) { grade(p, true); });
+            rd.split(',').forEach(function (x) { var p = parseInt(x, 10); if (p >= 1 && p <= KH_TOTAL) grade(p, true); });
             render();
             return;
         }
@@ -1877,34 +1345,8 @@ body { display: flex; flex-direction: column; }
     }
     bindGapText('gapsNewText', 'gapsNewSave', 'gapsNew');
     bindGapText('gapsOldText', 'gapsOldSave', 'gapsOld');
-    ['planOldJ1', 'planOldJ2', 'planNewJ1', 'planNewJ2', 'planOldDays', 'planNewDays'].forEach(function (pid) {
-        var pe = el(pid);
-        if (!pe) return;
-        pe.addEventListener('change', function () {
-            var pv = parseInt(pe.value, 10);
-            if (!(pv >= 0)) { render(); return; }
-            settings[pid] = pv;
-            saveSettings(); render();
-        });
-    });
-    if (el('btnPlanAuto')) el('btnPlanAuto').addEventListener('click', function () {
-        var span = memJuzSpan();
-        if (!span) { alert('لسه مفيش محفوظ مسجَّل. سجّل محفوظك الأول من تبويب «الهدف».'); return; }
-        var tot = span.j2 - span.j1 + 1;
-        var dNew = tot >= 3 ? 2 : 1;
-        settings.planOldJ1 = span.j1;
-        settings.planOldJ2 = span.j2 - dNew;
-        settings.planNewJ1 = span.j2 - dNew + 1;
-        settings.planNewJ2 = span.j2;
-        settings.planOldDays = Math.max(1, settings.planOldJ2 - settings.planOldJ1 + 1);
-        settings.planNewDays = Math.max(1, (settings.planNewJ2 - settings.planNewJ1 + 1) * 2);
-        settings.planStart = todayStr();
-        saveSettings(); render();
-    });
-    if (el('btnPlanRestart')) el('btnPlanRestart').addEventListener('click', function () {
-        if (!confirm('تبدأ دورة الورد من النهارده تاني؟')) return;
-        settings.planStart = todayStr();
-        saveSettings(); render();
+    document.querySelectorAll('#segNav button').forEach(function (b) {
+        b.addEventListener('click', function () { settings.seg = b.getAttribute('data-seg'); saveSettings(); applySeg(); });
     });
     function rngInfoUpdate() {
         var a = parseInt(el('rngFrom').value, 10), b = parseInt(el('rngTo').value, 10);
@@ -2038,6 +1480,7 @@ body { display: flex; flex-direction: column; }
     applyTypography();
     render();
     el('appVer').textContent = 'الإصدار ' + APP_VERSION;
+    el('appVerHome').textContent = 'الإصدار ' + APP_VERSION;
     el('btnUpdate').addEventListener('click', function () {
         if (!('serviceWorker' in navigator)) { alert('افتح التطبيق من كروم لتحديثه'); return; }
         navigator.serviceWorker.getRegistration().then(function (r) {
@@ -2058,4 +1501,4 @@ body { display: flex; flex-direction: column; }
 })();
 </script>
 </body>
-        </html>
+           </html>
