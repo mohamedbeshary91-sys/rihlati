@@ -244,7 +244,7 @@ h2.c-salah { color: #6d28d9; }
                 <li>سجّل ما ختمته: عدد الأجزاء في تبويب «الهدف» ثم «سجّل».</li>
                 <li>اضبط وردك من «الضبط»: وحدة الحفظ، الورد اليومي، فترات المراجعة.</li>
                 <li>احفظ ورد اليوم من تبويب «اليوم».</li>
-                <li>راجع المستحق من «مراجعة اليوم» واختبر نفسك.</li>
+                <li>راجع المستحق من «مراجعة اليوم» واضغط ✓ لما تخلص.</li>
                 <li>لو تأخرت، وزّع المتأخر من كارت «المراجعة المتأخرة» تحت «مراجعة اليوم».</li>
             </ol>
         </details>
@@ -315,22 +315,23 @@ h2.c-salah { color: #6d28d9; }
                 </select>
             </div>
             <div class="row between">
-                <span>يوم المراجعة الأسبوعي</span>
-                <select id="setCatchDay">
-                    <option value="">بدون</option>
-                    <option value="5">الجمعة</option>
-                    <option value="6">السبت</option>
-                    <option value="0">الأحد</option>
-                    <option value="1">الإثنين</option>
-                    <option value="2">الثلاثاء</option>
-                    <option value="3">الأربعاء</option>
-                    <option value="4">الخميس</option>
+                <span>وحدة المراجعة</span>
+                <select id="setRevUnit">
+                    <option value="rub3">بالأرباع (ربع الحزب)</option>
+                    <option value="page">بالصفحات</option>
                 </select>
             </div>
+            <div class="row between">
+                <span>أيام الاستدراك</span>
+                <span class="muted">يوم أو أكتر في الأسبوع للمراجعات المتأخرة</span>
+            </div>
+            <div class="chiprow" id="catchDaysChips"></div>
+            <div class="muted">لو مش عايز أيام استدراك، سيب الأيام كلها مطفية.</div>
             <div class="row between">
                 <span>فترات الماضي الجديد (أيام)</span>
                 <span><input type="text" id="gapsNewText" dir="ltr" style="width:130px"> <button class="btn btn-small" id="gapsNewSave">حفظ</button></span>
             </div>
+            <div class="muted" id="gapsNewCalc"></div>
             <div class="row between">
                 <span>بداية مراجعة الماضي الجديد</span>
                 <span>
@@ -349,6 +350,7 @@ h2.c-salah { color: #6d28d9; }
                 <span>فترات الماضي القديم (أيام)</span>
                 <span><input type="text" id="gapsOldText" dir="ltr" style="width:130px"> <button class="btn btn-small" id="gapsOldSave">حفظ</button></span>
             </div>
+            <div class="muted" id="gapsOldCalc"></div>
             <div class="row between">
                 <span>بداية مراجعة الماضي القديم</span>
                 <span>
@@ -364,6 +366,10 @@ h2.c-salah { color: #6d28d9; }
             </div>
             <div class="muted" id="startOldInfo"></div>
             <div class="muted">اكتب الفترات مفصولة بفواصل مثل: 1,3,7,14. تاريخ البداية يُطبَّق على التسجيلات الجديدة.</div>
+            <div class="row" style="margin-top:4px">
+                <button class="btn btn-small" id="btnResetReview" style="border-color:#e8c88a;color:#92400e">تصفير المراجعات</button>
+            </div>
+            <div class="muted">بيرجّع كل صفحاتك لأول مرحلة مراجعة وتبدأ من بكره. المحفوظ نفسه يفضل مسجَّل زي ما هو.</div>
             <div class="sg sg-violet">الصلاة بالمحفوظ 🕌</div>
             <div class="row between">
                 <span>هدف الصلاة بالمحفوظ أسبوعيًا</span>
@@ -412,7 +418,7 @@ h2.c-salah { color: #6d28d9; }
 (function () {
     'use strict';
     var KH_TOTAL = 604;
-    var APP_VERSION = '19';
+    var APP_VERSION = '20';
     var PAGE_CACHE = 'mo3tani-pages-v1';
     var KH_IMG = 'https://cdn.jsdelivr.net/gh/tarekeldeeb/madina_images@w1024/w1024_page';
     var KH_SURAHS = [[1, "الفاتحة", 1], [2, "البقرة", 2], [3, "آل عمران", 50], [4, "النساء", 77], [5, "المائدة", 106], [6, "الأنعام", 128], [7, "الأعراف", 151], [8, "الأنفال", 177], [9, "التوبة", 187], [10, "يونس", 208], [11, "هود", 221], [12, "يوسف", 235], [13, "الرعد", 249], [14, "ابراهيم", 255], [15, "الحجر", 262], [16, "النحل", 267], [17, "الإسراء", 282], [18, "الكهف", 293], [19, "مريم", 305], [20, "طه", 312], [21, "الأنبياء", 322], [22, "الحج", 332], [23, "المؤمنون", 342], [24, "النور", 350], [25, "الفرقان", 359], [26, "الشعراء", 367], [27, "النمل", 377], [28, "القصص", 385], [29, "العنكبوت", 396], [30, "الروم", 404], [31, "لقمان", 411], [32, "السجدة", 415], [33, "الأحزاب", 418], [34, "سبإ", 428], [35, "فاطر", 434], [36, "يس", 440], [37, "الصافات", 446], [38, "ص", 453], [39, "الزمر", 458], [40, "غافر", 467], [41, "فصلت", 477], [42, "الشورى", 483], [43, "الزخرف", 489], [44, "الدخان", 496], [45, "الجاثية", 499], [46, "الأحقاف", 502], [47, "محمد", 507], [48, "الفتح", 511], [49, "الحجرات", 515], [50, "ق", 518], [51, "الذاريات", 520], [52, "الطور", 523], [53, "النجم", 526], [54, "القمر", 528], [55, "الرحمن", 531], [56, "الواقعة", 534], [57, "الحديد", 537], [58, "المجادلة", 542], [59, "الحشر", 545], [60, "الممتحنة", 549], [61, "الصف", 551], [62, "الجمعة", 553], [63, "المنافقون", 554], [64, "التغابن", 556], [65, "الطلاق", 558], [66, "التحريم", 560], [67, "الملك", 562], [68, "القلم", 564], [69, "الحاقة", 566], [70, "المعارج", 568], [71, "نوح", 570], [72, "الجن", 572], [73, "المزمل", 574], [74, "المدثر", 575], [75, "القيامة", 577], [76, "الانسان", 578], [77, "المرسلات", 580], [78, "النبإ", 582], [79, "النازعات", 583], [80, "عبس", 585], [81, "التكوير", 586], [82, "الإنفطار", 587], [83, "المطففين", 587], [84, "الإنشقاق", 589], [85, "البروج", 590], [86, "الطارق", 591], [87, "الأعلى", 591], [88, "الغاشية", 592], [89, "الفجر", 593], [90, "البلد", 594], [91, "الشمس", 595], [92, "الليل", 595], [93, "الضحى", 596], [94, "الشرح", 596], [95, "التين", 597], [96, "العلق", 597], [97, "القدر", 598], [98, "البينة", 598], [99, "الزلزلة", 599], [100, "العاديات", 599], [101, "القارعة", 600], [102, "التكاثر", 600], [103, "العصر", 601], [104, "الهمزة", 601], [105, "الفيل", 601], [106, "قريش", 602], [107, "الماعون", 602], [108, "الكوثر", 602], [109, "الكافرون", 603], [110, "النصر", 603], [111, "المسد", 603], [112, "الإخلاص", 604], [113, "الفلق", 604], [114, "الناس", 604]];
@@ -479,6 +485,42 @@ h2.c-salah { color: #6d28d9; }
         for (var c = 0; c < 8; c++) { if (p >= edges[c] && p <= edges[c + 1] - 1) { idx = c; break; } if (p >= edges[c + 1]) idx = Math.min(7, c + 1); }
         return { start: edges[idx], end: edges[idx + 1] - 1, label: 'ربع الحزب ' + (idx + 1) + ' من 8 - الجزء ' + j };
     }
+    function rub3Bounds(p) {
+        var j = juzOf(p);
+        var js = KH_JUZZ[j - 1];
+        var je = (j < 30 ? KH_JUZZ[j] : KH_TOTAL + 1) - 1;
+        var len = je - js + 1;
+        var rl = len / 8;
+        var edges = [];
+        for (var k = 0; k <= 8; k++) edges.push(js + Math.round(k * rl));
+        edges[8] = je + 1;
+        var idx = 0;
+        for (var c = 0; c < 8; c++) { if (p >= edges[c] && p <= edges[c + 1] - 1) { idx = c; break; } if (p >= edges[c + 1]) idx = Math.min(7, c + 1); }
+        return { start: edges[idx], end: edges[idx + 1] - 1, label: 'ربع الحزب ' + (idx + 1) + ' من 8 - الجزء ' + j };
+    }
+    function arCount(n, one, two, few, many) { if (n === 1) return one; if (n === 2) return two; if (n >= 3 && n <= 10) return n + ' ' + few; return n + ' ' + many; }
+    function fmtHalf(n) { var r = Math.round(n * 2) / 2; return (r % 1 === 0) ? String(r) : String(r); }
+    function catPagesCount(cat) {
+        var c = 0;
+        Object.keys(pages).forEach(function (k) { var r = pages[k]; if (r && r.st !== undefined && (r.st || 0) >= 0 && (r.cat || 'n') === cat) c++; });
+        return c;
+    }
+    function gapCalcText(cat) {
+        var g = gapsFor(cat);
+        var cyc = 0; g.forEach(function (x) { cyc += x; });
+        var name = cat === 'o' ? 'الماضي القديم' : 'الماضي الجديد';
+        var cnt = catPagesCount(cat);
+        if (!cnt) return 'لسه مفيش صفحات مسجَّلة في ' + name + ' — أول ما تسجّل، هحسبلك هنا ورد المراجعة اليومي.';
+        var rub3 = cnt / 2.5;
+        var juzN = Math.round(cnt / 20);
+        var perDay = rub3 * g.length / cyc;
+        var juzTxt = juzN >= 1 ? ' (' + arCount(juzN, 'جزء واحد', 'جزأين', 'أجزاء', 'جزءًا') + ')' : '';
+        return name + ': ' + cnt + ' صفحة' + juzTxt + ' ≈ ' + fmtHalf(rub3) + ' ربع. بفتراتك دي بتتقسّم على دورة ' + cyc + ' يوم فيها ' + arCount(g.length, 'مراجعة واحدة', 'مراجتين', 'مراجعات', 'مراجعة') + ' — يعني ورد مراجعة حوالي ' + fmtHalf(perDay) + ' ربع كل يوم.';
+    }
+    function renderGapCalcs() {
+        var en = el('gapsNewCalc'); if (en) en.textContent = gapCalcText('n');
+        var eo = el('gapsOldCalc'); if (eo) eo.textContent = gapCalcText('o');
+    }
     function todayStr(d) {
         var dt = d || new Date();
         return dt.getFullYear() + '-' + ('0' + (dt.getMonth() + 1)).slice(-2) + '-' + ('0' + dt.getDate()).slice(-2);
@@ -490,7 +532,7 @@ h2.c-salah { color: #6d28d9; }
     }
 
     var pages = {};
-    var settings = { start: 1, dailyNew: 1, unit: 'page', review: 'spaced', reveal: 'gradual', gapsNew: [1, 3, 7, 14, 30, 60], gapsOld: [7, 30, 90], fontSize: 'm', fontW: 'reg', catchDay: '', startNew: '', startOld: '' };
+    var settings = { start: 1, dailyNew: 1, unit: 'page', review: 'spaced', revUnit: 'rub3', reveal: 'gradual', gapsNew: [1, 3, 7, 14, 30, 60], gapsOld: [7, 30, 90], fontSize: 'm', fontW: 'reg', catchDay: '', catchDays: [], startNew: '', startOld: '' };
     var FONT_SIZES = { s: '15px', m: '17px', l: '20px', xl: '23px' };
     function applyTypography() {
         document.documentElement.style.fontSize = FONT_SIZES[settings.fontSize] || '17px';
@@ -500,6 +542,9 @@ h2.c-salah { color: #6d28d9; }
     }
     try { pages = JSON.parse(localStorage.getItem(PAGES_KEY) || '{}'); } catch (e) { pages = {}; }
     try { var s2 = JSON.parse(localStorage.getItem(SETTINGS_KEY) || 'null'); if (s2) { for (var k in s2) settings[k] = s2[k]; } } catch (e) {}
+    if (settings.catchDays === undefined) {
+        settings.catchDays = (settings.catchDay !== undefined && settings.catchDay !== '') ? [+settings.catchDay] : [];
+    }
     function savePages() { localStorage.setItem(PAGES_KEY, JSON.stringify(pages)); }
     function saveSettings() { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); }
     var salah = { paceVal: 1, paceUnit: 'juz', pos: 1, rounds: 0, weekStart: '', weekDone: 0 };
@@ -794,6 +839,27 @@ h2.c-salah { color: #6d28d9; }
         }
         box.innerHTML = html;
     }
+    function renderCatchChips() {
+        var box = el('catchDaysChips');
+        if (!box) return;
+        var cur = settings.catchDays || [];
+        box.innerHTML = '';
+        DAY_NAMES.forEach(function (nm, i) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'chip' + (cur.indexOf(i) >= 0 ? ' on' : '');
+            b.textContent = nm;
+            b.addEventListener('click', function () {
+                var arr = settings.catchDays || [];
+                var ix = arr.indexOf(i);
+                if (ix >= 0) arr.splice(ix, 1); else arr.push(i);
+                settings.catchDays = arr;
+                saveSettings();
+                renderCatchChips();
+            });
+            box.appendChild(b);
+        });
+    }
     function renderSummary() {
         var c = counts();
         var done = c.m + c.r + c.h;
@@ -814,12 +880,14 @@ h2.c-salah { color: #6d28d9; }
         el('setDaily').value = String(settings.dailyNew);
         el('setUnit').value = settings.unit;
         el('setReview').value = settings.review;
+        el('setRevUnit').value = settings.revUnit || 'rub3';
         el('setReveal').value = settings.reveal;
         el('customRow').style.display = settings.dailyNew === 'custom' ? 'flex' : 'none';
         el('setDailyN').value = String(settings.dailyNewN || 3);
         el('gapsNewText').value = (settings.gapsNew || []).join(',');
         el('gapsOldText').value = (settings.gapsOld || []).join(',');
-        el('setCatchDay').value = settings.catchDay === undefined ? '' : String(settings.catchDay);
+        renderCatchChips();
+        renderGapCalcs();
         el('setSalahN').value = String(salah.paceVal || 1);
         el('setSalahUnit').value = salah.paceUnit || 'juz';
         el('startNew').value = settings.startNew || '';
@@ -913,11 +981,11 @@ h2.c-salah { color: #6d28d9; }
                         '</div>';
                 }
             }
-            if (settings.catchDay !== '' && settings.catchDay !== undefined) {
-                var dn = DAY_NAMES[+settings.catchDay];
-                ch += '<div class="muted">يوم مراجعتك الأسبوعي: ' + dn + (new Date().getDay() === +settings.catchDay && od.length ? ' — وهو اليوم، لا تؤجّل.' : '.') + '</div>';
+            if (settings.catchDays && settings.catchDays.length) {
+                var names = settings.catchDays.slice().sort(function (a, b) { return a - b; }).map(function (i) { return DAY_NAMES[i]; }).join('، ');
+                ch += '<div class="muted">أيام الاستدراك: ' + names + (settings.catchDays.indexOf(new Date().getDay()) >= 0 && od.length ? ' — والنهارده واحد منها، لا تؤجّل.' : '.') + '</div>';
             } else {
-                ch += '<div class="muted">يجمع المتأخر ويوزّعه على الأيام القادمة. يومك الأسبوعي من «الضبط».</div>';
+                ch += '<div class="muted">يجمع المتأخر ويوزّعه على الأيام القادمة. أيام الاستدراك بتتحدد من «الضبط».</div>';
             }
             cbx.innerHTML = ch + '</div>';
         }
@@ -935,20 +1003,50 @@ h2.c-salah { color: #6d28d9; }
             rb.innerHTML = '<div class="empty">لا مراجعة مستحقة اليوم ✓' +
                 (nextD ? '<br>أقرب مراجعة قادمة: ' + nextD.d + ' — صفحة ' + nextD.p + '.' : '<br>احفظ وردك الجديد من «الحاضر» بالأعلى لتبدأ المراجعات.') + '</div>';
         } else {
-            var dueN = due.filter(function (d) { return !(pages[String(d.p)] && pages[String(d.p)].cat === 'o'); });
-            var dueO = due.filter(function (d) { return pages[String(d.p)] && pages[String(d.p)].cat === 'o'; });
-            function revItem(d) {
-                var late;
-                if (settings.review === 'weekly') late = d.near ? '<div class="pi-sub">مراجعة يومية</div>' : '<div class="due-late">مراجعة بعيدة</div>';
-                else late = d.due < todayStr() ? '<div class="due-late">مستحقة منذ ' + d.due + '</div>' : '<div class="pi-sub">مستحقة اليوم</div>';
-                var isOld = pages[String(d.p)] && pages[String(d.p)].cat === 'o';
-                var weakB = (pages[String(d.p)] && pages[String(d.p)].weak) ? ' <span class="badge b-r">ضعف</span>' : '';
-                return '<div class="planitem ' + (isOld ? 'old' : 'rev') + '"><div><div class="pi-name">' + fmtPage(d.p) + weakB + '</div>' + late + '</div>' +
-                    '<button class="btn btn-primary btn-small" data-test="' + d.p + '">اختبر نفسك</button></div>';
+            var isOldP = function (p) { return pages[String(p)] && pages[String(p)].cat === 'o'; };
+            var weakP = function (p) { return pages[String(p)] && pages[String(p)].weak; };
+            var isLate = function (d) { return settings.review === 'weekly' ? !d.near : d.due < todayStr(); };
+            var out = '<div class="row">' +
+                '<button class="btn btn-primary btn-small" data-revdone="1">✓ تم — خلّصت مراجعة اليوم</button>' +
+                '<button class="btn btn-small" data-revreset="1" style="border-color:#e8c88a;color:#92400e">تصفير</button></div>';
+            if (settings.revUnit === 'rub3') {
+                var groups = {};
+                var order = [];
+                due.forEach(function (d) {
+                    var b = rub3Bounds(d.p);
+                    var k = b.start;
+                    if (!groups[k]) { groups[k] = { b: b, list: [], late: false, old: true, weak: false }; order.push(k); }
+                    var g = groups[k];
+                    g.list.push(d.p);
+                    if (isLate(d)) g.late = true;
+                    if (!isOldP(d.p)) g.old = false;
+                    if (weakP(d.p)) g.weak = true;
+                });
+                order.sort(function (a, b) { return a - b; });
+                out += order.map(function (k) {
+                    var g = groups[k];
+                    var sub = 'صفحات ' + g.b.start + '–' + g.b.end;
+                    if (g.list.length > 1) sub += ' • مستحق منها ' + g.list.length + ' صفحات';
+                    if (g.late) sub += ' • فيها متأخر';
+                    if (g.old) sub += ' • قديم';
+                    var wb = g.weak ? ' <span class="badge b-r">ضعف</span>' : '';
+                    return '<div class="planitem ' + (g.old ? 'old' : 'rev') + '"><div><div class="pi-name">' + g.b.label + wb + '</div><div class="pi-sub">' + sub + '</div></div>' +
+                        '<button class="btn btn-primary btn-small" data-revd="' + g.list.join(',') + '">✓ تم</button></div>';
+                }).join('');
+            } else {
+                function revItem(d) {
+                    var late;
+                    if (settings.review === 'weekly') late = d.near ? '<div class="pi-sub">مراجعة يومية</div>' : '<div class="due-late">مراجعة بعيدة</div>';
+                    else late = d.due < todayStr() ? '<div class="due-late">مستحقة منذ ' + d.due + '</div>' : '<div class="pi-sub">مستحقة اليوم</div>';
+                    var weakB = weakP(d.p) ? ' <span class="badge b-r">ضعف</span>' : '';
+                    return '<div class="planitem ' + (isOldP(d.p) ? 'old' : 'rev') + '"><div><div class="pi-name">' + fmtPage(d.p) + weakB + '</div>' + late + '</div>' +
+                        '<button class="btn btn-primary btn-small" data-revd="' + d.p + '">✓ تم</button></div>';
+                }
+                var dueN = due.filter(function (d) { return !isOldP(d.p); });
+                var dueO = due.filter(function (d) { return isOldP(d.p); });
+                if (dueN.length) out += '<div class="muted" style="font-weight:700;color:#92400e">مراجعة الجديد</div>' + dueN.map(revItem).join('');
+                if (dueO.length) out += '<div class="muted" style="font-weight:700;color:#7c2d12">مراجعة القديم</div>' + dueO.map(revItem).join('');
             }
-            var out = '';
-            if (dueN.length) out += '<div class="muted" style="font-weight:700;color:#92400e">مراجعة الجديد</div>' + dueN.map(revItem).join('');
-            if (dueO.length) out += '<div class="muted" style="font-weight:700;color:#7c2d12">مراجعة القديم</div>' + dueO.map(revItem).join('');
             rb.innerHTML = out;
         }
     }
@@ -1194,6 +1292,29 @@ h2.c-salah { color: #6d28d9; }
             render();
             return;
         }
+        if (t.getAttribute('data-revdone')) {
+            var allDue = duePages();
+            if (!allDue.length) return;
+            if (!confirm('تأكيد: خلّصت كل مراجعات النهارده (' + allDue.length + ' صفحة)؟')) return;
+            allDue.forEach(function (d) { grade(d.p, true); });
+            render();
+            return;
+        }
+        if (t.getAttribute('data-revreset')) {
+            var dueR = duePages();
+            if (!dueR.length) return;
+            if (!confirm('تصفير مراجعات النهارده؟ هترجع ' + dueR.length + ' صفحة لأول مرحلة مراجعة وتفضل مستحقة النهارده.')) return;
+            dueR.forEach(function (d) { var r = pages[String(d.p)]; if (r) { r.st = 0; r.due = todayStr(); } });
+            savePages();
+            render();
+            return;
+        }
+        var rd = t.getAttribute('data-revd');
+        if (rd) {
+            rd.split(',').forEach(function (x) { var p = parseInt(x, 10); if (p >= 1 && p <= KH_TOTAL) grade(p, true); });
+            render();
+            return;
+        }
         var key = t.getAttribute('data-gap-key');
         if (!key) return;
         var v = parseInt(t.getAttribute('data-gap-val'), 10);
@@ -1274,7 +1395,18 @@ h2.c-salah { color: #6d28d9; }
         saveSettings(); render();
     });
     el('setUnit').addEventListener('change', function () { settings.unit = el('setUnit').value; saveSettings(); render(); });
-    el('setCatchDay').addEventListener('change', function () { settings.catchDay = el('setCatchDay').value; saveSettings(); render(); });
+    el('setRevUnit').addEventListener('change', function () { settings.revUnit = el('setRevUnit').value; saveSettings(); render(); });
+    el('btnResetReview').addEventListener('click', function () {
+        var n = 0;
+        Object.keys(pages).forEach(function (k) { if (pages[k] && pages[k].st !== undefined) n++; });
+        if (!n) { alert('مفيش محفوظ مسجَّل أصلًا.'); return; }
+        if (!confirm('تصفير كل المراجعات؟ هترجع ' + n + ' صفحة لأول مرحلة مراجعة وتبدأ من بكره. المحفوظ نفسه هيفضل مسجَّل زي ما هو.')) return;
+        var tm = addDays(todayStr(), 1);
+        Object.keys(pages).forEach(function (k) { var r = pages[k]; if (r && r.st !== undefined) { r.st = 0; r.due = tm; } });
+        savePages();
+        alert('تم تصفير المراجعات ✓ هتبدأ من بكره بإذن الله.');
+        render();
+    });
     el('setSalahN').addEventListener('change', function () { var n = parseInt(el('setSalahN').value, 10); if (!n || n < 1) n = 1; if (n > 100) n = 100; salah.paceVal = n; saveSalah(); render(); });
     el('setSalahUnit').addEventListener('change', function () { salah.paceUnit = el('setSalahUnit').value; saveSalah(); render(); });
     el('startNew').addEventListener('change', function () { settings.startNew = el('startNew').value || ''; saveSettings(); render(); });
