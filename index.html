@@ -173,6 +173,14 @@ h2.c-salah { color: #6d28d9; }
             <div id="planNew"></div>
         </div>
         <div class="card" data-seg="today">
+            <h2 style="color:#17255c">قد إيه حفظت من القرآن</h2>
+            <div id="ringBox"></div>
+        </div>
+        <div class="card" data-seg="today" style="border-color:#cfe3f7;background:#f3f8fd">
+            <h2 style="color:#1e3a8a">ورد المراجعة النهارده (قديم + جديد)</h2>
+            <div id="dayPlanBox"></div>
+        </div>
+        <div class="card" data-seg="today">
             <h2 class="c-rev">مراجعة اليوم</h2>
             <div id="planRev"></div>
         </div>
@@ -321,6 +329,32 @@ h2.c-salah { color: #6d28d9; }
                     <option value="page">بالصفحات</option>
                 </select>
             </div>
+            <div class="sg sg-amber">تقسيم الماضي القديم والجديد 🗂️</div>
+            <div class="row between">
+                <span>القديم: من الجزء</span>
+                <span><input type="number" id="planOldJ1" min="1" max="30" style="width:62px"> إلى <input type="number" id="planOldJ2" min="1" max="30" style="width:62px"></span>
+            </div>
+            <div class="row between">
+                <span>الجديد: من الجزء</span>
+                <span><input type="number" id="planNewJ1" min="1" max="30" style="width:62px"> إلى <input type="number" id="planNewJ2" min="1" max="30" style="width:62px"></span>
+            </div>
+            <div class="muted" id="planSplitInfo"></div>
+            <div class="row between">
+                <span>القديم يتقسم على كام يوم؟</span>
+                <input type="number" id="planOldDays" min="1" max="120" style="width:70px">
+            </div>
+            <div class="row between">
+                <span>الجديد يتلف كل كام يوم؟</span>
+                <input type="number" id="planNewDays" min="1" max="120" style="width:70px">
+            </div>
+            <div class="muted" id="planCalcOld"></div>
+            <div class="muted" id="planCalcNew"></div>
+            <div class="muted" id="planCycleInfo"></div>
+            <div class="row">
+                <button class="btn btn-small" id="btnPlanAuto">رتّبلي تلقائي من محفوظي</button>
+                <button class="btn btn-small" id="btnPlanRestart">ابدأ الدورة النهارده</button>
+            </div>
+            <div id="planPreview"></div>
             <div class="row between">
                 <span>أيام الاستدراك</span>
                 <span class="muted">يوم أو أكتر في الأسبوع للمراجعات المتأخرة</span>
@@ -418,7 +452,7 @@ h2.c-salah { color: #6d28d9; }
 (function () {
     'use strict';
     var KH_TOTAL = 604;
-    var APP_VERSION = '20';
+    var APP_VERSION = '21';
     var PAGE_CACHE = 'mo3tani-pages-v1';
     var KH_IMG = 'https://cdn.jsdelivr.net/gh/tarekeldeeb/madina_images@w1024/w1024_page';
     var KH_SURAHS = [[1, "الفاتحة", 1], [2, "البقرة", 2], [3, "آل عمران", 50], [4, "النساء", 77], [5, "المائدة", 106], [6, "الأنعام", 128], [7, "الأعراف", 151], [8, "الأنفال", 177], [9, "التوبة", 187], [10, "يونس", 208], [11, "هود", 221], [12, "يوسف", 235], [13, "الرعد", 249], [14, "ابراهيم", 255], [15, "الحجر", 262], [16, "النحل", 267], [17, "الإسراء", 282], [18, "الكهف", 293], [19, "مريم", 305], [20, "طه", 312], [21, "الأنبياء", 322], [22, "الحج", 332], [23, "المؤمنون", 342], [24, "النور", 350], [25, "الفرقان", 359], [26, "الشعراء", 367], [27, "النمل", 377], [28, "القصص", 385], [29, "العنكبوت", 396], [30, "الروم", 404], [31, "لقمان", 411], [32, "السجدة", 415], [33, "الأحزاب", 418], [34, "سبإ", 428], [35, "فاطر", 434], [36, "يس", 440], [37, "الصافات", 446], [38, "ص", 453], [39, "الزمر", 458], [40, "غافر", 467], [41, "فصلت", 477], [42, "الشورى", 483], [43, "الزخرف", 489], [44, "الدخان", 496], [45, "الجاثية", 499], [46, "الأحقاف", 502], [47, "محمد", 507], [48, "الفتح", 511], [49, "الحجرات", 515], [50, "ق", 518], [51, "الذاريات", 520], [52, "الطور", 523], [53, "النجم", 526], [54, "القمر", 528], [55, "الرحمن", 531], [56, "الواقعة", 534], [57, "الحديد", 537], [58, "المجادلة", 542], [59, "الحشر", 545], [60, "الممتحنة", 549], [61, "الصف", 551], [62, "الجمعة", 553], [63, "المنافقون", 554], [64, "التغابن", 556], [65, "الطلاق", 558], [66, "التحريم", 560], [67, "الملك", 562], [68, "القلم", 564], [69, "الحاقة", 566], [70, "المعارج", 568], [71, "نوح", 570], [72, "الجن", 572], [73, "المزمل", 574], [74, "المدثر", 575], [75, "القيامة", 577], [76, "الانسان", 578], [77, "المرسلات", 580], [78, "النبإ", 582], [79, "النازعات", 583], [80, "عبس", 585], [81, "التكوير", 586], [82, "الإنفطار", 587], [83, "المطففين", 587], [84, "الإنشقاق", 589], [85, "البروج", 590], [86, "الطارق", 591], [87, "الأعلى", 591], [88, "الغاشية", 592], [89, "الفجر", 593], [90, "البلد", 594], [91, "الشمس", 595], [92, "الليل", 595], [93, "الضحى", 596], [94, "الشرح", 596], [95, "التين", 597], [96, "العلق", 597], [97, "القدر", 598], [98, "البينة", 598], [99, "الزلزلة", 599], [100, "العاديات", 599], [101, "القارعة", 600], [102, "التكاثر", 600], [103, "العصر", 601], [104, "الهمزة", 601], [105, "الفيل", 601], [106, "قريش", 602], [107, "الماعون", 602], [108, "الكوثر", 602], [109, "الكافرون", 603], [110, "النصر", 603], [111, "المسد", 603], [112, "الإخلاص", 604], [113, "الفلق", 604], [114, "الناس", 604]];
@@ -523,6 +557,299 @@ h2.c-salah { color: #6d28d9; }
         var en = el('gapsNewCalc'); if (en) en.textContent = gapCalcText('n');
         var eo = el('gapsOldCalc'); if (eo) eo.textContent = gapCalcText('o');
     }
+
+    // ===== خطة الورد اليومي: تقسيم الماضي القديم والجديد =====
+    function memJuzSpan() {
+        var f = 0, l = 0;
+        for (var i = 1; i <= KH_TOTAL; i++) {
+            var r = pages[String(i)];
+            if (r && r.st !== undefined) { if (!f) f = i; l = i; }
+        }
+        if (!f) return null;
+        return { j1: juzOf(f), j2: juzOf(l), p1: f, p2: l };
+    }
+    function planCfg() {
+        var span = memJuzSpan();
+        var j1 = span ? span.j1 : 1;
+        var j2 = span ? span.j2 : 10;
+        if (j2 < j1) j2 = j1;
+        var tot = j2 - j1 + 1;
+        var dNew = tot >= 3 ? 2 : 1;
+        var o1 = parseInt(settings.planOldJ1, 10) || j1;
+        var o2 = parseInt(settings.planOldJ2, 10) || (j2 - dNew);
+        var n1 = parseInt(settings.planNewJ1, 10) || (o2 + 1);
+        var n2 = parseInt(settings.planNewJ2, 10) || j2;
+        o1 = Math.max(1, Math.min(30, o1)); o2 = Math.max(1, Math.min(30, o2));
+        if (o2 < o1) o2 = o1;
+        n1 = Math.max(0, Math.min(30, n1)); n2 = Math.max(0, Math.min(30, n2));
+        var oldPages = [], newPages = [], j, p, k;
+        for (j = o1; j <= o2; j++) { for (p = KH_JUZZ[j - 1]; p <= juzEndPage(j); p++) oldPages.push(p); }
+        if (n1 >= 1 && n2 >= n1) { for (k = n1; k <= n2; k++) { for (p = KH_JUZZ[k - 1]; p <= juzEndPage(k); p++) newPages.push(p); } }
+        var od = parseInt(settings.planOldDays, 10) || Math.max(1, o2 - o1 + 1);
+        var nd = parseInt(settings.planNewDays, 10) || Math.max(1, ((n1 >= 1 && n2 >= n1) ? (n2 - n1 + 1) : 1) * 2);
+        od = Math.max(1, Math.min(120, od)); nd = Math.max(1, Math.min(120, nd));
+        return { o1: o1, o2: o2, n1: n1, n2: n2, tot: tot, oldPages: oldPages, newPages: newPages, od: od, nd: nd, hasNew: newPages.length > 0 };
+    }
+    function chunkPages(arr, n) {
+        var out = [], L = arr.length;
+        if (!L) return out;
+        n = Math.max(1, Math.min(n, L));
+        var base = Math.floor(L / n), rem = L % n, idx = 0;
+        for (var i = 0; i < n; i++) {
+            var sz = base + (i < rem ? 1 : 0);
+            if (sz <= 0) continue;
+            out.push(arr.slice(idx, idx + sz));
+            idx += sz;
+        }
+        return out;
+    }
+    function gcdN(a, b) { while (b) { var t = a % b; a = b; b = t; } return a; }
+    function planCycle() {
+        var c = planCfg();
+        c.oc = chunkPages(c.oldPages, c.od);
+        c.nc = chunkPages(c.newPages, c.nd);
+        c.cyc = c.hasNew ? Math.round(c.od * c.nd / gcdN(c.od, c.nd)) : c.od;
+        if (c.cyc > 120) c.cyc = Math.max(c.od, c.nd);
+        return c;
+    }
+    function planAnchor() { return settings.planStart || todayStr(); }
+    function planDayIdx(dstr) {
+        var a = new Date(planAnchor() + 'T12:00:00');
+        var b = new Date((dstr || todayStr()) + 'T12:00:00');
+        return Math.round((b.getTime() - a.getTime()) / 86400000);
+    }
+    function planPortion(dstr) {
+        var c = planCycle();
+        var i = planDayIdx(dstr);
+        if (i < 0) i = 0;
+        var oP = c.oc.length ? c.oc[i % c.oc.length] : [];
+        var nP = c.nc.length ? c.nc[i % c.nc.length] : [];
+        return { cfg: c, i: i, cycleDay: (i % c.cyc) + 1, oldP: oP, newP: nP };
+    }
+    function planRangeTxt(arr) {
+        if (!arr || !arr.length) return '';
+        var a = arr[0], b = arr[arr.length - 1];
+        var ja = juzOf(a), jb = juzOf(b);
+        var jz = ja === jb ? ('الجزء ' + ja) : ('الأجزاء ' + ja + '–' + jb);
+        return jz + ' · صفحات ' + a + '–' + b + ' (' + arr.length + ' صفحة)';
+    }
+    function planJuzTxt(n) { return arCount(n, 'جزء واحد', 'جزأين', 'أجزاء', 'جزءًا'); }
+    function planDayTxt(n) { return arCount(n, 'يوم واحد', 'يومين', 'أيام', 'يومًا'); }
+    function renderPlanSettings() {
+        var c = planCycle();
+        if (el('planOldJ1')) el('planOldJ1').value = String(c.o1);
+        if (el('planOldJ2')) el('planOldJ2').value = String(c.o2);
+        if (el('planNewJ1')) el('planNewJ1').value = String(c.n1);
+        if (el('planNewJ2')) el('planNewJ2').value = String(c.n2);
+        if (el('planOldDays')) el('planOldDays').value = String(c.od);
+        if (el('planNewDays')) el('planNewDays').value = String(c.nd);
+        var oldJ = c.o2 - c.o1 + 1;
+        var newJ = c.hasNew ? (c.n2 - c.n1 + 1) : 0;
+        var span = memJuzSpan();
+        if (el('planSplitInfo')) {
+            var t = 'القديم ' + planJuzTxt(oldJ) + ' (' + c.oldPages.length + ' صفحة)';
+            t += ' · الجديد ' + (newJ ? (planJuzTxt(newJ) + ' (' + c.newPages.length + ' صفحة)') : 'مفيش');
+            if (span) t += ' · محفوظك ' + planJuzTxt(c.tot) + ' (من الجزء ' + span.j1 + ' لـ ' + span.j2 + ')';
+            else t += ' · لسه مفيش محفوظ مسجَّل';
+            el('planSplitInfo').textContent = t;
+        }
+        var perOld = c.oldPages.length / c.od;
+        if (el('planCalcOld')) {
+            el('planCalcOld').textContent = 'القديم: ' + planJuzTxt(oldJ) + ' (' + c.oldPages.length + ' صفحة) ÷ ' + planDayTxt(c.od) + ' = ' +
+                arCount(Math.max(1, Math.round(perOld)), 'صفحة واحدة', 'صفحتين', 'صفحات', 'صفحة') + ' كل يوم' +
+                (perOld / 20 >= 0.95 ? ' (≈ ' + fmtHalf(perOld / 20) + ' جزء)' : '') + '.';
+        }
+        var perNew = c.newPages.length / c.nd;
+        if (el('planCalcNew')) {
+            el('planCalcNew').textContent = c.hasNew
+                ? ('الجديد: ' + planJuzTxt(newJ) + ' (' + c.newPages.length + ' صفحة) ÷ ' + planDayTxt(c.nd) + ' = ' +
+                    arCount(Math.max(1, Math.round(perNew)), 'صفحة واحدة', 'صفحتين', 'صفحات', 'صفحة') + ' كل يوم، وبيتلف ' +
+                    arCount(Math.max(1, Math.round(c.cyc / c.nd)), 'مرة واحدة', 'مرتين', 'مرات', 'مرة') + ' في الدورة.')
+                : 'الجديد: مفيش نطاق متحدد — القديم لوحده.';
+        }
+        if (el('planCycleInfo')) {
+            el('planCycleInfo').textContent = 'الدورة الكاملة ' + planDayTxt(c.cyc) + '، وبعدها تبدأ من الأول: القديم بيتقسم على ' + planDayTxt(c.od) + '، والجديد بيلف كل ' + planDayTxt(c.nd) + '.';
+        }
+        renderPlanPreview();
+    }
+    function renderPlanPreview() {
+        var box = el('planPreview');
+        if (!box) return;
+        if (!memJuzSpan()) { box.innerHTML = '<div class="muted">أول ما تسجّل محفوظك، هيظهر هنا ترتيب الدورة يوم بيوم.</div>'; return; }
+        var c = planCycle();
+        var anchor = planAnchor();
+        var rows = Math.min(c.cyc, 8);
+        var out = '<div class="muted" style="font-weight:700;margin-top:6px">خطة الدورة (' + planDayTxt(c.cyc) + ')</div>';
+        for (var i = 0; i < rows; i++) {
+            var dstr = addDays(anchor, i);
+            var oP = c.oc.length ? c.oc[i % c.oc.length] : [];
+            var nP = c.nc.length ? c.nc[i % c.nc.length] : [];
+            var isToday = dstr === todayStr();
+            out += '<div class="planitem ' + (isToday ? 'newi' : '') + '" style="flex-direction:column;align-items:stretch;gap:2px">' +
+                '<div class="pi-name">يوم ' + (i + 1) + (isToday ? ' (النهارده)' : '') + ' — ' + dstr + '</div>' +
+                (oP.length ? '<div class="pi-sub">قديم: ' + planRangeTxt(oP) + '</div>' : '') +
+                (nP.length ? '<div class="pi-sub">جديد: ' + planRangeTxt(nP) + '</div>' : '') +
+                '</div>';
+        }
+        if (c.cyc > rows) out += '<div class="muted">… والباقي بيكرر نفس الترتيب.</div>';
+        box.innerHTML = out;
+    }
+    function renderDayPlan() {
+        var box = el('dayPlanBox');
+        if (!box) return;
+        var pp = planPortion(todayStr());
+        var c = pp.cfg;
+        if (!memJuzSpan()) {
+            box.innerHTML = '<div class="muted">سجّل محفوظك الأول، وبعدها هيظهر هنا ورد المراجعة النهارده: القديم فوق والجديد تحت.</div>';
+            return;
+        }
+        if (!c.oldPages.length && !c.newPages.length) {
+            box.innerHTML = '<div class="muted">سجّل محفوظك الأول، وبعدها هيظهر هنا ورد المراجعة النهارده: القديم فوق والجديد تحت.</div>';
+            return;
+        }
+        var done = !!(settings.planDone && settings.planDone[todayStr()]);
+        var out = '<div class="muted">يوم ' + pp.cycleDay + ' من دورة ' + planDayTxt(c.cyc) + (done ? ' · خلّصت ورد النهارده ✓' : '') + '</div>';
+        out += '<div class="planitem" style="flex-direction:column;align-items:stretch;gap:2px;background:#eef4fc;border-color:#cfe3f7">' +
+            '<div class="pi-name" style="color:#1e3a8a">الماضي القديم</div>' +
+            '<div class="pi-sub">' + (pp.oldP.length ? planRangeTxt(pp.oldP) : 'مفيش ورد قديم في اليوم ده') + '</div></div>';
+        out += '<div class="planitem" style="flex-direction:column;align-items:stretch;gap:2px">' +
+            '<div class="pi-name">الماضي الجديد</div>' +
+            '<div class="pi-sub">' + (pp.newP.length ? planRangeTxt(pp.newP) : 'مفيش ورد جديد في اليوم ده') + '</div></div>';
+        out += '<div class="row">' + (done
+            ? '<button class="btn btn-small" data-plandone="0">↩ تراجع عن «تم»</button>'
+            : '<button class="btn btn-primary btn-small" data-plandone="1">✓ تم — خلّصت ورد النهارده</button>') + '</div>';
+        box.innerHTML = out;
+    }
+
+    // ===== دايرة القرآن: نسبة المحفوظ =====
+    function ringUnits() {
+        var u = settings.ringUnit || 'juz';
+        var out = [], j, js, je, half, p;
+        if (u === 'hizb') {
+            for (j = 1; j <= 30; j++) {
+                js = KH_JUZZ[j - 1]; je = juzEndPage(j); half = Math.ceil((je - js + 1) / 2);
+                out.push({ s: js, e: js + half - 1 });
+                out.push({ s: js + half, e: je });
+            }
+        } else if (u === 'page') {
+            for (p = 1; p <= KH_TOTAL; p++) out.push({ s: p, e: p });
+        } else {
+            for (j = 1; j <= 30; j++) out.push({ s: KH_JUZZ[j - 1], e: juzEndPage(j) });
+        }
+        return out;
+    }
+    function arcD(a1, a2, r, cx, cy) {
+        var rad = Math.PI / 180;
+        var x1 = cx + r * Math.cos(a1 * rad), y1 = cy + r * Math.sin(a1 * rad);
+        var x2 = cx + r * Math.cos(a2 * rad), y2 = cy + r * Math.sin(a2 * rad);
+        var large = (a2 - a1) > 180 ? 1 : 0;
+        return 'M' + x1.toFixed(2) + ' ' + y1.toFixed(2) + 'A' + r + ' ' + r + ' 0 ' + large + ' 1 ' + x2.toFixed(2) + ' ' + y2.toFixed(2);
+    }
+    function renderRing() {
+        var box = el('ringBox');
+        if (!box) return;
+        var units = ringUnits();
+        var n = units.length;
+        var step = 360 / n;
+        var thin = n > 100;
+        var r = thin ? 41 : 37, sw = thin ? 6 : 11;
+        var part = '', full = '', mast = '';
+        var totMem = 0, totMas = 0;
+        units.forEach(function (u, i) {
+            var size = u.e - u.s + 1, cnt = 0, mc = 0, p, rr;
+            for (p = u.s; p <= u.e; p++) {
+                rr = pages[String(p)];
+                if (rr && rr.st !== undefined && (rr.st || 0) >= 0) { cnt++; if ((rr.st || 0) >= maxStage(rr.cat || 'n')) mc++; }
+            }
+            totMem += cnt; totMas += mc;
+            var gap = thin ? 0 : Math.min(step * 0.2, 1.4);
+            var a1 = i * step - 90 + gap / 2, a2 = (i + 1) * step - 90 - gap / 2;
+            if (a2 <= a1) a2 = a1 + 0.02;
+            var d = arcD(a1, a2, r, 50, 50);
+            if (!cnt) return;
+            if (cnt < size) part += d;
+            else if (mc >= size) mast += d;
+            else full += d;
+        });
+        var pct = totMem * 100 / KH_TOTAL;
+        var pctTxt = pct >= 10 ? String(Math.round(pct)) : (pct > 0 ? String(Math.round(pct * 10) / 10) : '0');
+        var juzTxt = fmtHalf(totMem / 20.1);
+        var svg = '<svg viewBox="0 0 100 100" width="176" height="176" role="img" aria-label="نسبة المحفوظ من القرآن">' +
+            '<circle cx="50" cy="50" r="' + r + '" fill="none" stroke="#ece5d0" stroke-width="' + sw + '"/>' +
+            (part ? '<path d="' + part + '" fill="none" stroke="#e0a92e" stroke-width="' + sw + '"/>' : '') +
+            (full ? '<path d="' + full + '" fill="none" stroke="#0e7a44" stroke-width="' + sw + '"/>' : '') +
+            (mast ? '<path d="' + mast + '" fill="none" stroke="#0f766e" stroke-width="' + sw + '"/>' : '') +
+            '<text x="50" y="48" text-anchor="middle" font-size="17" font-weight="700" fill="#17255c">' + pctTxt + '٪</text>' +
+            '<text x="50" y="59" text-anchor="middle" font-size="7" fill="#7a7355">من القرآن</text>' +
+            '<text x="50" y="69" text-anchor="middle" font-size="6.5" fill="#7a7355">≈ ' + juzTxt + ' جزء</text>' +
+            '</svg>';
+        var u = settings.ringUnit || 'juz';
+        var chips = '<div class="chiprow" style="justify-content:center">' +
+            [['juz', 'أجزاء'], ['hizb', 'أحزاب'], ['page', 'صفحات']].map(function (x) {
+                return '<button class="chip' + (u === x[0] ? ' on' : '') + '" data-ring="' + x[0] + '">' + x[1] + '</button>';
+            }).join('') + '</div>';
+        var legend = '<div class="muted" style="text-align:center">' +
+            '<span style="color:#0f766e">●</span> متقن · <span style="color:#0e7a44">●</span> محفوظ · ' +
+            '<span style="color:#e0a92e">●</span> جزء منه · <span style="color:#c9c19c">●</span> لسه</div>';
+        box.innerHTML = '<div style="display:flex;justify-content:center">' + svg + '</div>' + legend + chips +
+            '<div class="muted" style="text-align:center">' + arCount(totMem, 'صفحة واحدة', 'صفحتين', 'صفحات', 'صفحة') + ' من ' + KH_TOTAL +
+            ' — والمتقن ' + arCount(totMas, 'صفحة واحدة', 'صفحتين', 'صفحات', 'صفحة') + '.</div>';
+    }
+
+    // ===== تراجع عن خطوات المراجعة (تم / تصفير) =====
+    var REVLOG_KEY = 'hifz.revlog.v1';
+    var revLog = null;
+    function loadRevLog() {
+        if (!revLog) {
+            try { revLog = JSON.parse(localStorage.getItem(REVLOG_KEY) || 'null'); } catch (e) { revLog = null; }
+            if (!revLog || !revLog.date || !revLog.entries) revLog = { date: '', entries: [] };
+        }
+        return revLog;
+    }
+    function saveRevLog() { localStorage.setItem(REVLOG_KEY, JSON.stringify(loadRevLog())); }
+    function revEntries() {
+        var l = loadRevLog();
+        var t = todayStr();
+        if (l.date !== t) { l.date = t; l.entries = []; saveRevLog(); }
+        return l.entries;
+    }
+    function revPush(kind, label, plist) {
+        var snaps = [];
+        plist.forEach(function (p) { var r = pages[String(p)]; if (r) snaps.push({ p: p, st: r.st, due: r.due }); });
+        if (!snaps.length) return;
+        var e = revEntries();
+        e.unshift({ id: 'r' + Date.now() + Math.floor(Math.random() * 1000), kind: kind, label: label, snaps: snaps });
+        if (e.length > 10) e.length = 10;
+        saveRevLog();
+    }
+    function revUndo(id) {
+        var e = revEntries();
+        for (var i = 0; i < e.length; i++) {
+            if (e[i].id === id) {
+                e[i].snaps.forEach(function (s) {
+                    var r = pages[String(s.p)];
+                    if (!r) return;
+                    if (s.st === undefined) { delete r.st; } else { r.st = s.st; }
+                    if (s.due === undefined || s.due === null) { r.due = null; } else { r.due = s.due; }
+                });
+                e.splice(i, 1);
+                savePages(); saveRevLog();
+                return true;
+            }
+        }
+        return false;
+    }
+    function revUndoHtml() {
+        var e = revEntries();
+        if (!e.length) return '';
+        var out = '<div class="muted" style="font-weight:700;color:#0a5c33">تم النهارده ✓ — لو دُست بالغلط، اضغط «تراجع»</div>';
+        out += e.map(function (x) {
+            return '<div class="planitem" style="background:#eef8f1;border-color:#bfe6cf"><div><div class="pi-name">' + x.label + '</div>' +
+                '<div class="pi-sub">' + x.snaps.length + ' صفحة</div></div>' +
+                '<button class="btn btn-small" data-revundo="' + x.id + '">↩ تراجع</button></div>';
+        }).join('');
+        return out;
+    }
     function todayStr(d) {
         var dt = d || new Date();
         return dt.getFullYear() + '-' + ('0' + (dt.getMonth() + 1)).slice(-2) + '-' + ('0' + dt.getDate()).slice(-2);
@@ -534,7 +861,7 @@ h2.c-salah { color: #6d28d9; }
     }
 
     var pages = {};
-    var settings = { start: 1, dailyNew: 1, unit: 'page', review: 'spaced', revUnit: 'rub3', reveal: 'gradual', gapsNew: [1, 3, 7, 14, 30, 60], gapsOld: [7, 30, 90], fontSize: 'm', fontW: 'reg', catchDay: '', catchDays: [], startNew: '', startOld: '' };
+    var settings = { start: 1, dailyNew: 1, unit: 'page', review: 'spaced', revUnit: 'rub3', reveal: 'gradual', gapsNew: [1, 3, 7, 14, 30, 60], gapsOld: [7, 30, 90], fontSize: 'm', fontW: 'reg', catchDay: '', catchDays: [], startNew: '', startOld: '', planOldJ1: 0, planOldJ2: 0, planNewJ1: 0, planNewJ2: 0, planOldDays: 0, planNewDays: 0, planStart: '', planDone: {}, ringUnit: 'juz' };
     var FONT_SIZES = { s: '15px', m: '17px', l: '20px', xl: '23px' };
     function applyTypography() {
         document.documentElement.style.fontSize = FONT_SIZES[settings.fontSize] || '17px';
@@ -890,6 +1217,8 @@ h2.c-salah { color: #6d28d9; }
         el('gapsOldText').value = (settings.gapsOld || []).join(',');
         renderCatchChips();
         renderGapCalcs();
+        if (!settings.planStart) { settings.planStart = todayStr(); saveSettings(); }
+        renderPlanSettings();
         el('setSalahN').value = String(salah.paceVal || 1);
         el('setSalahUnit').value = salah.paceUnit || 'juz';
         el('startNew').value = settings.startNew || '';
@@ -936,6 +1265,8 @@ h2.c-salah { color: #6d28d9; }
         return od.length;
     }
     function renderPlan() {
+        renderDayPlan();
+        renderRing();
         var box = el('planNew');
         var nn = nextNewItems();
         if (!nn.length) {
@@ -993,6 +1324,7 @@ h2.c-salah { color: #6d28d9; }
         }
         var rb = el('planRev');
         var due = duePages();
+        var undoH = revUndoHtml();
         if (!due.length) {
             var tdy = todayStr();
             var nextD = null;
@@ -1003,14 +1335,14 @@ h2.c-salah { color: #6d28d9; }
                 }
             });
             rb.innerHTML = '<div class="empty">لا مراجعة مستحقة اليوم ✓' +
-                (nextD ? '<br>أقرب مراجعة قادمة: ' + nextD.d + ' — صفحة ' + nextD.p + '.' : '<br>احفظ وردك الجديد من «الحاضر» بالأعلى لتبدأ المراجعات.') + '</div>';
+                (nextD ? '<br>أقرب مراجعة قادمة: ' + nextD.d + ' — صفحة ' + nextD.p + '.' : '<br>احفظ وردك الجديد من «الحاضر» بالأعلى لتبدأ المراجعات.') + '</div>' + undoH;
         } else {
             var isOldP = function (p) { return pages[String(p)] && pages[String(p)].cat === 'o'; };
             var weakP = function (p) { return pages[String(p)] && pages[String(p)].weak; };
             var isLate = function (d) { return settings.review === 'weekly' ? !d.near : d.due < todayStr(); };
             var out = '<div class="row">' +
                 '<button class="btn btn-primary btn-small" data-revdone="1">✓ تم — خلّصت مراجعة اليوم</button>' +
-                '<button class="btn btn-small" data-revreset="1" style="border-color:#e8c88a;color:#92400e">تصفير</button></div>';
+                '<button class="btn btn-small" data-revreset="1" style="border-color:#e8c88a;color:#92400e">تصفير</button></div>' + undoH;
             if (settings.revUnit === 'rub3') {
                 var groups = {};
                 var order = [];
@@ -1298,6 +1630,7 @@ h2.c-salah { color: #6d28d9; }
             var allDue = duePages();
             if (!allDue.length) return;
             if (!confirm('تأكيد: خلّصت كل مراجعات النهارده (' + allDue.length + ' صفحة)؟')) return;
+            revPush('bulk', 'كل مراجعات النهارده', allDue.map(function (d) { return d.p; }));
             allDue.forEach(function (d) { grade(d.p, true); });
             render();
             return;
@@ -1306,14 +1639,44 @@ h2.c-salah { color: #6d28d9; }
             var dueR = duePages();
             if (!dueR.length) return;
             if (!confirm('تصفير مراجعات النهارده؟ هترجع ' + dueR.length + ' صفحة لأول مرحلة مراجعة وتفضل مستحقة النهارده.')) return;
+            revPush('reset', 'تصفير مراجعات النهارده', dueR.map(function (d) { return d.p; }));
             dueR.forEach(function (d) { var r = pages[String(d.p)]; if (r) { r.st = 0; r.due = todayStr(); } });
             savePages();
             render();
             return;
         }
+        if (t.hasAttribute('data-revundo')) {
+            var ruId = t.getAttribute('data-revundo');
+            var ruE = revEntries().filter(function (x) { return x.id === ruId; })[0];
+            if (!ruE) return;
+            if (!confirm('تلغي «' + ruE.label + '» وترجّع ' + ruE.snaps.length + ' صفحة زي ما كانت؟')) return;
+            revUndo(ruId);
+            render();
+            return;
+        }
+        if (t.hasAttribute('data-ring')) {
+            settings.ringUnit = t.getAttribute('data-ring');
+            saveSettings();
+            renderRing();
+            return;
+        }
+        if (t.hasAttribute('data-plandone')) {
+            var pdOn = t.getAttribute('data-plandone') === '1';
+            if (!pdOn && !confirm('تلغي «تم» بتاع ورد النهارده؟')) return;
+            settings.planDone = settings.planDone || {};
+            if (pdOn) settings.planDone[todayStr()] = true;
+            else delete settings.planDone[todayStr()];
+            saveSettings();
+            render();
+            return;
+        }
         var rd = t.getAttribute('data-revd');
         if (rd) {
-            rd.split(',').forEach(function (x) { var p = parseInt(x, 10); if (p >= 1 && p <= KH_TOTAL) grade(p, true); });
+            var rdList = rd.split(',').map(function (x) { return parseInt(x, 10); }).filter(function (p) { return p >= 1 && p <= KH_TOTAL; });
+            if (!rdList.length) return;
+            var rdLabel = (settings.revUnit === 'rub3') ? rub3Bounds(rdList[0]).label : fmtPage(rdList[0]);
+            revPush('item', rdLabel, rdList);
+            rdList.forEach(function (p) { grade(p, true); });
             render();
             return;
         }
@@ -1345,6 +1708,35 @@ h2.c-salah { color: #6d28d9; }
     }
     bindGapText('gapsNewText', 'gapsNewSave', 'gapsNew');
     bindGapText('gapsOldText', 'gapsOldSave', 'gapsOld');
+    ['planOldJ1', 'planOldJ2', 'planNewJ1', 'planNewJ2', 'planOldDays', 'planNewDays'].forEach(function (pid) {
+        var pe = el(pid);
+        if (!pe) return;
+        pe.addEventListener('change', function () {
+            var pv = parseInt(pe.value, 10);
+            if (!(pv >= 0)) { render(); return; }
+            settings[pid] = pv;
+            saveSettings(); render();
+        });
+    });
+    if (el('btnPlanAuto')) el('btnPlanAuto').addEventListener('click', function () {
+        var span = memJuzSpan();
+        if (!span) { alert('لسه مفيش محفوظ مسجَّل. سجّل محفوظك الأول من تبويب «الهدف».'); return; }
+        var tot = span.j2 - span.j1 + 1;
+        var dNew = tot >= 3 ? 2 : 1;
+        settings.planOldJ1 = span.j1;
+        settings.planOldJ2 = span.j2 - dNew;
+        settings.planNewJ1 = span.j2 - dNew + 1;
+        settings.planNewJ2 = span.j2;
+        settings.planOldDays = Math.max(1, settings.planOldJ2 - settings.planOldJ1 + 1);
+        settings.planNewDays = Math.max(1, (settings.planNewJ2 - settings.planNewJ1 + 1) * 2);
+        settings.planStart = todayStr();
+        saveSettings(); render();
+    });
+    if (el('btnPlanRestart')) el('btnPlanRestart').addEventListener('click', function () {
+        if (!confirm('تبدأ دورة الورد من النهارده تاني؟')) return;
+        settings.planStart = todayStr();
+        saveSettings(); render();
+    });
     document.querySelectorAll('#segNav button').forEach(function (b) {
         b.addEventListener('click', function () { settings.seg = b.getAttribute('data-seg'); saveSettings(); applySeg(); });
     });
