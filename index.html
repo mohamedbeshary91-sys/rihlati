@@ -87,6 +87,7 @@ h2.c-rev { color: #92400e; }
 .segnav button.on.seg-today { background:#0e7a44; border-color:#0e7a44; color:#fff; }
 .segnav button.on.seg-goal { background:#0f766e; border-color:#0f766e; color:#fff; }
 .segnav button.on.seg-rev { background:#92400e; border-color:#92400e; color:#fff; }
+#salahCard summary { display:flex; flex-direction:column; gap:2px; cursor:pointer; }
 .segnav button.on.seg-salah { background:#6d28d9; border-color:#6d28d9; color:#fff; }
 .segnav button.on.seg-catch { background:#b45309; border-color:#b45309; color:#fff; }
 #planRev { overflow: visible; }
@@ -163,6 +164,10 @@ h2.c-salah { color: #6d28d9; }
             </details>
         </div>
         <div class="card" data-seg="today">
+            <h2 style="color:#17255c">دايرة القرآن — نسبة المحفوظ</h2>
+            <div id="ringBox"></div>
+        </div>
+        <div class="card" data-seg="today">
             <h2 class="c-rev">مراجعة اليوم</h2>
             <div class="muted" id="todayRevLine">…</div>
             <button class="btn btn-small" data-gorev="1">افتح المراجعة</button>
@@ -184,11 +189,6 @@ h2.c-salah { color: #6d28d9; }
             <div id="planRev"></div>
         </div>
         <div id="catchupBox" data-seg="review"></div>
-        <div class="card" data-seg="review">
-            <h2 style="color:#0a5c33">اختبر نفسك</h2>
-            <div class="muted">اقرأ الصفحة من حفظك، ثم اكشفها لتتأكد. الاختبار من محفوظك المسجَّل.</div>
-            <button class="btn btn-primary" data-gotest="1">افتح الاختبار</button>
-        </div>
         <details class="card revset" data-seg="review" id="revSettings">
             <summary>إعدادات المراجعة 🔁</summary>
             <div class="row between">
@@ -255,7 +255,7 @@ h2.c-salah { color: #6d28d9; }
             </div>
             <div class="muted">بيرجّع كل صفحاتك لأول مرحلة مراجعة وتبدأ من بكره. المحفوظ نفسه يفضل مسجَّل زي ما هو.</div>
         </details>
-        <div class="card" id="salahCard" data-seg="review" style="border-color:#ddd0f5;background:#f9f5fe;margin-top:6px"></div>
+        <details class="card" id="salahCard" data-seg="review" style="border-color:#ddd0f5;background:#f9f5fe;margin-top:6px"></details>
     </section>
 
     <section id="view-mushaf" class="view" style="display:none; flex-direction:column; gap:16px;">
@@ -384,16 +384,7 @@ h2.c-salah { color: #6d28d9; }
                 <span>العدد المخصص (صفحات)</span>
                 <input type="number" id="setDailyN" min="1" max="20" value="3" style="width:70px">
             </div>
-            <div class="sg sg-violet">الصلاة بالمحفوظ 🕌</div>
-            <div class="row between">
-                <span>هدف الصلاة بالمحفوظ أسبوعيًا</span>
-                <span><input type="number" id="setSalahN" min="1" max="100" value="1" style="width:64px">
-                <select id="setSalahUnit">
-                    <option value="juz">جزء / أسبوع</option>
-                    <option value="page">صفحة / أسبوع</option>
-                </select></span>
-            </div>
-            <div class="muted">بطاقتها في تبويب «اليوم» بالرئيسية، تحت المراجعة.</div>
+            <div class="sg sg-violet">الاختبار ✍️</div>
             <div class="row between">
                 <span>أسلوب الكشف في الاختبار</span>
                 <select id="setReveal">
@@ -431,7 +422,7 @@ h2.c-salah { color: #6d28d9; }
 (function () {
     'use strict';
     var KH_TOTAL = 604;
-    var APP_VERSION = '20.4';
+    var APP_VERSION = '20.5';
     var PAGE_CACHE = 'mo3tani-pages-v1';
     var KH_IMG = 'https://cdn.jsdelivr.net/gh/tarekeldeeb/madina_images@w1024/w1024_page';
     var KH_SURAHS = [[1, "الفاتحة", 1], [2, "البقرة", 2], [3, "آل عمران", 50], [4, "النساء", 77], [5, "المائدة", 106], [6, "الأنعام", 128], [7, "الأعراف", 151], [8, "الأنفال", 177], [9, "التوبة", 187], [10, "يونس", 208], [11, "هود", 221], [12, "يوسف", 235], [13, "الرعد", 249], [14, "ابراهيم", 255], [15, "الحجر", 262], [16, "النحل", 267], [17, "الإسراء", 282], [18, "الكهف", 293], [19, "مريم", 305], [20, "طه", 312], [21, "الأنبياء", 322], [22, "الحج", 332], [23, "المؤمنون", 342], [24, "النور", 350], [25, "الفرقان", 359], [26, "الشعراء", 367], [27, "النمل", 377], [28, "القصص", 385], [29, "العنكبوت", 396], [30, "الروم", 404], [31, "لقمان", 411], [32, "السجدة", 415], [33, "الأحزاب", 418], [34, "سبإ", 428], [35, "فاطر", 434], [36, "يس", 440], [37, "الصافات", 446], [38, "ص", 453], [39, "الزمر", 458], [40, "غافر", 467], [41, "فصلت", 477], [42, "الشورى", 483], [43, "الزخرف", 489], [44, "الدخان", 496], [45, "الجاثية", 499], [46, "الأحقاف", 502], [47, "محمد", 507], [48, "الفتح", 511], [49, "الحجرات", 515], [50, "ق", 518], [51, "الذاريات", 520], [52, "الطور", 523], [53, "النجم", 526], [54, "القمر", 528], [55, "الرحمن", 531], [56, "الواقعة", 534], [57, "الحديد", 537], [58, "المجادلة", 542], [59, "الحشر", 545], [60, "الممتحنة", 549], [61, "الصف", 551], [62, "الجمعة", 553], [63, "المنافقون", 554], [64, "التغابن", 556], [65, "الطلاق", 558], [66, "التحريم", 560], [67, "الملك", 562], [68, "القلم", 564], [69, "الحاقة", 566], [70, "المعارج", 568], [71, "نوح", 570], [72, "الجن", 572], [73, "المزمل", 574], [74, "المدثر", 575], [75, "القيامة", 577], [76, "الانسان", 578], [77, "المرسلات", 580], [78, "النبإ", 582], [79, "النازعات", 583], [80, "عبس", 585], [81, "التكوير", 586], [82, "الإنفطار", 587], [83, "المطففين", 587], [84, "الإنشقاق", 589], [85, "البروج", 590], [86, "الطارق", 591], [87, "الأعلى", 591], [88, "الغاشية", 592], [89, "الفجر", 593], [90, "البلد", 594], [91, "الشمس", 595], [92, "الليل", 595], [93, "الضحى", 596], [94, "الشرح", 596], [95, "التين", 597], [96, "العلق", 597], [97, "القدر", 598], [98, "البينة", 598], [99, "الزلزلة", 599], [100, "العاديات", 599], [101, "القارعة", 600], [102, "التكاثر", 600], [103, "العصر", 601], [104, "الهمزة", 601], [105, "الفيل", 601], [106, "قريش", 602], [107, "الماعون", 602], [108, "الكوثر", 602], [109, "الكافرون", 603], [110, "النصر", 603], [111, "المسد", 603], [112, "الإخلاص", 604], [113, "الفلق", 604], [114, "الناس", 604]];
@@ -547,7 +538,7 @@ h2.c-salah { color: #6d28d9; }
     }
 
     var pages = {};
-    var settings = { start: 1, dailyNew: 1, unit: 'page', review: 'spaced', revUnit: 'rub3', reveal: 'gradual', gapsNew: [1, 3, 7, 14, 30, 60], gapsOld: [7, 30, 90], fontSize: 'm', fontW: 'reg', catchDay: '', catchDays: [], startNew: '', startOld: '' };
+    var settings = { start: 1, dailyNew: 1, unit: 'page', review: 'spaced', revUnit: 'rub3', reveal: 'gradual', gapsNew: [1, 3, 7, 14, 30, 60], gapsOld: [7, 30, 90], fontSize: 'm', fontW: 'reg', ringUnit: 'juz', catchDay: '', catchDays: [], startNew: '', startOld: '' };
     var FONT_SIZES = { s: '15px', m: '17px', l: '20px', xl: '23px' };
     function syncNavPad() {
         var nav = document.querySelector('.navbar');
@@ -816,20 +807,31 @@ h2.c-salah { color: #6d28d9; }
             b.classList.toggle('on', off === -1 ? !val : (val === addDays(t, off)));
         });
     }
+    function salahRange() {
+        var full = memorizedPrefix();
+        if (!full) return { s: 1, e: 0, full: 0 };
+        var s0 = parseInt(salah.start, 10) || 1;
+        var e0 = parseInt(salah.end, 10) || full;
+        if (s0 < 1) s0 = 1;
+        if (e0 > full) e0 = full;
+        if (e0 < s0) { s0 = 1; e0 = full; }
+        return { s: s0, e: e0, full: full };
+    }
     function salahTargetPages() { return Math.max(1, Math.round((salah.paceVal || 1) * (salah.paceUnit === 'juz' ? 20 : 1))); }
     function logSalah(n) {
-        var end = memorizedPrefix();
+        var rg = salahRange();
+        var end = rg.e;
         if (!end) { alert('سجّل محفوظك أولًا من كارت الهدف بالأعلى (ختمتُ حتى الآن).'); return; }
         var t = todayStr();
         var ws = weekStartStr(t);
         if (salah.weekStart !== ws) { salah.weekStart = ws; salah.weekDone = 0; }
-        if (!salah.pos || salah.pos < 1 || salah.pos > end) salah.pos = 1;
+        if (!salah.pos || salah.pos < rg.s || salah.pos > end) salah.pos = rg.s;
         salah.lastLog = { n: n, prevPos: salah.pos, prevWeekDone: salah.weekDone, prevRounds: salah.rounds };
         var finished = false;
         for (var i = 0; i < n; i++) {
             salah.pos++;
             salah.weekDone++;
-            if (salah.pos > end) { salah.pos = 1; salah.rounds++; finished = true; }
+            if (salah.pos > end) { salah.pos = rg.s; salah.rounds++; finished = true; }
         }
         saveSalah();
         if (finished) alert('ما شاء الله، أتممت ختمة الصلاة بالمحفوظ رقم ' + salah.rounds + ' — رجعت لأول المحفوظ ✓');
@@ -839,25 +841,45 @@ h2.c-salah { color: #6d28d9; }
     function renderSalah() {
         var box = el('salahCard');
         if (!box) return;
-        var end = memorizedPrefix();
-        var html = '<h2 class="c-salah">قرآنك محفوظك — الصلاة بالمحفوظ</h2>';
-        html += '<div class="muted">ختمة منفصلة لمحفوظك: تقرأه في صلاتك بالترتيب من أوله، تخلصه وترجع له تاني.</div>';
-        if (!end) {
-            html += '<div style="background:#f1ebfc;border-radius:10px;padding:8px 10px">لا محفوظ مسجَّل بعد — سجّل ما حفظته من كارت الهدف بالأعلى («ختمتُ حتى الآن»)، وهتلاقي ختمتك هنا جاهزة.</div>';
-        } else {
-            var t = todayStr();
-            var ws = weekStartStr(t);
-            var wdone = salah.weekStart === ws ? (salah.weekDone || 0) : 0;
-            if (!salah.pos || salah.pos < 1 || salah.pos > end) salah.pos = 1;
-            var target = salahTargetPages();
-            var pct = Math.min(100, Math.round(wdone * 100 / target));
-            html += '<div style="background:#f1ebfc;border-radius:10px;padding:8px 10px">التالي في الصلاة: <b>صفحة ' + salah.pos + '</b> — ' + surahOf(salah.pos)[1] + ' (الجزء ' + juzOf(salah.pos) + ')</div>';
-            html += '<div class="row"><span>صلّيت اليوم</span><input type="number" id="salahN" min="1" max="100" value="1" style="width:64px"><span>صفحة</span><button class="btn btn-primary btn-small" data-salahlog="1">سجّل</button></div>';
-            html += '<div class="muted">هدف الأسبوع: ' + target + ' صفحة • اتقري حتى الآن: ' + wdone + (wdone >= target ? ' — ما شاء الله، وفّيت هدف الأسبوع ✓' : '') + '</div>';
-            html += '<div class="salahbar"><i style="width:' + pct + '%"></i></div>';
-            html += '<div class="muted">ختمات مكتملة: <b>' + (salah.rounds || 0) + '</b> • النطاق: 1–' + end + ' (يزيد مع حفظك) • الهدف من الضبط</div>';
-            html += '<div class="row"><button class="btn btn-small" data-salahundo="1">تراجع عن آخر تسجيل</button><button class="btn btn-small" data-salahreset="1" style="border-color:#d9c7f5;color:#6d28d9">تصفير الختمة</button></div>';
+        var rg = salahRange();
+        var full = rg.full;
+        if (!full) {
+            box.innerHTML = '<summary><b class="c-salah">قرآنك محفوظك — الصلاة بالمحفوظ 🕌</b><span class="muted">لسه مفيش محفوظ مسجَّل</span></summary>' +
+                '<div class="muted">سجّل ما حفظته من كارت الهدف («ختمتُ حتى الآن») وهتلاقي ختمتك هنا جاهزة.</div>';
+            return;
         }
+        var t = todayStr();
+        var ws = weekStartStr(t);
+        var wdone = salah.weekStart === ws ? (salah.weekDone || 0) : 0;
+        if (!salah.pos || salah.pos < rg.s || salah.pos > rg.e) salah.pos = rg.s;
+        var target = salahTargetPages();
+        var pct = Math.min(100, Math.round(wdone * 100 / target));
+        var html = '<summary><b class="c-salah">قرآنك محفوظك — الصلاة بالمحفوظ 🕌</b>' +
+            '<span class="muted">التالي: صفحة ' + salah.pos + ' • الأسبوع: ' + wdone + ' من ' + target + ' صفحة</span></summary>';
+        html += '<div class="muted">ختمة منفصلة لمحفوظك: تقرأه في صلاتك بالترتيب من أوله، تخلصه وترجع له تاني.</div>';
+        html += '<div style="background:#f1ebfc;border-radius:10px;padding:8px 10px">التالي في الصلاة: <b>صفحة ' + salah.pos + '</b> — ' + surahOf(salah.pos)[1] + ' (الجزء ' + juzOf(salah.pos) + ')</div>';
+        html += '<div class="muted" style="font-weight:700">صلّيت النهارده كام صفحة؟</div>';
+        html += '<div class="chiprow">' + [1, 2, 3, 5, 10].map(function (n) {
+            return '<button type="button" class="chip" data-salahn="' + n + '">' + n + '</button>';
+        }).join('') + '</div>';
+        html += '<div class="row"><input type="number" id="salahN" min="1" max="100" value="1" style="width:70px" aria-label="عدد الصفحات">' +
+            '<button class="btn btn-primary btn-small" data-salahlog="1">سجّل</button></div>';
+        html += '<div class="muted" style="font-weight:700">هدف الأسبوع</div>';
+        html += '<div class="chiprow">' + [10, 20, 40, 60].map(function (n) {
+            return '<button type="button" class="chip' + (target === n ? ' on' : '') + '" data-salahgoal="' + n + '">' + n + ' صفحة</button>';
+        }).join('') + '</div>';
+        html += '<div class="row"><input type="number" id="salahGoalN" min="1" max="300" value="' + target + '" style="width:70px" aria-label="هدف مخصص">' +
+            '<button class="btn btn-small" data-salahgoalcustom="1">هدف مخصص</button></div>';
+        html += '<div class="muted" style="font-weight:700">نطاق الختمة</div>';
+        html += '<div class="row"><input type="number" id="salahFrom" min="1" max="' + full + '" value="' + rg.s + '" style="width:70px" aria-label="من صفحة">' +
+            '<span>إلى</span><input type="number" id="salahTo" min="1" max="' + full + '" value="' + rg.e + '" style="width:70px" aria-label="إلى صفحة">' +
+            '<button class="btn btn-small" data-salahrange="1">حفظ النطاق</button></div>';
+        html += '<div class="muted">محفوظك كله: 1–' + full + ' صفحة' + ((rg.s === 1 && rg.e === full) ? '' : ' • <button type="button" class="btn btn-small" data-salahrangefull="1" style="padding:2px 8px">رجّع للكامل</button>') + '</div>';
+        html += '<div class="salahbar"><i style="width:' + pct + '%"></i></div>';
+        html += '<div class="muted">اتقري الأسبوع ده: ' + wdone + ' من ' + target + ' صفحة' + (wdone >= target ? ' — ما شاء الله، وفّيت الهدف ✓' : '') + '</div>';
+        html += '<div class="muted">ختمات مكتملة: <b>' + (salah.rounds || 0) + '</b></div>';
+        html += '<div class="row"><button class="btn btn-small" data-salahundo="1">تراجع عن آخر تسجيل</button>' +
+            '<button class="btn btn-small" data-salahreset="1" style="border-color:#d9c7f5;color:#6d28d9">تصفير الختمة</button></div>';
         box.innerHTML = html;
     }
     function renderCatchChips() {
@@ -909,8 +931,6 @@ h2.c-salah { color: #6d28d9; }
         el('gapsOldText').value = (settings.gapsOld || []).join(',');
         renderCatchChips();
         renderGapCalcs();
-        el('setSalahN').value = String(salah.paceVal || 1);
-        el('setSalahUnit').value = salah.paceUnit || 'juz';
         el('startNew').value = settings.startNew || '';
         el('startOld').value = settings.startOld || '';
         el('startNewInfo').textContent = startLabel(settings.startNew);
@@ -954,6 +974,81 @@ h2.c-salah { color: #6d28d9; }
         savePages();
         return od.length;
     }
+    // ===== دايرة القرآن: نسبة المحفوظ =====
+    function ringUnits() {
+        var u = settings.ringUnit || 'juz';
+        var out = [], j, js, je, half, p;
+        if (u === 'hizb') {
+            for (j = 1; j <= 30; j++) {
+                js = KH_JUZZ[j - 1]; je = juzEndPage(j); half = Math.ceil((je - js + 1) / 2);
+                out.push({ s: js, e: js + half - 1 });
+                out.push({ s: js + half, e: je });
+            }
+        } else if (u === 'page') {
+            for (p = 1; p <= KH_TOTAL; p++) out.push({ s: p, e: p });
+        } else {
+            for (j = 1; j <= 30; j++) out.push({ s: KH_JUZZ[j - 1], e: juzEndPage(j) });
+        }
+        return out;
+    }
+    function arcD(a1, a2, r, cx, cy) {
+        var rad = Math.PI / 180;
+        var x1 = cx + r * Math.cos(a1 * rad), y1 = cy + r * Math.sin(a1 * rad);
+        var x2 = cx + r * Math.cos(a2 * rad), y2 = cy + r * Math.sin(a2 * rad);
+        var large = (a2 - a1) > 180 ? 1 : 0;
+        return 'M' + x1.toFixed(2) + ' ' + y1.toFixed(2) + 'A' + r + ' ' + r + ' 0 ' + large + ' 1 ' + x2.toFixed(2) + ' ' + y2.toFixed(2);
+    }
+    function renderRing() {
+        var box = el('ringBox');
+        if (!box) return;
+        var units = ringUnits();
+        var n = units.length;
+        var step = 360 / n;
+        var thin = n > 100;
+        var r = thin ? 41 : 37, sw = thin ? 6 : 11;
+        var part = '', full = '', mast = '';
+        var totMem = 0, totMas = 0;
+        units.forEach(function (u, i) {
+            var size = u.e - u.s + 1, cnt = 0, mc = 0, p, rr;
+            for (p = u.s; p <= u.e; p++) {
+                rr = pages[String(p)];
+                if (rr && rr.st !== undefined && (rr.st || 0) >= 0) { cnt++; if ((rr.st || 0) >= maxStage(rr.cat || 'n')) mc++; }
+            }
+            totMem += cnt; totMas += mc;
+            var gap = thin ? 0 : Math.min(step * 0.2, 1.4);
+            var a1 = i * step - 90 + gap / 2, a2 = (i + 1) * step - 90 - gap / 2;
+            if (a2 <= a1) a2 = a1 + 0.02;
+            var d = arcD(a1, a2, r, 50, 50);
+            if (!cnt) return;
+            if (cnt < size) part += d;
+            else if (mc >= size) mast += d;
+            else full += d;
+        });
+        var pct = totMem * 100 / KH_TOTAL;
+        var pctTxt = pct >= 10 ? String(Math.round(pct)) : (pct > 0 ? String(Math.round(pct * 10) / 10) : '0');
+        var juzTxt = fmtHalf(totMem / 20.1);
+        var svg = '<svg viewBox="0 0 100 100" width="176" height="176" role="img" aria-label="نسبة المحفوظ من القرآن">' +
+            '<circle cx="50" cy="50" r="' + r + '" fill="none" stroke="#ece5d0" stroke-width="' + sw + '"/>' +
+            (part ? '<path d="' + part + '" fill="none" stroke="#e0a92e" stroke-width="' + sw + '"/>' : '') +
+            (full ? '<path d="' + full + '" fill="none" stroke="#0e7a44" stroke-width="' + sw + '"/>' : '') +
+            (mast ? '<path d="' + mast + '" fill="none" stroke="#0f766e" stroke-width="' + sw + '"/>' : '') +
+            '<text x="50" y="48" text-anchor="middle" font-size="17" font-weight="700" fill="#17255c">' + pctTxt + '٪</text>' +
+            '<text x="50" y="59" text-anchor="middle" font-size="7" fill="#7a7355">من القرآن</text>' +
+            '<text x="50" y="69" text-anchor="middle" font-size="6.5" fill="#7a7355">≈ ' + juzTxt + ' جزء</text>' +
+            '</svg>';
+        var u = settings.ringUnit || 'juz';
+        var chips = '<div class="chiprow" style="justify-content:center">' +
+            [['juz', 'أجزاء'], ['hizb', 'أحزاب'], ['page', 'صفحات']].map(function (x) {
+                return '<button class="chip' + (u === x[0] ? ' on' : '') + '" data-ring="' + x[0] + '">' + x[1] + '</button>';
+            }).join('') + '</div>';
+        var legend = '<div class="muted" style="text-align:center">' +
+            '<span style="color:#0f766e">●</span> متقن · <span style="color:#0e7a44">●</span> محفوظ · ' +
+            '<span style="color:#e0a92e">●</span> جزء منه · <span style="color:#c9c19c">●</span> لسه</div>';
+        box.innerHTML = '<div style="display:flex;justify-content:center">' + svg + '</div>' + legend + chips +
+            '<div class="muted" style="text-align:center">' + arCount(totMem, 'صفحة واحدة', 'صفحتين', 'صفحات', 'صفحة') + ' من ' + KH_TOTAL +
+            ' — والمتقن ' + arCount(totMas, 'صفحة واحدة', 'صفحتين', 'صفحات', 'صفحة') + '.</div>';
+    }
+
     function renderPlan() {
         var box = el('planNew');
         var nn = nextNewItems();
@@ -1162,6 +1257,7 @@ h2.c-salah { color: #6d28d9; }
         renderSummary();
         renderGoal();
         renderSalah();
+        renderRing();
         applySeg();
         if (view === 'home') renderPlan();
         if (view === 'mushaf') renderMushaf();
@@ -1299,6 +1395,48 @@ h2.c-salah { color: #6d28d9; }
         if (t.getAttribute('data-goaldate-reset')) {
             settings.goalDate = '';
             saveSettings(); render();
+            return;
+        }
+        if (t.getAttribute('data-ring')) {
+            settings.ringUnit = t.getAttribute('data-ring');
+            saveSettings(); renderRing();
+            return;
+        }
+        if (t.getAttribute('data-salahn')) {
+            var nn = t.getAttribute('data-salahn');
+            if (el('salahN')) el('salahN').value = nn;
+            document.querySelectorAll('#salahCard [data-salahn]').forEach(function (b) { b.classList.toggle('on', b === t); });
+            return;
+        }
+        if (t.getAttribute('data-salahgoal')) {
+            salah.paceUnit = 'page';
+            salah.paceVal = parseInt(t.getAttribute('data-salahgoal'), 10) || 1;
+            saveSalah(); render();
+            return;
+        }
+        if (t.getAttribute('data-salahgoalcustom')) {
+            var gv = parseInt(el('salahGoalN').value, 10) || 1;
+            if (gv < 1) gv = 1; if (gv > 300) gv = 300;
+            salah.paceUnit = 'page';
+            salah.paceVal = gv;
+            saveSalah(); render();
+            return;
+        }
+        if (t.getAttribute('data-salahrange')) {
+            var fullP = memorizedPrefix();
+            var fr = parseInt(el('salahFrom').value, 10) || 1;
+            var to = parseInt(el('salahTo').value, 10) || fullP;
+            if (fr < 1) fr = 1;
+            if (to > fullP) to = fullP;
+            if (fr >= to) { alert('النطاق لازم يبدأ بصفحة أصغر من صفحة النهاية.'); return; }
+            salah.start = fr; salah.end = to;
+            if (!salah.pos || salah.pos < fr || salah.pos > to) salah.pos = fr;
+            saveSalah(); render();
+            return;
+        }
+        if (t.getAttribute('data-salahrangefull')) {
+            salah.start = 1; salah.end = 0;
+            saveSalah(); render();
             return;
         }
         if (t.getAttribute('data-salahlog')) {
@@ -1448,8 +1586,6 @@ h2.c-salah { color: #6d28d9; }
         alert('تم تصفير المراجعات ✓ هتبدأ من بكره بإذن الله.');
         render();
     });
-    el('setSalahN').addEventListener('change', function () { var n = parseInt(el('setSalahN').value, 10); if (!n || n < 1) n = 1; if (n > 100) n = 100; salah.paceVal = n; saveSalah(); render(); });
-    el('setSalahUnit').addEventListener('change', function () { salah.paceUnit = el('setSalahUnit').value; saveSalah(); render(); });
     el('startNew').addEventListener('change', function () { settings.startNew = el('startNew').value || ''; saveSettings(); render(); });
     el('startOld').addEventListener('change', function () { settings.startOld = el('startOld').value || ''; saveSettings(); render(); });
     document.querySelectorAll('.sd-btn').forEach(function (b) {
