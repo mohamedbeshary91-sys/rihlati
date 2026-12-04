@@ -38,7 +38,7 @@ body {
 .chip { padding: 6px 13px; border-radius: 999px; border: 1px solid #c9c19c; background: #f3eeda; color: #33301f; font-size: 0.88rem; font-family: inherit; cursor: pointer; }
 .chip.on { background: #0e7a44; color: #fff; border-color: #0e7a44; font-weight: 700; }
 .row.between { justify-content: space-between; }
-.statgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; }
+.statgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; text-align: center; }
 .stat { background: #f3eeda; border: 1px solid #e3dcc4; border-radius: 12px; padding: 8px 4px; }
 .stat b { display: block; font-size: 1.29rem; color: #4b5527; }
 .stat span { font-size: 0.71rem; color: #7a7355; }
@@ -111,9 +111,9 @@ body { display: flex; flex-direction: column; }
 .pgbar { flex: 0 0 auto; display: flex; gap: 4px; }
 .pgbar button { flex: 1; padding: 7px 2px; font-size: 0.78rem; font-weight: 800; border-radius: 10px; border: 1.5px solid #ddd3bd; background: #fffdf8; color: #6b6252; font-family: inherit; cursor: pointer; }
 .pgbar button.on { background: #17255c; border-color: #17255c; color: #fff; }
-.page { flex: 1 1 auto; min-height: 0; display: none; flex-direction: column; gap: 7px; overflow: hidden; }
+.page { flex: 1 1 auto; min-height: 0; display: none; flex-direction: column; gap: 5px; overflow: hidden; }
 .page.on { display: flex; }
-.card { flex: 0 0 auto; padding: 10px 12px; gap: 6px; }
+.card { flex: 0 0 auto; padding: 8px 10px; gap: 5px; }
 .card h2 { font-size: 1rem; }
 .card.fill { flex: 1 1 auto; min-height: 0; overflow: hidden; }
 .mushafbox.fit { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; }
@@ -739,20 +739,19 @@ body { display: flex; flex-direction: column; }
         }
         var perOld = c.oldPages.length / c.od;
         if (el('planCalcOld')) {
-            el('planCalcOld').textContent = 'القديم: ' + planJuzTxt(oldJ) + ' (' + c.oldPages.length + ' صفحة) ÷ ' + planDayTxt(c.od) + ' = ' +
-                arCount(Math.max(1, Math.round(perOld)), 'صفحة واحدة', 'صفحتين', 'صفحات', 'صفحة') + ' كل يوم' +
-                (perOld / 20 >= 0.95 ? ' (≈ ' + fmtHalf(perOld / 20) + ' جزء)' : '') + '.';
+            el('planCalcOld').textContent = 'القديم: ' + planJuzTxt(oldJ) + ' ÷ ' + planDayTxt(c.od) + ' = ' +
+                arCount(Math.max(1, Math.round(perOld)), 'صفحة واحدة', 'صفحتين', 'صفحات', 'صفحة') + ' يوميًا.';
         }
         var perNew = c.newPages.length / c.nd;
         if (el('planCalcNew')) {
             el('planCalcNew').textContent = c.hasNew
-                ? ('الجديد: ' + planJuzTxt(newJ) + ' (' + c.newPages.length + ' صفحة) ÷ ' + planDayTxt(c.nd) + ' = ' +
-                    arCount(Math.max(1, Math.round(perNew)), 'صفحة واحدة', 'صفحتين', 'صفحات', 'صفحة') + ' كل يوم، وبيتلف ' +
+                ? ('الجديد: ' + planJuzTxt(newJ) + ' ÷ ' + planDayTxt(c.nd) + ' = ' +
+                    arCount(Math.max(1, Math.round(perNew)), 'صفحة واحدة', 'صفحتين', 'صفحات', 'صفحة') + ' يوميًا، وبيلف ' +
                     arCount(Math.max(1, Math.round(c.cyc / c.nd)), 'مرة واحدة', 'مرتين', 'مرات', 'مرة') + ' في الدورة.')
                 : 'الجديد: مفيش نطاق متحدد — القديم لوحده.';
         }
         if (el('planCycleInfo')) {
-            el('planCycleInfo').textContent = 'الدورة الكاملة ' + planDayTxt(c.cyc) + '، وبعدها تبدأ من الأول: القديم بيتقسم على ' + planDayTxt(c.od) + '، والجديد بيلف كل ' + planDayTxt(c.nd) + '.';
+            el('planCycleInfo').textContent = 'الدورة ' + planDayTxt(c.cyc) + ': القديم كل ' + planDayTxt(c.od) + '، والجديد يلف كل ' + planDayTxt(c.nd) + '.';
         }
         renderPlanPreview();
     }
@@ -885,9 +884,7 @@ body { display: flex; flex-direction: column; }
             [['juz', 'أجزاء'], ['hizb', 'أحزاب'], ['page', 'صفحات']].map(function (x) {
                 return '<button class="chip' + (u === x[0] ? ' on' : '') + '" data-ring="' + x[0] + '">' + x[1] + '</button>';
             }).join('') + '</div>';
-        var legend = '<div class="muted" style="text-align:center">' +
-            '<span style="color:#0f766e">●</span> متقن · <span style="color:#0e7a44">●</span> محفوظ · ' +
-            '<span style="color:#e0a92e">●</span> جزء منه · <span style="color:#c9c19c">●</span> لسه</div>';
+        var legend = '';
         box.innerHTML = '<div style="display:flex;justify-content:center">' + svg + '</div>' + legend + chips +
             '<div class="muted" style="text-align:center">' + arCount(totMem, 'صفحة واحدة', 'صفحتين', 'صفحات', 'صفحة') + ' من ' + KH_TOTAL +
             ' — والمتقن ' + arCount(totMas, 'صفحة واحدة', 'صفحتين', 'صفحات', 'صفحة') + '.</div>';
@@ -1174,7 +1171,7 @@ body { display: flex; flex-direction: column; }
             }
         }
         var prefTxt = pref ? ('حتى صفحة ' + pref + ' — الجزء ' + juzOf(pref) + (pref === juzEndPage(juzOf(pref)) ? ' مكتملاً' : '')) : 'لا شيء بعد';
-        html += '<div style="background:#d9efe7;border-radius:10px;padding:8px 10px">مسجَّل الآن: <b>' + prefTxt + '</b></div>';
+        html += '<div class="muted" style="background:#e9f6ee;border-radius:8px;padding:3px 8px">مسجَّل: <b>' + prefTxt + '</b></div>';
         html += '<div class="row" style="margin-top:2px"><span>ختمتُ</span>' +
             '<input type="number" id="goalJuz" min="0" max="30" placeholder="0" value="' + (pref ? juzOf(pref) : 0) + '" style="width:58px"><span>جزءًا</span>' +
             '<span class="muted">أو صفحة</span><input type="number" id="goalJuzPage" min="1" max="604" placeholder="—" style="width:66px">' +
@@ -2061,4 +2058,4 @@ body { display: flex; flex-direction: column; }
 })();
 </script>
 </body>
-</html>
+           </html>
