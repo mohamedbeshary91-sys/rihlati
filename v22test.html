@@ -696,6 +696,13 @@ body { display: flex; flex-direction: column; }
         var jz = ja === jb ? ('الجزء ' + ja) : ('الأجزاء ' + ja + '–' + jb);
         return jz + ' · صفحات ' + a + '–' + b + ' (' + arr.length + ' صفحة)';
     }
+    function planRangeShort(arr) {
+        if (!arr || !arr.length) return '';
+        var a = arr[0], b = arr[arr.length - 1];
+        var ja = juzOf(a), jb = juzOf(b);
+        var jz = ja === jb ? ('ج' + ja) : ('ج' + ja + '–' + jb);
+        return jz + ' ص' + a + '–' + b;
+    }
     function planJuzTxt(n) { return arCount(n, 'جزء واحد', 'جزأين', 'أجزاء', 'جزءًا'); }
     function planDayTxt(n) { return arCount(n, 'يوم واحد', 'يومين', 'أيام', 'يومًا'); }
     function renderPlanSettings() {
@@ -741,7 +748,7 @@ body { display: flex; flex-direction: column; }
         if (!memJuzSpan()) { box.innerHTML = '<div class="muted">أول ما تسجّل محفوظك، هيظهر هنا ترتيب الدورة يوم بيوم.</div>'; return; }
         var c = planCycle();
         var anchor = planAnchor();
-        var per = 4;
+        var per = 6;
         var pages = Math.max(1, Math.ceil(c.cyc / per));
         if (planPg >= pages) planPg = pages - 1;
         var start = planPg * per;
@@ -752,10 +759,12 @@ body { display: flex; flex-direction: column; }
             var oP = c.oc.length ? c.oc[i % c.oc.length] : [];
             var nP = c.nc.length ? c.nc[i % c.nc.length] : [];
             var isToday = dstr === todayStr();
-            out += '<div class="planitem ' + (isToday ? 'newi' : '') + '" style="flex-direction:column;align-items:stretch;gap:1px;flex:0 0 auto">' +
-                '<div class="pi-name">يوم ' + (i + 1) + (isToday ? ' (النهارده)' : '') + ' — ' + dstr + '</div>' +
-                (oP.length ? '<div class="pi-sub">قديم: ' + planRangeTxt(oP) + '</div>' : '') +
-                (nP.length ? '<div class="pi-sub">جديد: ' + planRangeTxt(nP) + '</div>' : '') +
+            var bits = [];
+            if (oP.length) bits.push('قديم: ' + planRangeShort(oP));
+            if (nP.length) bits.push('جديد: ' + planRangeShort(nP));
+            out += '<div class="planitem ' + (isToday ? 'newi' : '') + '" style="flex-direction:column;align-items:stretch;gap:0;padding:5px 8px;flex:0 0 auto">' +
+                '<div class="pi-name">يوم ' + (i + 1) + (isToday ? ' (النهارده)' : '') + ' · ' + dstr + '</div>' +
+                '<div class="pi-sub">' + (bits.length ? bits.join(' · ') : '—') + '</div>' +
                 '</div>';
         }
         if (pages > 1) {
@@ -2038,4 +2047,4 @@ body { display: flex; flex-direction: column; }
 })();
 </script>
 </body>
-  </html>
+        </html>
