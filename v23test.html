@@ -1,0 +1,2064 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>رحلتي مع القرآن العظيم</title>
+<meta name="theme-color" content="#14532d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<style>
+* { box-sizing: border-box; }
+html { font-size: 17px; }
+html, body { margin: 0; min-height: 100%; }
+body {
+    background: #f7f2e4;
+    color: #33301f;
+    font-family: "Segoe UI", "Cairo", Tahoma, Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.7;
+    -webkit-text-size-adjust: 100%;
+}
+.wrap { max-width: 560px; margin: 0 auto; padding: 20px 16px 120px; display: flex; flex-direction: column; gap: 16px; }
+.hero { background: linear-gradient(135deg, #17255c, #1e3a8a); border-radius: 16px; padding: 12px 16px; text-align: center; color: #f5f0e1; display: flex; flex-direction: column; gap: 3px; align-items: center; }
+.hero h1 { margin: 0; font-size: 1.18rem; font-weight: 700; color: #fdfbf3; }
+.hero .hijri { font-size: 0.82rem; opacity: .9; }
+.hero .verse { font-size: 0.88rem; color: #f2d98c; font-weight: 700; }
+.card { background: #fdfbf3; border: 1px solid #e3dcc4; border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+.card h2 { margin: 0; font-size: 1.12rem; color: #0a5c33; }
+.muted { color: #7a7355; font-size: 0.82rem; }
+.btn { appearance: none; border: 1px solid #c9c19c; background: #f3eeda; color: #33301f; border-radius: 12px; padding: 10px 14px; font-size: 0.94rem; font-family: inherit; cursor: pointer; text-align: center; }
+.btn:active { transform: scale(.98); }
+.btn-primary { background: #0e7a44; border-color: #0e7a44; color: #fdfbf3; font-weight: 700; }
+.btn-soft { background: #f3eeda; }
+.btn-small { padding: 6px 10px; font-size: 0.82rem; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.row select { max-width: 58%; }
+.chiprow { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { padding: 6px 13px; border-radius: 999px; border: 1px solid #c9c19c; background: #f3eeda; color: #33301f; font-size: 0.88rem; font-family: inherit; cursor: pointer; }
+.chip.on { background: #0e7a44; color: #fff; border-color: #0e7a44; font-weight: 700; }
+.row.between { justify-content: space-between; }
+.statgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; }
+.stat { background: #f3eeda; border: 1px solid #e3dcc4; border-radius: 12px; padding: 8px 4px; }
+.stat b { display: block; font-size: 1.29rem; color: #4b5527; }
+.stat span { font-size: 0.71rem; color: #7a7355; }
+.bar { height: 10px; background: #e8e2cc; border-radius: 999px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: linear-gradient(90deg, #0e7a44, #d4a017); border-radius: 999px; transition: width .3s; }
+.planitem { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: #f3eeda; border: 1px solid #e3dcc4; border-radius: 12px; padding: 10px 12px; }
+.planitem .pi-name { font-weight: 700; color: #4b5527; }
+.planitem .pi-sub { font-size: 0.76rem; color: #7a7355; }
+.badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; }
+.b-new { background: #eee8d2; color: #7a7355; }
+.b-h { background: #c8ecd6; color: #0a5c33; }
+.b-r { background: #fbdfae; color: #92400e; }
+.b-m { background: #0f766e; color: #fdfbf3; }
+.mushafbox { position: relative; background: #fff; border: 1px solid #e3dcc4; border-radius: 12px; overflow: hidden; }
+.mushafbox img { display: block; width: 100%; height: auto; }
+.cover { position: absolute; inset: 0; background: linear-gradient(135deg, #14532d, #1d8a50); color: #f5f0e1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; padding: 20px; }
+.cover.hint { top: 15%; }
+.cover p { font-size: 1.06rem; font-weight: 700; margin: 0; }
+.cover span { font-size: 0.82rem; opacity: .85; }
+.pagenav { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+select, input[type=file], input[type=number], input[type=text] { font-family: inherit; font-size: 0.94rem; padding: 8px 10px; border-radius: 10px; border: 1px solid #c9c19c; background: #fdfbf3; color: #33301f; }
+.navbar { position: fixed; bottom: 0; right: 0; left: 0; background: #fdfbf3; border-top: 1px solid #e3dcc4; display: flex; z-index: 10; padding-bottom: env(safe-area-inset-bottom); }
+.navbar button { flex: 1; border: 0; background: none; font-family: inherit; font-size: 0.76rem; color: #7a7355; padding: 8px 0 10px; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; }
+.navbar button .ic { font-size: 1.18rem; }
+.navbar button.on { color: #0e7a44; font-weight: 700; }
+.empty { text-align: center; color: #7a7355; padding: 18px 8px; }
+.due-late { color: #b91c1c; font-size: 0.76rem; }
+body.fw-thin { font-weight: 300; }
+body.fw-bold { font-weight: 700; }
+body.fw-bold .btn, body.fw-bold .muted, body.fw-bold .pi-sub { font-weight: 700; }
+.stat.tile-m { background: #d9efe7; border-color: #b7ddd0; }
+.stat.tile-r { background: #fcefd9; border-color: #f0d9ae; }
+.stat.tile-h { background: #def3e6; border-color: #bfe6cf; }
+details summary { cursor: pointer; color: #0a5c33; font-weight: 700; }
+.planitem.newi { border-right: 4px solid #0e7a44; background: #e9f6ee; }
+.planitem.rev { border-right: 4px solid #d97706; background: #fdf0da; }
+.planitem.old { border-right: 4px solid #7c2d12; background: #f6e4d7; }
+.b-o { background: #ecc9b0; color: #7c2d12; }
+h2.c-new { color: #0a5c33; }
+h2.c-rev { color: #92400e; }
+.stat b.c-m { color: #0f766e; }
+.stat b.c-r { color: #d97706; }
+.stat b.c-h { color: #0e7a44; }
+.segnav { display:flex; gap:6px; position:sticky; top:6px; z-index:5; }
+.segnav button { flex:1; padding:12px 2px; font-size:15px; font-weight:800; border-radius:12px; border:2px solid #ddd3bd; background:#fffdf8; color:#6b6252; font-family:inherit; cursor:pointer; }
+.segnav button.on.seg-today { background:#0e7a44; border-color:#0e7a44; color:#fff; }
+.segnav button.on.seg-goal { background:#0f766e; border-color:#0f766e; color:#fff; }
+.segnav button.on.seg-salah { background:#6d28d9; border-color:#6d28d9; color:#fff; }
+.segnav button.on.seg-catch { background:#b45309; border-color:#b45309; color:#fff; }
+#planRev { max-height: 52vh; overflow-y: auto; }
+.sd-btn.on { background:#0e7a44 !important; color:#fff !important; border-color:#0e7a44 !important; }
+h2.c-salah { color: #6d28d9; }
+.sg { margin: 14px 0 4px; padding: 9px 12px; border-radius: 12px; font-weight: 800; font-size: 15px; color: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+.sg-teal { background: linear-gradient(90deg,#14b8a6,#0f766e); }
+.sg-green { background: linear-gradient(90deg,#22b573,#0a5c33); }
+.sg-amber { background: linear-gradient(90deg,#f59e0b,#b45309); }
+.sg-violet { background: linear-gradient(90deg,#8b5cf6,#6d28d9); }
+.sg-slate { background: linear-gradient(90deg,#94a3b8,#475569); }
+.salahbar { height: 10px; border-radius: 6px; background: #ece5f8; overflow: hidden; }
+.salahbar i { display: block; height: 100%; background: linear-gradient(90deg,#8b5cf6,#6d28d9); }
+
+
+/* ===== v22: شاشة واحدة بلا تمرير ===== */
+html, body { height: 100%; overflow: hidden; }
+body { display: flex; flex-direction: column; }
+.wrap { flex: 1 1 auto; min-height: 0; width: 100%; max-width: 560px; margin: 0 auto; padding: 8px 10px 0; display: flex; flex-direction: column; gap: 6px; overflow: hidden; }
+.navbar { position: static; flex: 0 0 auto; }
+.view { flex: 1 1 auto; min-height: 0; display: none; flex-direction: column; gap: 6px; overflow: hidden; }
+.view.on { display: flex; }
+.pgbar { flex: 0 0 auto; display: flex; gap: 4px; }
+.pgbar button { flex: 1; padding: 7px 2px; font-size: 0.78rem; font-weight: 800; border-radius: 10px; border: 1.5px solid #ddd3bd; background: #fffdf8; color: #6b6252; font-family: inherit; cursor: pointer; }
+.pgbar button.on { background: #17255c; border-color: #17255c; color: #fff; }
+.page { flex: 1 1 auto; min-height: 0; display: none; flex-direction: column; gap: 7px; overflow: hidden; }
+.page.on { display: flex; }
+.card { flex: 0 0 auto; padding: 10px 12px; gap: 6px; }
+.card h2 { font-size: 1rem; }
+.card.fill { flex: 1 1 auto; min-height: 0; overflow: hidden; }
+.mushafbox.fit { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; }
+.mushafbox.fit img { height: 100%; width: auto; max-width: 100%; object-fit: contain; }
+#planRev { max-height: none; overflow: hidden; flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 6px; }
+.listpager { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.listpager button { padding: 5px 12px; font-size: 0.8rem; }
+.revlist { flex: 1 1 auto; min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: 6px; }
+.mini { gap: 4px; }
+.mini button { padding: 6px 2px; font-size: 0.74rem; }
+.planitem { padding: 7px 10px; }
+.planitem .pi-name { font-size: 0.88rem; }
+.planitem .pi-sub { font-size: 0.72rem; }
+.btn { padding: 8px 12px; font-size: 0.88rem; }
+.btn-small { padding: 5px 9px; font-size: 0.78rem; }
+.muted { font-size: 0.76rem; }
+
+/* ===== v23: ألوان وهوية لكل قسم ===== */
+.pgbar button.on.k-green { background: #0e7a44; border-color: #0e7a44; }
+.pgbar button.on.k-teal  { background: #0f766e; border-color: #0f766e; }
+.pgbar button.on.k-amber { background: #b45309; border-color: #b45309; }
+.pgbar button.on.k-violet{ background: #6d28d9; border-color: #6d28d9; }
+.pgbar button.on.k-slate { background: #334155; border-color: #334155; }
+.card.k-green  { background: #eef8f1; border-color: #bfe6cf; }
+.card.k-blue   { background: #f1f7fd; border-color: #cfe3f7; }
+.card.k-teal   { background: #edfaf7; border-color: #b7ddd0; }
+.card.k-amber  { background: #fdf6e7; border-color: #f0d9ae; }
+.card.k-violet { background: #f8f4fe; border-color: #ddd0f5; }
+.card.k-slate  { background: #f5f7f9; border-color: #d7dde4; }
+.card.k-green h2  { color: #0a5c33; }
+.card.k-blue h2   { color: #17255c; }
+.card.k-teal h2   { color: #0f766e; }
+.card.k-amber h2  { color: #92400e; }
+.card.k-violet h2 { color: #6d28d9; }
+.card.k-slate h2  { color: #334155; }
+.navbar button.on { color: #0e7a44; }
+.sg { margin: 6px 0 2px; padding: 6px 10px; border-radius: 10px; font-weight: 800; font-size: 0.86rem; color: #fff; }
+.sg-teal { background: linear-gradient(90deg,#14b8a6,#0f766e); }
+.sg-green { background: linear-gradient(90deg,#22b573,#0a5c33); }
+.sg-amber { background: linear-gradient(90deg,#f59e0b,#b45309); }
+.sg-violet { background: linear-gradient(90deg,#8b5cf6,#6d28d9); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+        <section id="view-home" class="view">
+        <div class="pgbar" data-view="home">
+            <button type="button" data-pg="today" class="k-green">اليوم</button>
+            <button type="button" data-pg="goal" class="k-teal">الهدف</button>
+            <button type="button" data-pg="rev" class="k-amber">المراجعة</button>
+        </div>
+
+        <div class="page on" data-page="today">
+            <div class="card k-green">
+                <h2 class="c-new">حفظ اليوم الجديد</h2>
+                <div class="row between">
+                    <span class="muted">بداية الحفظ: سورة</span>
+                    <select id="planStart" aria-label="بداية الحفظ بالسورة"></select>
+                </div>
+                <div class="row between">
+                    <span class="muted">أو صفحة بعينها</span>
+                    <span><input type="number" id="planStartPage" min="1" max="604" style="width:75px"> <span class="muted" id="planStartPageInfo"></span></span>
+                </div>
+                <div id="planNew"></div>
+            </div>
+            <div class="card k-blue">
+                <h2>ورد المراجعة النهارده (قديم + جديد)</h2>
+                <div id="dayPlanBox"></div>
+            </div>
+            <div class="card k-violet" id="salahCard"></div>
+        </div>
+
+        <div class="page" data-page="goal">
+            <div class="card k-teal">
+                <h2>قد إيه حفظت من القرآن</h2>
+                <div id="ringBox"></div>
+                <div class="statgrid">
+                    <div class="stat tile-m"><b id="stM" class="c-m">0</b><span>متقن</span></div>
+                    <div class="stat tile-r"><b id="stR" class="c-r">0</b><span>أُراجع</span></div>
+                    <div class="stat tile-h"><b id="stH" class="c-h">0</b><span>أحفظ</span></div>
+                    <div class="stat"><b id="stLeft">604</b><span>الباقي</span></div>
+                </div>
+                <div class="bar"><i id="stBar" style="width:0%"></i></div>
+                <div class="muted" id="stLine"></div>
+                <div class="muted" id="hijri" style="text-align:center"></div>
+            </div>
+            <div class="card k-amber" id="goalCard"></div>
+        </div>
+
+        <div class="page" data-page="rev">
+            <div id="catchupBox"></div>
+            <div class="card fill k-amber">
+                <h2 class="c-rev">مراجعة اليوم</h2>
+                <div id="planRev"></div>
+            </div>
+            <div class="card k-slate">
+                <details>
+                    <summary>تسجيل محفوظ سابق (بالصفحات)</summary>
+                    <div class="muted">سجّل نطاق صفحات وحدد نوعه — المسجَّل من قبل لن يتغيّر.</div>
+                    <div class="row">
+                        <span>من صفحة</span>
+                        <input type="number" id="rngFrom" min="1" max="604" style="width:75px">
+                        <span>إلى صفحة</span>
+                        <input type="number" id="rngTo" min="1" max="604" style="width:75px">
+                    </div>
+                    <div class="muted" id="rngInfo"></div>
+                    <div class="row">
+                        <label><input type="radio" name="rngCat" value="n" checked> ماضٍ جديد</label>
+                        <label><input type="radio" name="rngCat" value="o"> ماضٍ قديم</label>
+                    </div>
+                    <button class="btn btn-primary" id="btnRange">سجّل النطاق</button>
+                </details>
+            </div>
+            <div class="card k-slate">
+                <details>
+                    <summary>حذف تسجيل محفوظ</summary>
+                    <div class="muted">لو سجّلت نطاقًا بالغلط: اكتب حدوده واحذفه. لا رجوع بعد الحذف.</div>
+                    <div class="row">
+                        <span>من صفحة</span>
+                        <input type="number" id="delFrom" min="1" max="604" style="width:75px">
+                        <span>إلى صفحة</span>
+                        <input type="number" id="delTo" min="1" max="604" style="width:75px">
+                    </div>
+                    <div class="muted" id="delInfo"></div>
+                    <button class="btn" id="btnDelRange" style="border-color:#e8c88a;color:#92400e">احذف النطاق</button>
+                </details>
+            </div>
+        </div>
+    </section>
+
+        <section id="view-mushaf" class="view">
+        <div class="page on" data-page="mushaf">
+            <div class="card fill">
+                <div class="row between">
+                    <select id="surahSel" aria-label="اختيار السورة"></select>
+                    <button class="btn btn-small" id="btnSetStart">اجعلها بداية الخطة</button>
+                </div>
+                <div class="pagenav">
+                    <button class="btn btn-small" id="pgPrev">السابق</button>
+                    <b id="pgInfo"></b>
+                    <button class="btn btn-small" id="pgNext">التالي</button>
+                </div>
+                <div class="mushafbox fit"><img id="pgImg" alt="صفحة من مصحف المدينة"></div>
+                <div class="row" id="pgStatusRow">
+                    <span>الحالة:</span> <span class="badge b-new" id="pgBadge">جديد</span>
+                    <button class="btn btn-small" id="btnTestThis">اختبر نفسك</button>
+                </div>
+                <div class="row">
+                    <button class="btn btn-primary btn-small" id="btnMemorized">حفظتُها</button>
+                    <button class="btn btn-soft btn-small" id="btnHalf" style="display:none">حفظتُ النصف الأول</button>
+                    <button class="btn btn-soft btn-small" id="btnMastered">متقنة</button>
+                    <button class="btn btn-soft btn-small" id="btnWeak">☆ ضعف</button>
+                    <button class="btn btn-soft btn-small" id="btnResetPage">إعادة ضبط</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+        <section id="view-test" class="view">
+        <div class="page on" data-page="test">
+            <div class="card fill" id="testCard">
+                <div class="row between">
+                    <h2 style="margin:0">اختبر نفسك</h2>
+                    <span class="muted" id="testCount"></span>
+                </div>
+                <div class="muted" id="testInfo"></div>
+                <div class="mushafbox fit" id="testBox">
+                    <img id="testImg" alt="صفحة الاختبار">
+                    <div class="cover" id="testCover">
+                        <p>اقرأ الصفحة من حفظك</p>
+                        <span>ثم اكشفها لتتحقق</span>
+                        <div class="row" style="justify-content:center">
+                            <button class="btn btn-small" id="btnHint" style="display:none">تلميح: أول الصفحة</button>
+                            <button class="btn btn-small btn-primary" id="btnStep">اكشف الجزء التالي</button>
+                            <button class="btn btn-small" id="btnReveal">اكشف كاملة</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" id="gradeRow" style="display:none">
+                    <button class="btn btn-primary" id="btnPass">نجحتُ، الحمد لله</button>
+                    <button class="btn btn-soft" id="btnFail">أحتاج مراجعة أخرى</button>
+                </div>
+                <div class="row" id="markRow" style="display:none">
+                    <button class="btn btn-primary" id="btnMarkMem">سجّلها كمحفوظة</button>
+                </div>
+                <div class="row between">
+                    <button class="btn btn-small" id="btnTestPrev">السابق</button>
+                    <button class="btn btn-small" id="btnTestNext">التالي</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+        <section id="view-progress" class="view">
+        <div class="pgbar" data-view="progress">
+            <button type="button" data-pg="gen" class="k-slate">عام</button>
+            <button type="button" data-pg="rev" class="k-amber">المراجعة</button>
+            <button type="button" data-pg="split" class="k-teal">التقسيم</button>
+        </div>
+
+        <div class="page on" data-page="gen">
+
+            <div class="card k-slate">
+                <div class="row between">
+                    <span>إصدار التطبيق</span>
+                    <span class="muted" id="appVer"></span>
+                </div>
+                <button class="btn btn-small" id="btnUpdate">تحديث التطبيق الآن</button>
+                <div class="row between">
+                    <span>حجم الخط</span>
+                    <select id="setFontSize">
+                        <option value="s">صغير</option>
+                        <option value="m">متوسط</option>
+                        <option value="l">كبير</option>
+                        <option value="xl">كبير جدًا</option>
+                    </select>
+                </div>
+                <div class="row between">
+                    <span>وزن الخط</span>
+                    <select id="setFontW">
+                        <option value="thin">رفيع</option>
+                        <option value="reg">عادي</option>
+                        <option value="bold">عريض</option>
+                    </select>
+                </div>
+                <div class="row">
+                    <button class="btn btn-small" id="btnResetAll" style="border-color:#e8c88a;color:#92400e">تصفير كل التقدّم</button>
+                </div>
+                <div class="muted">يمسح المحفوظ وختمة الصلاة ويرجّعهم صفر. الإعدادات بتفضل زي ما هي.</div>
+            </div>
+            <div class="card">
+                <details id="guideCard">
+                    <summary>دليل الاستخدام — ٥ خطوات</summary>
+                    <ol style="margin:6px 0 0;padding-right:20px;display:flex;flex-direction:column;gap:6px">
+                        <li>سجّل ما ختمته من تبويب «الجديد» في الرئيسية.</li>
+                        <li>اضبط وردك من هنا: الحفظ، الفترات، التقسيم.</li>
+                        <li>احفظ ورد اليوم من «الجديد».</li>
+                        <li>راجع وردك من «الورد»، والمستحق من «المراجعة».</li>
+                        <li>لو تأخرت، وزّع المتأخر من كارت المراجعة المتأخرة.</li>
+                    </ol>
+                </details>
+            </div>
+
+            <div class="card k-green">
+                <div class="row between">
+                    <span>بداية الخطة</span>
+                    <span class="muted" id="setStartInfo"></span>
+                </div>
+                <div class="row between">
+                    <span>وحدة الحفظ</span>
+                    <select id="setUnit">
+                        <option value="page">بالصفحة</option>
+                        <option value="rub3">بالربع (ربع الحزب)</option>
+                        <option value="hizb">بالحزب</option>
+                        <option value="surah">بالسورة</option>
+                    </select>
+                </div>
+                <div class="row between">
+                    <span>الورد الجديد يوميًا</span>
+                    <select id="setDaily">
+                        <option value="0.5">نصف صفحة</option>
+                        <option value="1">صفحة واحدة</option>
+                        <option value="2">صفحتان</option>
+                        <option value="custom">عدد مخصص</option>
+                    </select>
+                </div>
+                <div class="row between" id="customRow" style="display:none">
+                    <span>العدد المخصص (صفحات)</span>
+                    <input type="number" id="setDailyN" min="1" max="20" value="3" style="width:70px">
+                </div>
+                <div class="row between">
+                    <span>أسلوب الكشف في الاختبار</span>
+                    <select id="setReveal">
+                        <option value="gradual">تدريجي (جزءًا جزءًا)</option>
+                        <option value="whole">الصفحة كاملة</option>
+                        <option value="hint">تلميح أول الصفحة ثم الكشف</option>
+                    </select>
+                </div>
+                <div class="row between">
+                    <span>هدف الصلاة بالمحفوظ أسبوعيًا</span>
+                    <span><input type="number" id="setSalahN" min="1" max="100" value="1" style="width:64px">
+                    <select id="setSalahUnit">
+                        <option value="juz">جزء / أسبوع</option>
+                        <option value="page">صفحة / أسبوع</option>
+                    </select></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="page" data-page="rev">
+
+            <div class="card k-amber">
+                <div class="row between">
+                    <span>نظام المراجعة</span>
+                    <select id="setReview">
+                        <option value="spaced">تكرار متباعد</option>
+                        <option value="weekly">حلقة أسبوعية</option>
+                    </select>
+                </div>
+                <div class="row between">
+                    <span>وحدة المراجعة</span>
+                    <select id="setRevUnit">
+                        <option value="rub3">بالأرباع (ربع الحزب)</option>
+                        <option value="page">بالصفحات</option>
+                    </select>
+                </div>
+                <div class="row between">
+                    <span>أيام الاستدراك</span>
+                    <span class="muted">للمتأخر</span>
+                </div>
+                <div class="chiprow" id="catchDaysChips"></div>
+                <div class="row between">
+                    <span>فترات الجديد (أيام)</span>
+                    <span><input type="text" id="gapsNewText" dir="ltr" style="width:110px"> <button class="btn btn-small" id="gapsNewSave">حفظ</button></span>
+                </div>
+                <div class="muted" id="gapsNewCalc"></div>
+                <div class="row between">
+                    <span>فترات القديم (أيام)</span>
+                    <span><input type="text" id="gapsOldText" dir="ltr" style="width:110px"> <button class="btn btn-small" id="gapsOldSave">حفظ</button></span>
+                </div>
+                <div class="muted" id="gapsOldCalc"></div>
+                <div class="row between">
+                    <button class="btn btn-small" id="btnResetReview" style="border-color:#e8c88a;color:#92400e">تصفير المراجعات</button>
+                    <button class="btn btn-small" id="btnStartsToggle" data-starts="1">بدايات المراجعة</button>
+                </div>
+                <div id="revStartsBox" style="display:none">
+                    <div class="row between">
+                        <span class="muted">بداية الجديد</span>
+                        <span>
+                            <button class="btn btn-small sd-btn" data-sd="n" data-off="0">النهارده</button>
+                            <button class="btn btn-small sd-btn" data-sd="n" data-off="1">بكره</button>
+                            <button class="btn btn-small sd-btn" data-sd="n" data-off="-1">امسح</button>
+                        </span>
+                    </div>
+                    <div class="row between">
+                        <span class="muted">أو تاريخ</span>
+                        <input type="date" id="startNew">
+                    </div>
+                    <div class="muted" id="startNewInfo"></div>
+                    <div class="row between">
+                        <span class="muted">بداية القديم</span>
+                        <span>
+                            <button class="btn btn-small sd-btn" data-sd="o" data-off="0">النهارده</button>
+                            <button class="btn btn-small sd-btn" data-sd="o" data-off="1">بكره</button>
+                            <button class="btn btn-small sd-btn" data-sd="o" data-off="-1">امسح</button>
+                        </span>
+                    </div>
+                    <div class="row between">
+                        <span class="muted">أو تاريخ</span>
+                        <input type="date" id="startOld">
+                    </div>
+                    <div class="muted" id="startOldInfo"></div>
+                </div>
+            </div>
+
+            <div class="card k-slate" style="border-color:#bfe0dd;background:#eff7f6">
+                <h2 style="color:#0f766e">القراءة بلا إنترنت</h2>
+                <div class="muted" id="dlStatus"></div>
+                <div class="bar"><i id="dlBar" style="width:0%"></i></div>
+                <button class="btn btn-soft" id="btnDownload">تنزيل كل صفحات المصحف</button>
+            </div>
+            <div class="card" style="border-color:#f3d9a4;background:#fdf8ee">
+                <h2 style="color:#92400e">النسخ الاحتياطي</h2>
+                <div class="row">
+                    <button class="btn btn-soft" id="btnExport">تصدير نسخة احتياطية</button>
+                    <label class="btn btn-soft" for="importFile">استيراد نسخة</label>
+                    <input type="file" id="importFile" accept="application/json" style="display:none">
+                </div>
+                <div class="muted">بياناتك محفوظة على جهازك فقط. صدّر نسخة كل فترة.</div>
+            </div>
+        </div>
+
+        <div class="page" data-page="split">
+            <div class="card fill k-teal">
+                <div class="row between">
+                    <span>القديم: من الجزء</span>
+                    <span><input type="number" id="planOldJ1" min="1" max="30" style="width:58px"> إلى <input type="number" id="planOldJ2" min="1" max="30" style="width:58px"></span>
+                </div>
+                <div class="row between">
+                    <span>الجديد: من الجزء</span>
+                    <span><input type="number" id="planNewJ1" min="1" max="30" style="width:58px"> إلى <input type="number" id="planNewJ2" min="1" max="30" style="width:58px"></span>
+                </div>
+                <div class="muted" id="planSplitInfo"></div>
+                <div class="row between">
+                    <span>القديم على كام يوم؟</span>
+                    <input type="number" id="planOldDays" min="1" max="120" style="width:66px">
+                </div>
+                <div class="row between">
+                    <span>الجديد يلف كل كام يوم؟</span>
+                    <input type="number" id="planNewDays" min="1" max="120" style="width:66px">
+                </div>
+                <div class="muted" id="planCalcOld"></div>
+                <div class="muted" id="planCalcNew"></div>
+                <div class="muted" id="planCycleInfo"></div>
+                <div class="row">
+                    <button class="btn btn-small" id="btnPlanAuto">رتّبلي تلقائي</button>
+                    <button class="btn btn-small" id="btnPlanRestart">ابدأ الدورة النهارده</button>
+                </div>
+                <div id="planPreview"></div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<nav class="navbar">
+    <button data-view="home" class="on"><span class="ic">🏠</span>الرئيسية</button>
+    <button data-view="mushaf"><span class="ic">📖</span>المصحف</button>
+    <button data-view="test"><span class="ic">✍️</span>الاختبار</button>
+    <button data-view="progress"><span class="ic">⚙️</span>الضبط</button>
+</nav>
+<script>
+(function () {
+    'use strict';
+    var KH_TOTAL = 604;
+    var APP_VERSION = '22';
+    var PAGE_CACHE = 'mo3tani-pages-v1';
+    var KH_IMG = 'https://cdn.jsdelivr.net/gh/tarekeldeeb/madina_images@w1024/w1024_page';
+    var KH_SURAHS = [[1, "الفاتحة", 1], [2, "البقرة", 2], [3, "آل عمران", 50], [4, "النساء", 77], [5, "المائدة", 106], [6, "الأنعام", 128], [7, "الأعراف", 151], [8, "الأنفال", 177], [9, "التوبة", 187], [10, "يونس", 208], [11, "هود", 221], [12, "يوسف", 235], [13, "الرعد", 249], [14, "ابراهيم", 255], [15, "الحجر", 262], [16, "النحل", 267], [17, "الإسراء", 282], [18, "الكهف", 293], [19, "مريم", 305], [20, "طه", 312], [21, "الأنبياء", 322], [22, "الحج", 332], [23, "المؤمنون", 342], [24, "النور", 350], [25, "الفرقان", 359], [26, "الشعراء", 367], [27, "النمل", 377], [28, "القصص", 385], [29, "العنكبوت", 396], [30, "الروم", 404], [31, "لقمان", 411], [32, "السجدة", 415], [33, "الأحزاب", 418], [34, "سبإ", 428], [35, "فاطر", 434], [36, "يس", 440], [37, "الصافات", 446], [38, "ص", 453], [39, "الزمر", 458], [40, "غافر", 467], [41, "فصلت", 477], [42, "الشورى", 483], [43, "الزخرف", 489], [44, "الدخان", 496], [45, "الجاثية", 499], [46, "الأحقاف", 502], [47, "محمد", 507], [48, "الفتح", 511], [49, "الحجرات", 515], [50, "ق", 518], [51, "الذاريات", 520], [52, "الطور", 523], [53, "النجم", 526], [54, "القمر", 528], [55, "الرحمن", 531], [56, "الواقعة", 534], [57, "الحديد", 537], [58, "المجادلة", 542], [59, "الحشر", 545], [60, "الممتحنة", 549], [61, "الصف", 551], [62, "الجمعة", 553], [63, "المنافقون", 554], [64, "التغابن", 556], [65, "الطلاق", 558], [66, "التحريم", 560], [67, "الملك", 562], [68, "القلم", 564], [69, "الحاقة", 566], [70, "المعارج", 568], [71, "نوح", 570], [72, "الجن", 572], [73, "المزمل", 574], [74, "المدثر", 575], [75, "القيامة", 577], [76, "الانسان", 578], [77, "المرسلات", 580], [78, "النبإ", 582], [79, "النازعات", 583], [80, "عبس", 585], [81, "التكوير", 586], [82, "الإنفطار", 587], [83, "المطففين", 587], [84, "الإنشقاق", 589], [85, "البروج", 590], [86, "الطارق", 591], [87, "الأعلى", 591], [88, "الغاشية", 592], [89, "الفجر", 593], [90, "البلد", 594], [91, "الشمس", 595], [92, "الليل", 595], [93, "الضحى", 596], [94, "الشرح", 596], [95, "التين", 597], [96, "العلق", 597], [97, "القدر", 598], [98, "البينة", 598], [99, "الزلزلة", 599], [100, "العاديات", 599], [101, "القارعة", 600], [102, "التكاثر", 600], [103, "العصر", 601], [104, "الهمزة", 601], [105, "الفيل", 601], [106, "قريش", 602], [107, "الماعون", 602], [108, "الكوثر", 602], [109, "الكافرون", 603], [110, "النصر", 603], [111, "المسد", 603], [112, "الإخلاص", 604], [113, "الفلق", 604], [114, "الناس", 604]];
+    var KH_JUZZ = [1, 22, 42, 62, 82, 102, 121, 142, 162, 182, 201, 222, 242, 262, 282, 302, 322, 342, 362, 382, 402, 422, 442, 462, 482, 502, 522, 542, 562, 582];
+    var GAP = [1, 3, 7, 14, 30, 60];
+    function gapsFor(cat) { var g = cat === 'o' ? settings.gapsOld : settings.gapsNew; return (g && g.length) ? g : [1, 3, 7, 14, 30, 60]; }
+    function maxStage(cat) { return gapsFor(cat).length; }
+    function parseGaps(str) {
+        if (!str) return null;
+        var s = String(str).replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); });
+        var parts = s.split(/[,،\s]+/).map(function (x) { return parseInt(x, 10); }).filter(function (n) { return n > 0 && n < 10000; });
+        if (!parts.length) return null;
+        return parts.filter(function (v, i) { return parts.indexOf(v) === i; }).sort(function (a, b) { return a - b; });
+    }
+    function gapsStr(g) { return (g || []).join(', '); }
+    var COMMON_DAYS = [1, 2, 3, 5, 7, 10, 14, 15, 21, 30, 45, 60, 90];
+    function renderChips(containerId, key) {
+        var box = el(containerId);
+        if (!box) return;
+        var cur = settings[key] || [];
+        var all = COMMON_DAYS.slice();
+        cur.forEach(function (v) { if (all.indexOf(v) < 0) all.push(v); });
+        all.sort(function (a, b) { return a - b; });
+        box.innerHTML = '';
+        all.forEach(function (v) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'chip' + (cur.indexOf(v) >= 0 ? ' on' : '');
+            b.textContent = String(v);
+            b.setAttribute('data-gap-key', key);
+            b.setAttribute('data-gap-val', String(v));
+            box.appendChild(b);
+        });
+    }
+    var PAGES_KEY = 'hifz.pages.v1';
+    var SETTINGS_KEY = 'hifz.settings.v1';
+    var DL_KEY = 'hifz.dl.v1';
+
+    function el(id) { return document.getElementById(id); }
+    function khUrl(n) { return KH_IMG + ('00' + n).slice(-3) + '.png'; }
+    function surahOf(n) {
+        var cur = KH_SURAHS[0];
+        for (var i = 0; i < KH_SURAHS.length; i++) { if (KH_SURAHS[i][2] <= n) cur = KH_SURAHS[i]; else break; }
+        return cur;
+    }
+    function juzOf(n) { var j = 1; for (var i = 0; i < KH_JUZZ.length; i++) { if (KH_JUZZ[i] <= n) j = i + 1; else break; } return j; }
+    function unitBounds(p) {
+        var j = juzOf(p);
+        var js = KH_JUZZ[j - 1];
+        var je = (j < 30 ? KH_JUZZ[j] : KH_TOTAL + 1) - 1;
+        var len = je - js + 1;
+        if (settings.unit === 'hizb') {
+            var half = Math.ceil(len / 2);
+            var h = (p - js) < half ? 1 : 2;
+            var hs = h === 1 ? js : js + half;
+            var he = h === 1 ? js + half - 1 : je;
+            return { start: hs, end: he, label: 'الحزب ' + ((j - 1) * 2 + h) + ' - النصف ' + (h === 1 ? 'الأول' : 'الثاني') + ' من الجزء ' + j };
+        }
+        var rl = len / 8;
+        var edges = [];
+        for (var k = 0; k <= 8; k++) edges.push(js + Math.round(k * rl));
+        edges[8] = je + 1;
+        var idx = 0;
+        for (var c = 0; c < 8; c++) { if (p >= edges[c] && p <= edges[c + 1] - 1) { idx = c; break; } if (p >= edges[c + 1]) idx = Math.min(7, c + 1); }
+        return { start: edges[idx], end: edges[idx + 1] - 1, label: 'ربع الحزب ' + (idx + 1) + ' من 8 - الجزء ' + j };
+    }
+    function rub3Bounds(p) {
+        var j = juzOf(p);
+        var js = KH_JUZZ[j - 1];
+        var je = (j < 30 ? KH_JUZZ[j] : KH_TOTAL + 1) - 1;
+        var len = je - js + 1;
+        var rl = len / 8;
+        var edges = [];
+        for (var k = 0; k <= 8; k++) edges.push(js + Math.round(k * rl));
+        edges[8] = je + 1;
+        var idx = 0;
+        for (var c = 0; c < 8; c++) { if (p >= edges[c] && p <= edges[c + 1] - 1) { idx = c; break; } if (p >= edges[c + 1]) idx = Math.min(7, c + 1); }
+        return { start: edges[idx], end: edges[idx + 1] - 1, label: 'ربع الحزب ' + (idx + 1) + ' من 8 - الجزء ' + j };
+    }
+    function arCount(n, one, two, few, many) { if (n === 1) return one; if (n === 2) return two; if (n >= 3 && n <= 10) return n + ' ' + few; return n + ' ' + many; }
+    function fmtHalf(n) { var r = Math.round(n * 2) / 2; return (r % 1 === 0) ? String(r) : String(r); }
+    function catPagesCount(cat) {
+        var c = 0;
+        Object.keys(pages).forEach(function (k) { var r = pages[k]; if (r && r.st !== undefined && (r.st || 0) >= 0 && (r.cat || 'n') === cat) c++; });
+        return c;
+    }
+    function gapCalcText(cat) {
+        var g = gapsFor(cat);
+        var cyc = 0; g.forEach(function (x) { cyc += x; });
+        var name = cat === 'o' ? 'الماضي القديم' : 'الماضي الجديد';
+        var cnt = catPagesCount(cat);
+        if (!cnt) return 'لسه مفيش صفحات مسجَّلة في ' + name + ' — أول ما تسجّل، هحسبلك هنا ورد المراجعة اليومي.';
+        var rub3 = cnt / 2.5;
+        var juzN = Math.round(cnt / 20);
+        var perDay = rub3 * g.length / cyc;
+        var juzTxt = juzN >= 1 ? ' (' + arCount(juzN, 'جزء واحد', 'جزأين', 'أجزاء', 'جزءًا') + ')' : '';
+        var cntTxt = arCount(cnt, 'صفحة واحدة', 'صفحتين', 'صفحات', 'صفحة');
+        var perDayTxt = (perDay > 0 && perDay < 0.5) ? 'أقل من نص ربع' : ('حوالي ' + fmtHalf(perDay) + ' ربع');
+        return name + ': ' + cntTxt + juzTxt + ' ≈ ' + fmtHalf(rub3) + ' ربع. بفتراتك دي بتتقسّم على دورة ' + cyc + ' يوم فيها ' + arCount(g.length, 'مراجعة واحدة', 'مراجتين', 'مراجعات', 'مراجعة') + ' — يعني ورد مراجعة ' + perDayTxt + ' كل يوم.';
+    }
+    function renderGapCalcs() {
+        var en = el('gapsNewCalc'); if (en) en.textContent = gapCalcText('n');
+        var eo = el('gapsOldCalc'); if (eo) eo.textContent = gapCalcText('o');
+    }
+
+    // ===== خطة الورد اليومي: تقسيم الماضي القديم والجديد =====
+    function memJuzSpan() {
+        var f = 0, l = 0;
+        for (var i = 1; i <= KH_TOTAL; i++) {
+            var r = pages[String(i)];
+            if (r && r.st !== undefined) { if (!f) f = i; l = i; }
+        }
+        if (!f) return null;
+        return { j1: juzOf(f), j2: juzOf(l), p1: f, p2: l };
+    }
+    function planCfg() {
+        var span = memJuzSpan();
+        var j1 = span ? span.j1 : 1;
+        var j2 = span ? span.j2 : 10;
+        if (j2 < j1) j2 = j1;
+        var tot = j2 - j1 + 1;
+        var dNew = tot >= 3 ? 2 : 1;
+        var o1 = parseInt(settings.planOldJ1, 10) || j1;
+        var o2 = parseInt(settings.planOldJ2, 10) || (j2 - dNew);
+        var n1 = parseInt(settings.planNewJ1, 10) || (o2 + 1);
+        var n2 = parseInt(settings.planNewJ2, 10) || j2;
+        o1 = Math.max(1, Math.min(30, o1)); o2 = Math.max(1, Math.min(30, o2));
+        if (o2 < o1) o2 = o1;
+        n1 = Math.max(0, Math.min(30, n1)); n2 = Math.max(0, Math.min(30, n2));
+        var oldPages = [], newPages = [], j, p, k;
+        for (j = o1; j <= o2; j++) { for (p = KH_JUZZ[j - 1]; p <= juzEndPage(j); p++) oldPages.push(p); }
+        if (n1 >= 1 && n2 >= n1) { for (k = n1; k <= n2; k++) { for (p = KH_JUZZ[k - 1]; p <= juzEndPage(k); p++) newPages.push(p); } }
+        var od = parseInt(settings.planOldDays, 10) || Math.max(1, o2 - o1 + 1);
+        var nd = parseInt(settings.planNewDays, 10) || Math.max(1, ((n1 >= 1 && n2 >= n1) ? (n2 - n1 + 1) : 1) * 2);
+        od = Math.max(1, Math.min(120, od)); nd = Math.max(1, Math.min(120, nd));
+        return { o1: o1, o2: o2, n1: n1, n2: n2, tot: tot, oldPages: oldPages, newPages: newPages, od: od, nd: nd, hasNew: newPages.length > 0 };
+    }
+    function chunkPages(arr, n) {
+        var out = [], L = arr.length;
+        if (!L) return out;
+        n = Math.max(1, Math.min(n, L));
+        var base = Math.floor(L / n), rem = L % n, idx = 0;
+        for (var i = 0; i < n; i++) {
+            var sz = base + (i < rem ? 1 : 0);
+            if (sz <= 0) continue;
+            out.push(arr.slice(idx, idx + sz));
+            idx += sz;
+        }
+        return out;
+    }
+    function gcdN(a, b) { while (b) { var t = a % b; a = b; b = t; } return a; }
+    function planCycle() {
+        var c = planCfg();
+        c.oc = chunkPages(c.oldPages, c.od);
+        c.nc = chunkPages(c.newPages, c.nd);
+        c.cyc = c.hasNew ? Math.round(c.od * c.nd / gcdN(c.od, c.nd)) : c.od;
+        if (c.cyc > 120) c.cyc = Math.max(c.od, c.nd);
+        return c;
+    }
+    function planAnchor() { return settings.planStart || todayStr(); }
+    function planDayIdx(dstr) {
+        var a = new Date(planAnchor() + 'T12:00:00');
+        var b = new Date((dstr || todayStr()) + 'T12:00:00');
+        return Math.round((b.getTime() - a.getTime()) / 86400000);
+    }
+    function planPortion(dstr) {
+        var c = planCycle();
+        var i = planDayIdx(dstr);
+        if (i < 0) i = 0;
+        var oP = c.oc.length ? c.oc[i % c.oc.length] : [];
+        var nP = c.nc.length ? c.nc[i % c.nc.length] : [];
+        return { cfg: c, i: i, cycleDay: (i % c.cyc) + 1, oldP: oP, newP: nP };
+    }
+    function planRangeTxt(arr) {
+        if (!arr || !arr.length) return '';
+        var a = arr[0], b = arr[arr.length - 1];
+        var ja = juzOf(a), jb = juzOf(b);
+        var jz = ja === jb ? ('الجزء ' + ja) : ('الأجزاء ' + ja + '–' + jb);
+        return jz + ' · صفحات ' + a + '–' + b + ' (' + arr.length + ' صفحة)';
+    }
+    function planRangeShort(arr) {
+        if (!arr || !arr.length) return '';
+        var a = arr[0], b = arr[arr.length - 1];
+        var ja = juzOf(a), jb = juzOf(b);
+        var jz = ja === jb ? ('ج' + ja) : ('ج' + ja + '–' + jb);
+        return jz + ' ص' + a + '–' + b;
+    }
+    function planJuzTxt(n) { return arCount(n, 'جزء واحد', 'جزأين', 'أجزاء', 'جزءًا'); }
+    function planDayTxt(n) { return arCount(n, 'يوم واحد', 'يومين', 'أيام', 'يومًا'); }
+    function renderPlanSettings() {
+        var c = planCycle();
+        if (el('planOldJ1')) el('planOldJ1').value = String(c.o1);
+        if (el('planOldJ2')) el('planOldJ2').value = String(c.o2);
+        if (el('planNewJ1')) el('planNewJ1').value = String(c.n1);
+        if (el('planNewJ2')) el('planNewJ2').value = String(c.n2);
+        if (el('planOldDays')) el('planOldDays').value = String(c.od);
+        if (el('planNewDays')) el('planNewDays').value = String(c.nd);
+        var oldJ = c.o2 - c.o1 + 1;
+        var newJ = c.hasNew ? (c.n2 - c.n1 + 1) : 0;
+        var span = memJuzSpan();
+        if (el('planSplitInfo')) {
+            var t = 'القديم ' + planJuzTxt(oldJ) + ' (' + c.oldPages.length + ' صفحة)';
+            t += ' · الجديد ' + (newJ ? (planJuzTxt(newJ) + ' (' + c.newPages.length + ' صفحة)') : 'مفيش');
+            if (span) t += ' · محفوظك ' + planJuzTxt(c.tot) + ' (من الجزء ' + span.j1 + ' لـ ' + span.j2 + ')';
+            else t += ' · لسه مفيش محفوظ مسجَّل';
+            el('planSplitInfo').textContent = t;
+        }
+        var perOld = c.oldPages.length / c.od;
+        if (el('planCalcOld')) {
+            el('planCalcOld').textContent = 'القديم: ' + planJuzTxt(oldJ) + ' (' + c.oldPages.length + ' صفحة) ÷ ' + planDayTxt(c.od) + ' = ' +
+                arCount(Math.max(1, Math.round(perOld)), 'صفحة واحدة', 'صفحتين', 'صفحات', 'صفحة') + ' كل يوم' +
+                (perOld / 20 >= 0.95 ? ' (≈ ' + fmtHalf(perOld / 20) + ' جزء)' : '') + '.';
+        }
+        var perNew = c.newPages.length / c.nd;
+        if (el('planCalcNew')) {
+            el('planCalcNew').textContent = c.hasNew
+                ? ('الجديد: ' + planJuzTxt(newJ) + ' (' + c.newPages.length + ' صفحة) ÷ ' + planDayTxt(c.nd) + ' = ' +
+                    arCount(Math.max(1, Math.round(perNew)), 'صفحة واحدة', 'صفحتين', 'صفحات', 'صفحة') + ' كل يوم، وبيتلف ' +
+                    arCount(Math.max(1, Math.round(c.cyc / c.nd)), 'مرة واحدة', 'مرتين', 'مرات', 'مرة') + ' في الدورة.')
+                : 'الجديد: مفيش نطاق متحدد — القديم لوحده.';
+        }
+        if (el('planCycleInfo')) {
+            el('planCycleInfo').textContent = 'الدورة الكاملة ' + planDayTxt(c.cyc) + '، وبعدها تبدأ من الأول: القديم بيتقسم على ' + planDayTxt(c.od) + '، والجديد بيلف كل ' + planDayTxt(c.nd) + '.';
+        }
+        renderPlanPreview();
+    }
+    function renderPlanPreview() {
+        var box = el('planPreview');
+        if (!box) return;
+        if (!memJuzSpan()) { box.innerHTML = '<div class="muted">أول ما تسجّل محفوظك، هيظهر هنا ترتيب الدورة يوم بيوم.</div>'; return; }
+        var c = planCycle();
+        var anchor = planAnchor();
+        var per = 4;
+        var pages = Math.max(1, Math.ceil(c.cyc / per));
+        if (planPg >= pages) planPg = pages - 1;
+        var start = planPg * per;
+        var rows = Math.min(per, c.cyc - start);
+        var pager = '';
+        if (pages > 1) {
+            pager = '<span style="display:flex;gap:4px;align-items:center">' +
+                '<button class="btn btn-small" data-planpg="-1"' + (planPg <= 0 ? ' disabled' : '') + '>‹</button>' +
+                '<span class="muted">' + (planPg + 1) + ' من ' + pages + '</span>' +
+                '<button class="btn btn-small" data-planpg="1"' + (planPg >= pages - 1 ? ' disabled' : '') + '>›</button></span>';
+        }
+        var out = '<div class="row between" style="align-items:center;margin-top:2px">' +
+            '<span class="muted" style="font-weight:700">خطة الدورة (' + planDayTxt(c.cyc) + ')</span>' + pager + '</div>';
+        for (var i = start; i < start + rows; i++) {
+            var dstr = addDays(anchor, i);
+            var oP = c.oc.length ? c.oc[i % c.oc.length] : [];
+            var nP = c.nc.length ? c.nc[i % c.nc.length] : [];
+            var isToday = dstr === todayStr();
+            var bits = [];
+            if (oP.length) bits.push('قديم: ' + planRangeShort(oP));
+            if (nP.length) bits.push('جديد: ' + planRangeShort(nP));
+            out += '<div class="planitem ' + (isToday ? 'newi' : '') + '" style="flex-direction:column;align-items:stretch;gap:0;padding:4px 8px;flex:0 0 auto">' +
+                '<div class="pi-name">يوم ' + (i + 1) + (isToday ? ' (النهارده)' : '') + ' · ' + dstr.slice(8) + '/' + dstr.slice(5, 7) + '</div>' +
+                '<div class="pi-sub">' + (bits.length ? bits.join(' · ') : '—') + '</div>' +
+                '</div>';
+        }
+        box.innerHTML = out;
+    }
+    function renderDayPlan() {
+        var box = el('dayPlanBox');
+        if (!box) return;
+        var pp = planPortion(todayStr());
+        var c = pp.cfg;
+        if (!memJuzSpan()) {
+            box.innerHTML = '<div class="muted">سجّل محفوظك الأول، وبعدها هيظهر هنا ورد المراجعة النهارده: القديم فوق والجديد تحت.</div>';
+            return;
+        }
+        if (!c.oldPages.length && !c.newPages.length) {
+            box.innerHTML = '<div class="muted">سجّل محفوظك الأول، وبعدها هيظهر هنا ورد المراجعة النهارده: القديم فوق والجديد تحت.</div>';
+            return;
+        }
+        var done = !!(settings.planDone && settings.planDone[todayStr()]);
+        var out = '<div class="muted">يوم ' + pp.cycleDay + ' من دورة ' + planDayTxt(c.cyc) + (done ? ' · خلّصت ورد النهارده ✓' : '') + '</div>';
+        out += '<div class="planitem" style="flex-direction:column;align-items:stretch;gap:2px;background:#eef4fc;border-color:#cfe3f7">' +
+            '<div class="pi-name" style="color:#1e3a8a">الماضي القديم</div>' +
+            '<div class="pi-sub">' + (pp.oldP.length ? planRangeTxt(pp.oldP) : 'مفيش ورد قديم في اليوم ده') + '</div></div>';
+        out += '<div class="planitem" style="flex-direction:column;align-items:stretch;gap:2px">' +
+            '<div class="pi-name">الماضي الجديد</div>' +
+            '<div class="pi-sub">' + (pp.newP.length ? planRangeTxt(pp.newP) : 'مفيش ورد جديد في اليوم ده') + '</div></div>';
+        out += '<div class="row">' + (done
+            ? '<button class="btn btn-small" data-plandone="0">↩ تراجع عن «تم»</button>'
+            : '<button class="btn btn-primary btn-small" data-plandone="1">✓ تم — خلّصت ورد النهارده</button>') + '</div>';
+        box.innerHTML = out;
+    }
+
+    // ===== دايرة القرآن: نسبة المحفوظ =====
+    function ringUnits() {
+        var u = settings.ringUnit || 'juz';
+        var out = [], j, js, je, half, p;
+        if (u === 'hizb') {
+            for (j = 1; j <= 30; j++) {
+                js = KH_JUZZ[j - 1]; je = juzEndPage(j); half = Math.ceil((je - js + 1) / 2);
+                out.push({ s: js, e: js + half - 1 });
+                out.push({ s: js + half, e: je });
+            }
+        } else if (u === 'page') {
+            for (p = 1; p <= KH_TOTAL; p++) out.push({ s: p, e: p });
+        } else {
+            for (j = 1; j <= 30; j++) out.push({ s: KH_JUZZ[j - 1], e: juzEndPage(j) });
+        }
+        return out;
+    }
+    function arcD(a1, a2, r, cx, cy) {
+        var rad = Math.PI / 180;
+        var x1 = cx + r * Math.cos(a1 * rad), y1 = cy + r * Math.sin(a1 * rad);
+        var x2 = cx + r * Math.cos(a2 * rad), y2 = cy + r * Math.sin(a2 * rad);
+        var large = (a2 - a1) > 180 ? 1 : 0;
+        return 'M' + x1.toFixed(2) + ' ' + y1.toFixed(2) + 'A' + r + ' ' + r + ' 0 ' + large + ' 1 ' + x2.toFixed(2) + ' ' + y2.toFixed(2);
+    }
+    function renderRing() {
+        var box = el('ringBox');
+        if (!box) return;
+        var units = ringUnits();
+        var n = units.length;
+        var step = 360 / n;
+        var thin = n > 100;
+        var r = thin ? 41 : 37, sw = thin ? 6 : 11;
+        var part = '', full = '', mast = '';
+        var totMem = 0, totMas = 0;
+        units.forEach(function (u, i) {
+            var size = u.e - u.s + 1, cnt = 0, mc = 0, p, rr;
+            for (p = u.s; p <= u.e; p++) {
+                rr = pages[String(p)];
+                if (rr && rr.st !== undefined && (rr.st || 0) >= 0) { cnt++; if ((rr.st || 0) >= maxStage(rr.cat || 'n')) mc++; }
+            }
+            totMem += cnt; totMas += mc;
+            var gap = thin ? 0 : Math.min(step * 0.2, 1.4);
+            var a1 = i * step - 90 + gap / 2, a2 = (i + 1) * step - 90 - gap / 2;
+            if (a2 <= a1) a2 = a1 + 0.02;
+            var d = arcD(a1, a2, r, 50, 50);
+            if (!cnt) return;
+            if (cnt < size) part += d;
+            else if (mc >= size) mast += d;
+            else full += d;
+        });
+        var pct = totMem * 100 / KH_TOTAL;
+        var pctTxt = pct >= 10 ? String(Math.round(pct)) : (pct > 0 ? String(Math.round(pct * 10) / 10) : '0');
+        var juzTxt = fmtHalf(totMem / 20.1);
+        var svg = '<svg viewBox="0 0 100 100" width="176" height="176" role="img" aria-label="نسبة المحفوظ من القرآن">' +
+            '<circle cx="50" cy="50" r="' + r + '" fill="none" stroke="#ece5d0" stroke-width="' + sw + '"/>' +
+            (part ? '<path d="' + part + '" fill="none" stroke="#e0a92e" stroke-width="' + sw + '"/>' : '') +
+            (full ? '<path d="' + full + '" fill="none" stroke="#0e7a44" stroke-width="' + sw + '"/>' : '') +
+            (mast ? '<path d="' + mast + '" fill="none" stroke="#0f766e" stroke-width="' + sw + '"/>' : '') +
+            '<text x="50" y="48" text-anchor="middle" font-size="17" font-weight="700" fill="#17255c">' + pctTxt + '٪</text>' +
+            '<text x="50" y="59" text-anchor="middle" font-size="7" fill="#7a7355">من القرآن</text>' +
+            '<text x="50" y="69" text-anchor="middle" font-size="6.5" fill="#7a7355">≈ ' + juzTxt + ' جزء</text>' +
+            '</svg>';
+        var u = settings.ringUnit || 'juz';
+        var chips = '<div class="chiprow" style="justify-content:center">' +
+            [['juz', 'أجزاء'], ['hizb', 'أحزاب'], ['page', 'صفحات']].map(function (x) {
+                return '<button class="chip' + (u === x[0] ? ' on' : '') + '" data-ring="' + x[0] + '">' + x[1] + '</button>';
+            }).join('') + '</div>';
+        var legend = '<div class="muted" style="text-align:center">' +
+            '<span style="color:#0f766e">●</span> متقن · <span style="color:#0e7a44">●</span> محفوظ · ' +
+            '<span style="color:#e0a92e">●</span> جزء منه · <span style="color:#c9c19c">●</span> لسه</div>';
+        box.innerHTML = '<div style="display:flex;justify-content:center">' + svg + '</div>' + legend + chips +
+            '<div class="muted" style="text-align:center">' + arCount(totMem, 'صفحة واحدة', 'صفحتين', 'صفحات', 'صفحة') + ' من ' + KH_TOTAL +
+            ' — والمتقن ' + arCount(totMas, 'صفحة واحدة', 'صفحتين', 'صفحات', 'صفحة') + '.</div>';
+    }
+
+    // ===== تراجع عن خطوات المراجعة (تم / تصفير) =====
+    var REVLOG_KEY = 'hifz.revlog.v1';
+    var revLog = null;
+    function loadRevLog() {
+        if (!revLog) {
+            try { revLog = JSON.parse(localStorage.getItem(REVLOG_KEY) || 'null'); } catch (e) { revLog = null; }
+            if (!revLog || !revLog.date || !revLog.entries) revLog = { date: '', entries: [] };
+        }
+        return revLog;
+    }
+    function saveRevLog() { localStorage.setItem(REVLOG_KEY, JSON.stringify(loadRevLog())); }
+    function revEntries() {
+        var l = loadRevLog();
+        var t = todayStr();
+        if (l.date !== t) { l.date = t; l.entries = []; saveRevLog(); }
+        return l.entries;
+    }
+    function revPush(kind, label, plist) {
+        var snaps = [];
+        plist.forEach(function (p) { var r = pages[String(p)]; if (r) snaps.push({ p: p, st: r.st, due: r.due }); });
+        if (!snaps.length) return;
+        var e = revEntries();
+        e.unshift({ id: 'r' + Date.now() + Math.floor(Math.random() * 1000), kind: kind, label: label, snaps: snaps });
+        if (e.length > 10) e.length = 10;
+        saveRevLog();
+    }
+    function revUndo(id) {
+        var e = revEntries();
+        for (var i = 0; i < e.length; i++) {
+            if (e[i].id === id) {
+                e[i].snaps.forEach(function (s) {
+                    var r = pages[String(s.p)];
+                    if (!r) return;
+                    if (s.st === undefined) { delete r.st; } else { r.st = s.st; }
+                    if (s.due === undefined || s.due === null) { r.due = null; } else { r.due = s.due; }
+                });
+                e.splice(i, 1);
+                savePages(); saveRevLog();
+                return true;
+            }
+        }
+        return false;
+    }
+    function revUndoHtml() {
+        var e = revEntries();
+        if (!e.length) return '';
+        var out = '<div class="muted" style="font-weight:700;color:#0a5c33">تم النهارده ✓ — لو دُست بالغلط، اضغط «تراجع»</div>';
+        out += e.map(function (x) {
+            return '<div class="planitem" style="background:#eef8f1;border-color:#bfe6cf"><div><div class="pi-name">' + x.label + '</div>' +
+                '<div class="pi-sub">' + arCount(x.snaps.length, 'صفحة واحدة', 'صفحتين', 'صفحات', 'صفحة') + '</div></div>' +
+                '<button class="btn btn-small" data-revundo="' + x.id + '">↩ تراجع</button></div>';
+        }).join('');
+        return out;
+    }
+    function todayStr(d) {
+        var dt = d || new Date();
+        return dt.getFullYear() + '-' + ('0' + (dt.getMonth() + 1)).slice(-2) + '-' + ('0' + dt.getDate()).slice(-2);
+    }
+    function addDays(dateStr, n) {
+        var d = new Date(dateStr + 'T12:00:00');
+        d.setDate(d.getDate() + n);
+        return todayStr(d);
+    }
+
+    var pages = {};
+    var settings = { start: 1, dailyNew: 1, unit: 'page', review: 'spaced', revUnit: 'rub3', reveal: 'gradual', gapsNew: [1, 3, 7, 14, 30, 60], gapsOld: [7, 30, 90], fontSize: 'm', fontW: 'reg', catchDay: '', catchDays: [], startNew: '', startOld: '', planOldJ1: 0, planOldJ2: 0, planNewJ1: 0, planNewJ2: 0, planOldDays: 0, planNewDays: 0, planStart: '', planDone: {}, ringUnit: 'juz' };
+    var FONT_SIZES = { s: '15px', m: '17px', l: '20px', xl: '23px' };
+    function applyTypography() {
+        document.documentElement.style.fontSize = FONT_SIZES[settings.fontSize] || '17px';
+        document.body.classList.remove('fw-thin', 'fw-bold');
+        if (settings.fontW === 'thin') document.body.classList.add('fw-thin');
+        if (settings.fontW === 'bold') document.body.classList.add('fw-bold');
+    }
+    try { pages = JSON.parse(localStorage.getItem(PAGES_KEY) || '{}'); } catch (e) { pages = {}; }
+    try { var s2 = JSON.parse(localStorage.getItem(SETTINGS_KEY) || 'null'); if (s2) { for (var k in s2) settings[k] = s2[k]; } } catch (e) {}
+    if (settings.catchDays === undefined) {
+        settings.catchDays = (settings.catchDay !== undefined && settings.catchDay !== '') ? [+settings.catchDay] : [];
+    }
+    function savePages() { localStorage.setItem(PAGES_KEY, JSON.stringify(pages)); }
+    function saveSettings() { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); }
+    var salah = { paceVal: 1, paceUnit: 'juz', pos: 1, rounds: 0, weekStart: '', weekDone: 0 };
+    try { var sl2 = JSON.parse(localStorage.getItem('hifz.salah.v1') || 'null'); if (sl2) { for (var sk in sl2) salah[sk] = sl2[sk]; } } catch (e) {}
+    function saveSalah() { localStorage.setItem('hifz.salah.v1', JSON.stringify(salah)); }
+
+    function stageOf(p) { var r = pages[String(p)]; return r ? (r.st || 0) : -1; }
+    function statusOf(p) {
+        var r = pages[String(p)];
+        var st = r ? (r.st === undefined ? 0 : r.st) : -1;
+        if (st === -0.5) return { label: 'أحفظ (النصف الأول)', cls: 'b-h' };
+        if (st < 0) return { label: 'جديد', cls: 'b-new' };
+        if (st === 0) return { label: 'أحفظ', cls: 'b-h' };
+        if (st >= maxStage(r.cat || 'n')) return { label: 'متقن', cls: 'b-m' };
+        return { label: 'أُراجع', cls: 'b-r' };
+    }
+    function stageOfRaw(p) { var r = pages[String(p)]; return r && r.st !== undefined ? r.st : -1; }
+    function dueOf(p) { var r = pages[String(p)]; return r && r.due ? r.due : null; }
+
+    function firstDueFor(cat, t) {
+        var base = cat === 'o' ? t : (settings.review === 'weekly' ? addDays(t, 1) : addDays(t, gapsFor(cat)[0]));
+        var sd = (cat === 'o' ? settings.startOld : settings.startNew) || '';
+        if (sd && base < sd) base = sd;
+        return base;
+    }
+    function markMemorized(p, day) {
+        var t = day || todayStr();
+        pages[String(p)] = { st: 0, cat: 'n', due: firstDueFor('n', t), memAt: t };
+        savePages();
+    }
+    function recordRange(a, b, cat) {
+        var t = todayStr();
+        var n = 0;
+        for (var p = a; p <= b; p++) {
+            if (pages[String(p)]) continue;
+            pages[String(p)] = { st: 0, cat: cat, memAt: t, due: firstDueFor(cat, t) };
+            n++;
+        }
+        savePages();
+        return n;
+    }
+    function markHalf(p, day) {
+        var r = pages[String(p)];
+        if (r && (r.st || 0) >= 0) return;
+        var t = day || todayStr();
+        pages[String(p)] = { st: -0.5, cat: 'n', due: null, memAt: t, half: 1 };
+        savePages();
+    }
+    function markMastered(p) {
+        var r = pages[String(p)];
+        var cat = (r && r.cat) || 'n';
+        pages[String(p)] = { st: maxStage(cat), due: null, memAt: todayStr(), cat: cat };
+        savePages();
+    }
+    function resetPage(p) { delete pages[String(p)]; savePages(); }
+    function grade(p, pass, day) {
+        var t = day || todayStr();
+        var r = pages[String(p)];
+        if (!r) return;
+        var gaps = gapsFor(r.cat || 'n');
+        if (pass) {
+            r.st = Math.floor(r.st || 0) + 1;
+            if (r.st >= gaps.length) { r.st = gaps.length; r.due = null; }
+            else r.due = settings.review === 'weekly' ? addDays(t, 1) : addDays(t, gaps[r.st]);
+        } else {
+            r.st = 0;
+            r.due = addDays(t, 1);
+        }
+        savePages();
+    }
+    function nextNewItems() {
+        var out = [];
+        if (settings.unit === 'rub3' || settings.unit === 'hizb') {
+            var first = -1;
+            for (var f = settings.start; f <= KH_TOTAL; f++) { var rf = pages[String(f)]; if (!rf || rf.st === undefined) { first = f; break; } }
+            if (first < 0) return out;
+            var ub = unitBounds(first);
+            for (var u = ub.start; u <= ub.end; u++) { var ru = pages[String(u)]; if (!ru || ru.st === undefined) out.push({ p: u, half: null }); }
+            return out;
+        }
+        var dn = settings.dailyNew === 'custom' ? (settings.dailyNewN || 3) : settings.dailyNew;
+        if (dn === 0.5) {
+            for (var p = settings.start; p <= KH_TOTAL && out.length < 1; p++) {
+                var r = pages[String(p)];
+                if (!r) { out.push({ p: p, half: 1 }); break; }
+                if (r.half === 1 && (r.st === -0.5 || r.st === undefined)) { out.push({ p: p, half: 2 }); break; }
+            }
+            return out;
+        }
+        for (var q = settings.start; q <= KH_TOTAL && out.length < dn; q++) {
+            var r2 = pages[String(q)];
+            if (!r2) out.push({ p: q, half: null });
+            else if (r2.half === 1 && r2.st === -0.5) { out.push({ p: q, half: 2 }); }
+        }
+        return out;
+    }
+    function duePages(day) {
+        var t = day || todayStr();
+        var out = [];
+        if (settings.review === 'weekly') {
+            var weekAgo = addDays(t, -7);
+            Object.keys(pages).forEach(function (k) {
+                var r = pages[k];
+                if (r && (r.st || 0) >= 0 && (r.st || 0) < maxStage(r.cat || 'n') && r.memAt && r.memAt >= weekAgo) out.push({ p: +k, due: t, st: r.st || 0, near: true });
+            });
+            out.sort(function (a, b) { return a.p - b.p; });
+            var oldest = null;
+            Object.keys(pages).forEach(function (k) {
+                var r = pages[k];
+                if (r && (r.st || 0) >= 0 && (r.st || 0) < maxStage(r.cat || 'n') && (!r.memAt || r.memAt < weekAgo)) {
+                    if (!oldest || +k < oldest.p) oldest = { p: +k, due: r.memAt || '', st: r.st || 0, near: false };
+                }
+            });
+            if (oldest) out.push(oldest);
+            return out;
+        }
+        Object.keys(pages).forEach(function (k) {
+            var r = pages[k];
+            if (r && r.due && r.due <= t && (r.st || 0) >= 0 && (r.st || 0) < maxStage(r.cat || 'n')) out.push({ p: +k, due: r.due, st: r.st || 0, near: true });
+        });
+        out.sort(function (a, b) { return a.due < b.due ? -1 : a.due > b.due ? 1 : a.p - b.p; });
+        return out;
+    }
+    function counts() {
+        var c = { m: 0, r: 0, h: 0 };
+        Object.keys(pages).forEach(function (k) {
+            var r = pages[k];
+            var st = r ? (r.st || 0) : -1;
+            if (st >= maxStage((r && r.cat) || 'n')) c.m++;
+            else if (st > 0) c.r++;
+            else if (st >= 0) c.h++;
+        });
+        return c;
+    }
+
+    var view = 'home';
+    var curPage = settings.start || 1;
+    var testQueue = [];
+    var testIdx = 0;
+    var testFrom = null;
+    var testStep = 0;
+    var TEST_STEPS = [0, 15, 30, 50, 70, 100];
+
+    function fmtPage(p) { return 'صفحة ' + p + ' - سورة ' + surahOf(p)[1] + ' - الجزء ' + juzOf(p); }
+
+    var RAMADAN_1448 = '2027-02-08';
+    function juzEndPage(n) { if (n <= 0) return 0; if (n >= 30) return KH_TOTAL; return KH_JUZZ[n] - 1; }
+    var DAY_NAMES = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+    function memorizedPrefix() {
+        var last = 0;
+        for (var i = 1; i <= KH_TOTAL; i++) { var r = pages[String(i)]; if (r && r.st !== undefined) last = i; else break; }
+        return last;
+    }
+    function goalDateStr() { return settings.goalDate || RAMADAN_1448; }
+    function dailyPacePages() {
+        if (settings.unit === 'rub3') return 2.6;
+        if (settings.unit === 'hizb') return 10.1;
+        var dn = settings.dailyNew === 'custom' ? (settings.dailyNewN || 3) : settings.dailyNew;
+        return dn || 1;
+    }
+    function goalEndPage() {
+        var t = settings.goalType || 'full';
+        if (t === 'juz') { var n = parseInt(settings.goalN, 10) || 1; if (n < 1) n = 1; if (n > 30) n = 30; return juzEndPage(n); }
+        if (t === 'pages') { var m = parseInt(settings.goalN, 10) || 1; if (m < 1) m = 1; if (m > KH_TOTAL) m = KH_TOTAL; return m; }
+        return KH_TOTAL;
+    }
+    function goalTitle() {
+        var t = settings.goalType || 'full';
+        if (t === 'juz') { var n = parseInt(settings.goalN, 10) || 1; return 'حفظ ' + (n === 1 ? 'جزء واحد' : n === 2 ? 'جزأين' : n <= 10 ? n + ' أجزاء' : n + ' جزءًا'); }
+        if (t === 'pages') return 'حفظ ' + (parseInt(settings.goalN, 10) || 1) + ' صفحة';
+        return 'ختمة كاملة بالحفظ والإتقان 🌙';
+    }
+    function goalDeadlineDate() {
+        var d = settings.goalDeadline || (settings.goalDate ? 'date' : 'ramadan');
+        if (d === 'none') return '';
+        if (d === 'date' && settings.goalDate) return settings.goalDate;
+        return RAMADAN_1448;
+    }
+    function renderGoal() {
+        var box = el('goalCard');
+        if (!box) return;
+        var t = todayStr();
+        var gEnd = goalEndPage();
+        var pref = memorizedPrefix();
+        var remaining = Math.max(0, gEnd - Math.min(pref, gEnd));
+        var dl = goalDeadlineDate();
+        var html = '<h2>هدفك: ' + goalTitle() + '</h2>';
+        if (!remaining) {
+            html += '<div style="font-weight:800;color:#0a5c33">ما شاء الله، وصلت لهدفك ✓ 🎉 تقدر تحط هدفًا جديدًا من الأسفل.</div>';
+        } else {
+            html += '<div style="font-weight:800">باقي على هدفك <b>' + remaining + '</b> صفحة (الهدف ' + gEnd + ' صفحة)</div>';
+            if (dl) {
+                var daysLeft = Math.floor((new Date(dl + 'T00:00:00') - new Date(t + 'T00:00:00')) / 86400000);
+                var pace = dailyPacePages();
+                var daysNeeded = Math.ceil(remaining / pace);
+                var onTrack = daysNeeded <= daysLeft;
+                if (onTrack) html += '<div style="color:#0a5c33;font-weight:700">متبقٍ ' + daysLeft + ' يومًا — تحفظ يوميًا ' + pace + ' ✓</div>';
+                else html += '<div style="color:#92400e;font-weight:700">لتلحق بتاريخك: حوالي <b>' + Math.ceil(remaining / Math.max(1, daysLeft)) + '</b> صفحة يوميًا</div>';
+            } else {
+                html += '<div style="color:#0a5c33;font-weight:700">بدون موعد نهائي — على راحتك، بكيفك ومزاجك 🌿</div>';
+            }
+        }
+        var prefTxt = pref ? ('حتى صفحة ' + pref + ' — الجزء ' + juzOf(pref) + (pref === juzEndPage(juzOf(pref)) ? ' مكتملاً' : '')) : 'لا شيء بعد';
+        html += '<div style="background:#d9efe7;border-radius:10px;padding:8px 10px">مسجَّل الآن: <b>' + prefTxt + '</b></div>';
+        html += '<div class="row" style="margin-top:2px"><span>ختمتُ</span>' +
+            '<input type="number" id="goalJuz" min="0" max="30" placeholder="0" value="' + (pref ? juzOf(pref) : 0) + '" style="width:58px"><span>جزءًا</span>' +
+            '<span class="muted">أو صفحة</span><input type="number" id="goalJuzPage" min="1" max="604" placeholder="—" style="width:66px">' +
+            '<button class="btn btn-primary btn-small" data-goaljuz="1">سجّل</button></div>' +
+            '';
+        var gt = settings.goalType || 'full';
+        var gdl = settings.goalDeadline || (settings.goalDate ? 'date' : 'ramadan');
+        html += '<div class="row" style="border-top:1px dashed #c9c19c;padding-top:4px"><span>هدفي:</span><select id="goalType">' +
+            '<option value="full"' + (gt === 'full' ? ' selected' : '') + '>ختمة كاملة</option>' +
+            '<option value="juz"' + (gt === 'juz' ? ' selected' : '') + '>عدد أجزاء</option>' +
+            '<option value="pages"' + (gt === 'pages' ? ' selected' : '') + '>عدد صفحات</option></select>' +
+            '<input type="number" id="goalN" min="1" max="604" value="' + (parseInt(settings.goalN, 10) || 5) + '" style="width:62px;' + (gt === 'full' ? 'display:none' : '') + '">' +
+            '<span>الموعد:</span><select id="goalDl">' +
+            '<option value="none"' + (gdl === 'none' ? ' selected' : '') + '>بدون موعد — على راحتي</option>' +
+            '<option value="ramadan"' + (gdl === 'ramadan' ? ' selected' : '') + '>أول رمضان 1448</option>' +
+            '<option value="date"' + (gdl === 'date' ? ' selected' : '') + '>تاريخ أحدده</option></select>' +
+            '<input type="date" id="goalDate" value="' + (settings.goalDate || RAMADAN_1448) + '" style="' + (gdl === 'date' ? '' : 'display:none') + '">' +
+            '<div class="muted" style="font-size:11px">يُحسب من بداية المصحف. أول رمضان 1448 تقديري (أم القرى)، والرسمي بالرؤية.</div>';
+        box.innerHTML = html;
+    }
+    var ui = { home: 'today', progress: 'gen' };
+    var revPage = 0, revTab = 'due', REV_PER = 4, planPg = 0;
+    function applySeg() {
+        ['home', 'progress'].forEach(function (v) {
+            var bar = document.querySelector('.pgbar[data-view="' + v + '"]');
+            if (!bar) return;
+            var cur = ui[v];
+            var btns = bar.querySelectorAll('button');
+            var ok = false;
+            btns.forEach(function (b) { if (b.getAttribute('data-pg') === cur) ok = true; });
+            if (!ok && btns.length) { cur = btns[0].getAttribute('data-pg'); ui[v] = cur; }
+            btns.forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-pg') === cur); });
+            el('view-' + v).querySelectorAll(':scope > .page').forEach(function (pg) {
+                pg.classList.toggle('on', pg.getAttribute('data-page') === cur);
+            });
+        });
+    }
+    function weekStartStr(t) {
+        var d = new Date(t + 'T12:00:00');
+        var back = (d.getDay() + 1) % 7;
+        d.setDate(d.getDate() - back);
+        return todayStr(d);
+    }
+    function startLabel(sd) { return sd ? ('تبدأ المراجعة يوم ' + sd) : 'تبدأ فورًا من يوم التسجيل'; }
+    function markSd(cat, val) {
+        var t = todayStr();
+        document.querySelectorAll('.sd-btn[data-sd="' + cat + '"]').forEach(function (b) {
+            var off = parseInt(b.getAttribute('data-off'), 10);
+            b.classList.toggle('on', off === -1 ? !val : (val === addDays(t, off)));
+        });
+    }
+    function salahTargetPages() { return Math.max(1, Math.round((salah.paceVal || 1) * (salah.paceUnit === 'juz' ? 20 : 1))); }
+    function logSalah(n) {
+        var end = memorizedPrefix();
+        if (!end) { alert('سجّل محفوظك أولًا من كارت الهدف بالأعلى (ختمتُ حتى الآن).'); return; }
+        var t = todayStr();
+        var ws = weekStartStr(t);
+        if (salah.weekStart !== ws) { salah.weekStart = ws; salah.weekDone = 0; }
+        if (!salah.pos || salah.pos < 1 || salah.pos > end) salah.pos = 1;
+        salah.lastLog = { n: n, prevPos: salah.pos, prevWeekDone: salah.weekDone, prevRounds: salah.rounds };
+        var finished = false;
+        for (var i = 0; i < n; i++) {
+            salah.pos++;
+            salah.weekDone++;
+            if (salah.pos > end) { salah.pos = 1; salah.rounds++; finished = true; }
+        }
+        saveSalah();
+        if (finished) alert('ما شاء الله، أتممت ختمة الصلاة بالمحفوظ رقم ' + salah.rounds + ' — رجعت لأول المحفوظ ✓');
+        else alert('تقبّل الله. التالي في الصلاة: صفحة ' + salah.pos + ' ✓');
+        render();
+    }
+    function renderSalah() {
+        var box = el('salahCard');
+        if (!box) return;
+        var end = memorizedPrefix();
+        var html = '<h2 class="c-salah">قرآنك محفوظك — الصلاة بالمحفوظ</h2>';
+        if (!end) {
+            html += '<div style="background:#f1ebfc;border-radius:10px;padding:8px 10px">لا محفوظ مسجَّل بعد — سجّل ما حفظته من كارت الهدف بالأعلى («ختمتُ حتى الآن»)، وهتلاقي ختمتك هنا جاهزة.</div>';
+        } else {
+            var t = todayStr();
+            var ws = weekStartStr(t);
+            var wdone = salah.weekStart === ws ? (salah.weekDone || 0) : 0;
+            if (!salah.pos || salah.pos < 1 || salah.pos > end) salah.pos = 1;
+            var target = salahTargetPages();
+            var pct = Math.min(100, Math.round(wdone * 100 / target));
+            html += '<div style="background:#f1ebfc;border-radius:10px;padding:8px 10px">التالي في الصلاة: <b>صفحة ' + salah.pos + '</b> — ' + surahOf(salah.pos)[1] + ' (الجزء ' + juzOf(salah.pos) + ')</div>';
+            html += '<div class="row"><span>صلّيت اليوم</span><input type="number" id="salahN" min="1" max="100" value="1" style="width:64px"><span>صفحة</span><button class="btn btn-primary btn-small" data-salahlog="1">سجّل</button></div>';
+            html += '<div class="muted">هدف الأسبوع: ' + target + ' صفحة • اتقري حتى الآن: ' + wdone + (wdone >= target ? ' — ما شاء الله، وفّيت هدف الأسبوع ✓' : '') + '</div>';
+            html += '<div class="salahbar"><i style="width:' + pct + '%"></i></div>';
+            html += '<div class="muted">ختمات مكتملة: <b>' + (salah.rounds || 0) + '</b> • النطاق: 1–' + end + ' (يزيد مع حفظك) • الهدف من الضبط</div>';
+            html += '<div class="row"><button class="btn btn-small" data-salahundo="1">تراجع عن آخر تسجيل</button><button class="btn btn-small" data-salahreset="1" style="border-color:#d9c7f5;color:#6d28d9">تصفير الختمة</button></div>';
+        }
+        box.innerHTML = html;
+    }
+    function renderCatchChips() {
+        var box = el('catchDaysChips');
+        if (!box) return;
+        var cur = settings.catchDays || [];
+        box.innerHTML = '';
+        DAY_NAMES.forEach(function (nm, i) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'chip' + (cur.indexOf(i) >= 0 ? ' on' : '');
+            b.textContent = nm;
+            b.addEventListener('click', function () {
+                var arr = settings.catchDays || [];
+                var ix = arr.indexOf(i);
+                if (ix >= 0) arr.splice(ix, 1); else arr.push(i);
+                settings.catchDays = arr;
+                saveSettings();
+                renderCatchChips();
+            });
+            box.appendChild(b);
+        });
+    }
+    function renderSummary() {
+        var c = counts();
+        var done = c.m + c.r + c.h;
+        el('stM').textContent = c.m;
+        el('stR').textContent = c.r;
+        el('stH').textContent = c.h;
+        el('stLeft').textContent = KH_TOTAL - done;
+        el('stBar').style.width = Math.round(done * 100 / KH_TOTAL) + '%';
+        el('stLine').textContent = done === 0 ? 'ابدأ من صفحة البداية في ورد اليوم.' : 'أتممت ' + done + ' من ' + KH_TOTAL + ' صفحة (' + Math.floor(done * 100 / KH_TOTAL) + '٪)';
+        el('setStartInfo').textContent = fmtPage(settings.start);
+        var ps = el('planStart');
+        if (ps && !ps.options.length) {
+            ps.innerHTML = KH_SURAHS.map(function (s) { return '<option value="' + s[2] + '">سورة ' + s[1] + '</option>'; }).join('');
+        }
+        if (ps) ps.value = String(surahOf(settings.start)[2]);
+        el('planStartPage').value = String(settings.start);
+        el('planStartPageInfo').textContent = 'سورة ' + surahOf(settings.start)[1];
+        el('setDaily').value = String(settings.dailyNew);
+        el('setUnit').value = settings.unit;
+        el('setReview').value = settings.review;
+        el('setRevUnit').value = settings.revUnit || 'rub3';
+        el('setReveal').value = settings.reveal;
+        el('customRow').style.display = settings.dailyNew === 'custom' ? 'flex' : 'none';
+        el('setDailyN').value = String(settings.dailyNewN || 3);
+        el('gapsNewText').value = (settings.gapsNew || []).join(',');
+        el('gapsOldText').value = (settings.gapsOld || []).join(',');
+        renderCatchChips();
+        renderGapCalcs();
+        if (!settings.planStart) { settings.planStart = todayStr(); saveSettings(); }
+        renderPlanSettings();
+        el('setSalahN').value = String(salah.paceVal || 1);
+        el('setSalahUnit').value = salah.paceUnit || 'juz';
+        el('startNew').value = settings.startNew || '';
+        el('startOld').value = settings.startOld || '';
+        el('startNewInfo').textContent = startLabel(settings.startNew);
+        el('startOldInfo').textContent = startLabel(settings.startOld);
+        markSd('n', settings.startNew || '');
+        markSd('o', settings.startOld || '');
+        var gc = el('guideCard');
+        if (gc) gc.open = !memorizedPrefix();
+        el('setFontSize').value = settings.fontSize;
+        el('setFontW').value = settings.fontW;
+        applyTypography();
+    }
+
+    function overduePages() {
+        var t = todayStr();
+        var out = [];
+        if (settings.review === 'weekly') {
+            var weekAgo = addDays(t, -7);
+            Object.keys(pages).forEach(function (k) {
+                var r = pages[k];
+                if (r && (r.st || 0) >= 0 && (r.st || 0) < maxStage(r.cat || 'n') && (!r.memAt || r.memAt < weekAgo)) out.push(+k);
+            });
+            return out.sort(function (a, b) { return a - b; });
+        }
+        Object.keys(pages).forEach(function (k) {
+            var r = pages[k];
+            if (r && r.due && r.due <= t && (r.st || 0) >= 0 && (r.st || 0) < maxStage(r.cat || 'n')) out.push(+k);
+        });
+        return out.sort(function (a, b) { var da = pages[String(a)].due, db = pages[String(b)].due; return da < db ? -1 : da > db ? 1 : a - b; });
+    }
+    function catchup(days) {
+        var od = overduePages();
+        if (!od.length) return 0;
+        var t = todayStr();
+        od.forEach(function (p, i) {
+            var dayIdx = Math.floor(i * days / od.length);
+            var r = pages[String(p)];
+            if (settings.review === 'weekly') r.memAt = addDays(t, -(days - 1 - dayIdx));
+            r.due = addDays(t, dayIdx);
+        });
+        savePages();
+        return od.length;
+    }
+    function renderPlan() {
+        renderDayPlan();
+        renderRing();
+        var box = el('planNew');
+        var nn = nextNewItems();
+        if (!nn.length) {
+            box.innerHTML = '<div class="empty">ما شاء الله، أتممت كل الصفحات من بداية خطتك.</div>';
+        } else if (settings.unit === 'rub3' || settings.unit === 'hizb') {
+            var ub = unitBounds(nn[0].p);
+            box.innerHTML = '<div class="planitem newi"><div><div class="pi-name">' + ub.label + '</div><div class="pi-sub">ورد اليوم: من صفحة ' + nn[0].p + ' إلى صفحة ' + nn[nn.length - 1].p + ' (' + nn.length + ' صفحة)</div></div>' +
+                '<button class="btn btn-primary btn-small" data-open="' + nn[0].p + '">ابدأ الحفظ</button></div>' +
+                '<div class="muted">حدود الربع والحزب مقرّبة على حدود الصفحات، فقد تزيد أو تنقص آية يسيرة عن علامة المصحف.</div>';
+        } else if (settings.unit === 'surah') {
+            var first = nn[0].p;
+            var s = surahOf(first);
+            var end = KH_TOTAL;
+            for (var i = 0; i < KH_SURAHS.length; i++) { if (KH_SURAHS[i][0] === s[0] + 1) { end = KH_SURAHS[i][2] - 1; break; } }
+            var total = end - s[2] + 1;
+            var doneIn = 0;
+            for (var q = s[2]; q <= end; q++) { if (pages[String(q)] && pages[String(q)].st >= 0) doneIn++; }
+            box.innerHTML = '<div class="planitem newi"><div><div class="pi-name">سورة ' + s[1] + '</div><div class="pi-sub">صفحات ' + s[2] + ' إلى ' + end + ' • أتممت ' + doneIn + ' من ' + total + '</div></div>' +
+                '<button class="btn btn-primary btn-small" data-open="' + first + '">ابدأ الحفظ</button></div>' +
+                '<div class="muted">الورد اليومي: ' + nn.map(function (it) { return 'صفحة ' + it.p + (it.half ? (it.half === 1 ? ' (النصف الأول)' : ' (النصف الثاني)') : ''); }).join('، ') + '</div>';
+        } else {
+            box.innerHTML = nn.map(function (it) {
+                var sub = it.half ? (it.half === 1 ? 'النصف الأول من الصفحة' : 'النصف الثاني من الصفحة') : 'صفحة جديدة للحفظ';
+                return '<div class="planitem newi"><div><div class="pi-name">' + fmtPage(it.p) + '</div><div class="pi-sub">' + sub + '</div></div>' +
+                    '<button class="btn btn-primary btn-small" data-open="' + it.p + '">ابدأ الحفظ</button></div>';
+            }).join('');
+        }
+        var cbx = el('catchupBox');
+        if (cbx) {
+            var od = overduePages();
+            var ch = '<div class="card" style="border-color:#f0d9ae;background:#fdf6e3"><h2 style="color:#92400e">المراجعة المتأخرة</h2>';
+            if (!od.length) {
+                ch += '<div>لا مراجعات متأخرة الآن ✓</div>';
+            } else {
+                var lateN = od.filter(function (p) { var r = pages[String(p)]; return r.due && r.due < todayStr(); }).length;
+                var what = lateN > 0 ? (od.length + ' مراجعة متراكمة، منها ' + lateN + ' متأخرة') : (od.length + ' مراجعة مستحقة اليوم');
+                ch += '<div>عندك ' + what + '.</div>';
+                if (od.length >= 2) {
+                    ch += '<div>وزّعها على الأيام الجاية لتظل الخطة منتظمة:</div>' +
+                        '<div class="row">' +
+                        '<button class="btn btn-small" data-catchup="1">كلها اليوم</button>' +
+                        '<button class="btn btn-small" data-catchup="2">على يومين</button>' +
+                        '<button class="btn btn-small" data-catchup="3">على ٣ أيام</button>' +
+                        '<button class="btn btn-small" data-catchup="7">على أسبوع</button>' +
+                        '</div>';
+                }
+            }
+            if (settings.catchDays && settings.catchDays.length) {
+                var names = settings.catchDays.slice().sort(function (a, b) { return a - b; }).map(function (i) { return DAY_NAMES[i]; }).join('، ');
+                ch += '<div class="muted">أيام الاستدراك: ' + names + (settings.catchDays.indexOf(new Date().getDay()) >= 0 && od.length ? ' — والنهارده واحد منها، لا تؤجّل.' : '.') + '</div>';
+            } else {
+                ch += '<div class="muted">يجمع المتأخر ويوزّعه على الأيام القادمة. أيام الاستدراك بتتحدد من «الضبط».</div>';
+            }
+            cbx.innerHTML = ch + '</div>';
+        }
+        var rb = el('planRev');
+        var due = duePages();
+        var ents = revEntries();
+        var isOldP = function (p) { return pages[String(p)] && pages[String(p)].cat === 'o'; };
+        var weakP = function (p) { return pages[String(p)] && pages[String(p)].weak; };
+        var isLate = function (d) { return settings.review === 'weekly' ? !d.near : d.due < todayStr(); };
+        var tabs = '<div class="pgbar mini" style="flex:0 0 auto">' +
+            '<button type="button" data-revtab-btn="due" class="' + (revTab === 'due' ? 'on' : '') + '">المستحق (' + due.length + ')</button>' +
+            '<button type="button" data-revtab-btn="done" class="' + (revTab === 'done' ? 'on' : '') + '">تم النهارده (' + ents.length + ')</button>' +
+            '</div>';
+        var out = tabs;
+        if (revTab === 'done') {
+            if (!ents.length) {
+                out += '<div class="empty">لسه مفيش حاجة خلّصتها النهارده.</div>';
+            } else {
+                var dPages = Math.max(1, Math.ceil(ents.length / REV_PER));
+                if (revPage >= dPages) revPage = dPages - 1;
+                var dslice = ents.slice(revPage * REV_PER, revPage * REV_PER + REV_PER);
+                out += '<div class="revlist">' + dslice.map(function (e) {
+                    return '<div class="planitem" style="background:#eef8f1;border-color:#bfe6cf"><div><div class="pi-name">' + e.label + '</div>' +
+                        '<div class="pi-sub">' + arCount(e.snaps.length, 'صفحة واحدة', 'صفحتين', 'صفحات', 'صفحة') + '</div></div>' +
+                        '<button class="btn btn-small" data-revundo="' + e.id + '">↩ تراجع</button></div>';
+                }).join('') + '</div>';
+                out += revPagerHtml(revPage, dPages);
+            }
+        } else {
+            out += '<div class="row" style="flex:0 0 auto">' + revActionsHtml() + '</div>';
+            if (ents.length) {
+                var lastE = ents[0];
+                out += '<div class="planitem" style="background:#eef8f1;border-color:#bfe6cf;flex:0 0 auto"><div><div class="pi-name">آخر خطوة: ' + lastE.label + '</div>' +
+                    '<div class="pi-sub">' + arCount(lastE.snaps.length, 'صفحة واحدة', 'صفحتين', 'صفحات', 'صفحة') + ' — بالغلط؟</div></div>' +
+                    '<button class="btn btn-small" data-revundo="' + lastE.id + '">↩ تراجع</button></div>';
+            }
+            if (!due.length) {
+                var tdy = todayStr();
+                var nextD = null;
+                Object.keys(pages).forEach(function (k) {
+                    var r = pages[k];
+                    if (r && r.due && r.due > tdy && (r.st || 0) >= 0 && (r.st || 0) < maxStage(r.cat || 'n')) {
+                        if (!nextD || r.due < nextD.d) nextD = { d: r.due, p: +k };
+                    }
+                });
+                out += '<div class="empty">لا مراجعة مستحقة اليوم ✓' +
+                    (nextD ? '<br>أقرب مراجعة: ' + nextD.d + ' — صفحة ' + nextD.p + '.' : '<br>سجّل وردك الجديد من تبويب «الجديد».') + '</div>';
+            } else if (settings.revUnit === 'rub3') {
+                var groups = {};
+                var order = [];
+                due.forEach(function (d) {
+                    var b = rub3Bounds(d.p);
+                    var k = b.start;
+                    if (!groups[k]) { groups[k] = { b: b, list: [], late: false, old: true, weak: false }; order.push(k); }
+                    var g = groups[k];
+                    g.list.push(d.p);
+                    if (isLate(d)) g.late = true;
+                    if (!isOldP(d.p)) g.old = false;
+                    if (weakP(d.p)) g.weak = true;
+                });
+                order.sort(function (a, b) { return a - b; });
+                var tPages = Math.max(1, Math.ceil(order.length / REV_PER));
+                if (revPage >= tPages) revPage = tPages - 1;
+                var oslice = order.slice(revPage * REV_PER, revPage * REV_PER + REV_PER);
+                out += '<div class="revlist">' + oslice.map(function (k) {
+                    var g = groups[k];
+                    var sub = 'صفحات ' + g.b.start + '–' + g.b.end;
+                    if (g.list.length > 1) sub += ' • مستحق ' + g.list.length + ' صفحات';
+                    if (g.late) sub += ' • متأخر';
+                    if (g.old) sub += ' • قديم';
+                    var wb = g.weak ? ' <span class="badge b-r">ضعف</span>' : '';
+                    return '<div class="planitem ' + (g.old ? 'old' : 'rev') + '"><div><div class="pi-name">' + g.b.label + wb + '</div><div class="pi-sub">' + sub + '</div></div>' +
+                        '<button class="btn btn-primary btn-small" data-revd="' + g.list.join(',') + '">✓ تم</button></div>';
+                }).join('') + '</div>';
+                out += revPagerHtml(revPage, tPages);
+            } else {
+                var pPages = Math.max(1, Math.ceil(due.length / REV_PER));
+                if (revPage >= pPages) revPage = pPages - 1;
+                var pslice = due.slice(revPage * REV_PER, revPage * REV_PER + REV_PER);
+                out += '<div class="revlist">' + pslice.map(function (d) {
+                    var late = (settings.review === 'weekly')
+                        ? (d.near ? '<div class="pi-sub">مراجعة يومية</div>' : '<div class="due-late">مراجعة بعيدة</div>')
+                        : (d.due < todayStr() ? '<div class="due-late">مستحقة منذ ' + d.due + '</div>' : '<div class="pi-sub">مستحقة اليوم</div>');
+                    var weakB = weakP(d.p) ? ' <span class="badge b-r">ضعف</span>' : '';
+                    return '<div class="planitem ' + (isOldP(d.p) ? 'old' : 'rev') + '"><div><div class="pi-name">' + fmtPage(d.p) + weakB + '</div>' + late + '</div>' +
+                        '<button class="btn btn-primary btn-small" data-revd="' + d.p + '">✓ تم</button></div>';
+                }).join('') + '</div>';
+                out += revPagerHtml(revPage, pPages);
+            }
+        }
+        rb.innerHTML = out;
+    }
+
+    function revActionsHtml() {
+        return '<button class="btn btn-primary btn-small" data-revdone="1">✓ تم — خلّصت مراجعة اليوم</button>' +
+            '<button class="btn btn-small" data-revreset="1" style="border-color:#e8c88a;color:#92400e">تصفير</button>';
+    }
+    function revPagerHtml(page, pages) {
+        if (pages <= 1) return '<div class="muted" style="text-align:center;flex:0 0 auto">' + (page + 1) + ' من ' + pages + '</div>';
+        return '<div class="listpager" style="flex:0 0 auto"><button class="btn btn-small" data-revpg="-1"' + (page <= 0 ? ' disabled' : '') + '>‹</button>' +
+            '<span class="muted">' + (page + 1) + ' من ' + pages + '</span>' +
+            '<button class="btn btn-small" data-revpg="1"' + (page >= pages - 1 ? ' disabled' : '') + '>›</button></div>';
+    }
+
+    function renderMushaf() {
+        if (curPage < 1) curPage = 1;
+        if (curPage > KH_TOTAL) curPage = KH_TOTAL;
+        el('pgImg').src = khUrl(curPage);
+        el('pgInfo').textContent = fmtPage(curPage);
+        el('pgPrev').disabled = curPage <= 1;
+        el('pgNext').disabled = curPage >= KH_TOTAL;
+        var st = statusOf(curPage);
+        var badge = el('pgBadge');
+        badge.textContent = st.label;
+        badge.className = 'badge ' + st.cls;
+        el('surahSel').value = String(surahOf(curPage)[0]);
+        var hb = el('btnHalf');
+        if (hb) hb.style.display = (settings.dailyNew === 0.5 && (!pages[String(curPage)] || pages[String(curPage)].st === -0.5)) ? '' : 'none';
+        var wb = el('btnWeak');
+        if (wb) {
+            var wr = pages[String(curPage)];
+            wb.textContent = (wr && wr.weak) ? '⭐ موضع ضعف' : '☆ علّم كموضع ضعف';
+            wb.className = (wr && wr.weak) ? 'btn btn-primary' : 'btn btn-soft';
+        }
+        if (curPage < KH_TOTAL) { var pre = new Image(); pre.src = khUrl(curPage + 1); }
+    }
+
+    function buildTestQueue(fromPage) {
+        if (fromPage) { testQueue = [fromPage]; testIdx = 0; testFrom = 'single'; return; }
+        var due = duePages().map(function (d) { return d.p; });
+        var fresh = Object.keys(pages).map(Number).filter(function (p) { return (pages[String(p)].st || 0) === 0; });
+        testQueue = due.concat(fresh.filter(function (p) { return due.indexOf(p) < 0; })).sort(function (a, b) { return a - b; });
+        testIdx = 0;
+        testFrom = 'queue';
+    }
+
+    function renderTest() {
+        if (!testQueue.length) buildTestQueue();
+        if (!testQueue.length) {
+            el('testInfo').textContent = 'لا صفحات للاختبار الآن. احفظ صفحة جديدة أولًا من تبويب المصحف.';
+            el('testBox').style.display = 'none';
+            el('gradeRow').style.display = 'none';
+            el('markRow').style.display = 'none';
+            el('testCount').textContent = '';
+            return;
+        }
+        el('testBox').style.display = '';
+        var p = testQueue[testIdx];
+        el('testImg').src = khUrl(p);
+        el('testInfo').textContent = fmtPage(p) + ' • الحالة: ' + statusOf(p).label;
+        el('testCount').textContent = 'صفحة ' + (testIdx + 1) + ' من ' + testQueue.length;
+        var cv = el('testCover');
+        cv.style.display = 'flex';
+        cv.style.top = '0';
+        cv.classList.remove('hint');
+        el('btnStep').style.display = settings.reveal === 'gradual' ? '' : 'none';
+        el('btnHint').style.display = settings.reveal === 'whole' ? '' : 'none';
+        el('btnReveal').textContent = settings.reveal === 'gradual' ? 'اكشف كاملة' : 'اكشف الصفحة';
+        if (settings.reveal === 'hint') cv.classList.add('hint');
+        testStep = 0;
+        el('gradeRow').style.display = 'none';
+        el('markRow').style.display = 'none';
+        el('btnTestPrev').disabled = testIdx <= 0;
+        el('btnTestNext').disabled = testIdx >= testQueue.length - 1;
+    }
+
+    function render() {
+        ['home', 'mushaf', 'test', 'progress'].forEach(function (v) {
+            el('view-' + v).classList.toggle('on', v === view);
+        });
+        document.querySelectorAll('.navbar button').forEach(function (b) {
+            b.classList.toggle('on', b.getAttribute('data-view') === view);
+        });
+        renderSummary();
+        renderGoal();
+        renderSalah();
+        applySeg();
+        if (view === 'home') renderPlan();
+        if (view === 'mushaf') renderMushaf();
+        if (view === 'test') renderTest();
+        if (view === 'progress') renderDl();
+    }
+
+    var dlCount = parseInt(localStorage.getItem(DL_KEY) || '0', 10) || 0;
+    var dlRunning = false;
+    function renderDl() {
+        el('dlBar').style.width = Math.floor(dlCount * 100 / KH_TOTAL) + '%';
+        el('dlStatus').textContent = dlCount >= KH_TOTAL ? 'كل الصفحات محفوظة على جهازك، تقرأ بلا إنترنت.' : dlCount > 0 ? 'تم تنزيل ' + dlCount + ' من ' + KH_TOTAL + ' صفحة' : 'لم تُنزَّل الصفحات بعد. نزّلها مرة واحدة لتعمل بلا إنترنت.';
+        el('btnDownload').disabled = dlRunning || dlCount >= KH_TOTAL;
+    }
+    function downloadAll() {
+        if (dlRunning) return;
+        dlRunning = true;
+        renderDl();
+        var i = dlCount;
+        function step() {
+            if (i >= KH_TOTAL) { dlRunning = false; dlCount = KH_TOTAL; localStorage.setItem(DL_KEY, String(dlCount)); renderDl(); return; }
+            var url = khUrl(i + 1);
+            fetch(url).then(function (resp) {
+                if (!resp.ok) throw new Error('net');
+                return caches.open(PAGE_CACHE).then(function (c) { return c.put(url, resp); });
+            }).then(function () {
+                i++;
+                dlCount = i;
+                localStorage.setItem(DL_KEY, String(dlCount));
+                el('dlBar').style.width = Math.floor(dlCount * 100 / KH_TOTAL) + '%';
+                el('dlStatus').textContent = 'تم تنزيل ' + dlCount + ' من ' + KH_TOTAL + ' صفحة';
+                setTimeout(step, 60);
+            }).catch(function () {
+                dlRunning = false;
+                el('dlStatus').textContent = 'توقف التنزيل عند صفحة ' + i + '. تحقق من الإنترنت واضغط الزر مرة أخرى، سيكمل من حيث توقف.';
+                el('btnDownload').disabled = false;
+            });
+        }
+        step();
+    }
+
+    document.querySelectorAll('.navbar button').forEach(function (b) {
+        b.addEventListener('click', function () { view = b.getAttribute('data-view'); render(); });
+    });
+    document.body.addEventListener('click', function (ev) {
+        var t = ev.target.closest('[data-open],[data-test]');
+        if (!t) return;
+        if (t.getAttribute('data-open')) { curPage = +t.getAttribute('data-open'); view = 'mushaf'; render(); }
+        else if (t.getAttribute('data-test')) { buildTestQueue(+t.getAttribute('data-test')); view = 'test'; render(); }
+    });
+
+    el('surahSel').innerHTML = KH_SURAHS.map(function (s) { return '<option value="' + s[0] + '">' + s[0] + '. سورة ' + s[1] + '</option>'; }).join('');
+    el('surahSel').addEventListener('change', function () {
+        var n = +el('surahSel').value;
+        for (var i = 0; i < KH_SURAHS.length; i++) if (KH_SURAHS[i][0] === n) { curPage = KH_SURAHS[i][2]; break; }
+        renderMushaf();
+    });
+    el('pgPrev').addEventListener('click', function () { curPage--; renderMushaf(); });
+    el('pgNext').addEventListener('click', function () { curPage++; renderMushaf(); });
+    el('btnSetStart').addEventListener('click', function () { settings.start = curPage; saveSettings(); renderSummary(); el('btnSetStart').textContent = 'تم'; setTimeout(function () { el('btnSetStart').textContent = 'اجعلها بداية الخطة'; }, 1500); });
+    el('btnMemorized').addEventListener('click', function () { markMemorized(curPage); render(); });
+    el('btnMastered').addEventListener('click', function () { markMastered(curPage); render(); });
+    el('btnResetPage').addEventListener('click', function () { resetPage(curPage); render(); });
+    el('btnTestThis').addEventListener('click', function () { buildTestQueue(curPage); view = 'test'; render(); });
+
+    function showGrade() {
+        var p = testQueue[testIdx];
+        if (pages[String(p)]) el('gradeRow').style.display = 'flex';
+        else el('markRow').style.display = 'flex';
+    }
+    el('btnHint').addEventListener('click', function () { el('testCover').classList.toggle('hint'); });
+    el('btnStep').addEventListener('click', function () {
+        testStep++;
+        if (testStep >= TEST_STEPS.length - 1) {
+            el('testCover').style.display = 'none';
+            showGrade();
+        } else {
+            el('testCover').style.top = TEST_STEPS[testStep] + '%';
+        }
+    });
+    el('btnReveal').addEventListener('click', function () {
+        el('testCover').style.display = 'none';
+        showGrade();
+    });
+    el('btnPass').addEventListener('click', function () {
+        grade(testQueue[testIdx], true);
+        if (testIdx < testQueue.length - 1) { testIdx++; }
+        render();
+    });
+    el('btnFail').addEventListener('click', function () {
+        grade(testQueue[testIdx], false);
+        if (testIdx < testQueue.length - 1) { testIdx++; }
+        render();
+    });
+    el('btnMarkMem').addEventListener('click', function () {
+        markMemorized(testQueue[testIdx]);
+        render();
+    });
+    el('btnTestPrev').addEventListener('click', function () { if (testIdx > 0) { testIdx--; renderTest(); } });
+    el('btnTestNext').addEventListener('click', function () { if (testIdx < testQueue.length - 1) { testIdx++; renderTest(); } });
+
+    el('setDaily').addEventListener('change', function () {
+        var v = el('setDaily').value;
+        settings.dailyNew = v === 'custom' ? 'custom' : +v;
+        el('customRow').style.display = v === 'custom' ? 'flex' : 'none';
+        saveSettings(); render();
+    });
+    el('setDailyN').addEventListener('change', function () {
+        var n = parseInt(el('setDailyN').value, 10);
+        if (!n || n < 1) n = 1; if (n > 20) n = 20;
+        settings.dailyNewN = n;
+        saveSettings(); render();
+    });
+    document.addEventListener('click', function (ev) {
+        var t = ev.target;
+        if (!t || !t.getAttribute) return;
+        if (t.getAttribute('data-pg')) {
+            var pgBar = t.closest('.pgbar');
+            var pgView = pgBar ? pgBar.getAttribute('data-view') : 'home';
+            ui[pgView] = t.getAttribute('data-pg');
+            revPage = 0;
+            applySeg();
+            if (pgView === 'progress') renderSummary();
+            if (pgView === 'home') renderPlan();
+            return;
+        }
+        if (t.getAttribute('data-revpg')) {
+            revPage += parseInt(t.getAttribute('data-revpg'), 10) || 0;
+            if (revPage < 0) revPage = 0;
+            render();
+            return;
+        }
+        if (t.getAttribute('data-revtab-btn')) {
+            revTab = t.getAttribute('data-revtab-btn');
+            revPage = 0;
+            render();
+            return;
+        }
+        if (t.getAttribute('data-planpg')) {
+            planPg += parseInt(t.getAttribute('data-planpg'), 10) || 0;
+            if (planPg < 0) planPg = 0;
+            renderPlanSettings();
+            return;
+        }
+        if (t.getAttribute('data-starts')) {
+            var sbx = el('revStartsBox');
+            if (sbx) sbx.style.display = sbx.style.display === 'none' ? '' : 'none';
+            return;
+        }
+        if (t.getAttribute('data-goaljuz')) {
+            var jn = parseInt(el('goalJuz').value, 10) || 0;
+            var jp = parseInt(el('goalJuzPage').value, 10) || 0;
+            if (jn < 0) jn = 0; if (jn > 30) jn = 30;
+            var endP = juzEndPage(jn);
+            if (jp >= 1 && jp <= KH_TOTAL && jp > endP) endP = jp;
+            if (!endP) { alert('اكتب عدد الأجزاء التي ختمتها، أو صفحة وصلت إليها'); return; }
+            var added = recordRange(1, endP, 'o');
+            var pref = memorizedPrefix();
+            var msg = 'تم تسجيل ' + (pref === juzEndPage(juzOf(pref)) ? (juzOf(pref) + ' جزءًا (' + pref + ' صفحة)') : ('حتى صفحة ' + pref + ' — الجزء ' + juzOf(pref))) + ' ✓';
+            if (added) msg += ' أُضيفت ' + added + ' صفحة جديدة للمراجعة، ويمكنك توزيعها من كارت «المراجعة المتأخرة».';
+            if (pref > endP) msg += ' ملحوظة: لديك صفحات مسجلة بعد هذا الحد ولم تُمسَح.';
+            alert(msg);
+            render();
+            return;
+        }
+        if (t.getAttribute('data-goaldate-reset')) {
+            settings.goalDate = '';
+            saveSettings(); render();
+            return;
+        }
+        if (t.getAttribute('data-salahlog')) {
+            var sn = parseInt(el('salahN').value, 10) || 1;
+            if (sn < 1) sn = 1; if (sn > 100) sn = 100;
+            logSalah(sn);
+            return;
+        }
+        if (t.getAttribute('data-salahundo')) {
+            if (!salah.lastLog) { alert('لا يوجد تسجيل حديث للتراجع عنه.'); return; }
+            salah.pos = salah.lastLog.prevPos;
+            salah.weekDone = salah.lastLog.prevWeekDone;
+            salah.rounds = salah.lastLog.prevRounds;
+            salah.lastLog = null;
+            saveSalah();
+            alert('تم التراجع عن آخر تسجيل ✓');
+            render();
+            return;
+        }
+        if (t.getAttribute('data-salahreset')) {
+            if (!confirm('تصفير ختمة الصلاة بالمحفوظ؟ هترجع لأول محفوظك وعدّاد الأسبوع يتصفّر. ختماتك المكتملة (' + (salah.rounds || 0) + ') هتفضل محفوظة.')) return;
+            salah.pos = 1;
+            salah.weekDone = 0;
+            salah.lastLog = null;
+            saveSalah();
+            render();
+            return;
+        }
+        var cu = t.getAttribute('data-catchup');
+        if (cu) {
+            catchup(parseInt(cu, 10));
+            render();
+            return;
+        }
+        if (t.getAttribute('data-revdone')) {
+            var allDue = duePages();
+            if (!allDue.length) return;
+            if (!confirm('تأكيد: خلّصت كل مراجعات النهارده (' + allDue.length + ' صفحة)؟')) return;
+            revPush('bulk', 'كل مراجعات النهارده', allDue.map(function (d) { return d.p; }));
+            allDue.forEach(function (d) { grade(d.p, true); });
+            render();
+            return;
+        }
+        if (t.getAttribute('data-revreset')) {
+            var dueR = duePages();
+            if (!dueR.length) return;
+            if (!confirm('تصفير مراجعات النهارده؟ هترجع ' + dueR.length + ' صفحة لأول مرحلة مراجعة وتفضل مستحقة النهارده.')) return;
+            revPush('reset', 'تصفير مراجعات النهارده', dueR.map(function (d) { return d.p; }));
+            dueR.forEach(function (d) { var r = pages[String(d.p)]; if (r) { r.st = 0; r.due = todayStr(); } });
+            savePages();
+            render();
+            return;
+        }
+        if (t.hasAttribute('data-revundo')) {
+            var ruId = t.getAttribute('data-revundo');
+            var ruE = revEntries().filter(function (x) { return x.id === ruId; })[0];
+            if (!ruE) return;
+            if (!confirm('تلغي «' + ruE.label + '» وترجّع ' + arCount(ruE.snaps.length, 'صفحة واحدة', 'صفحتين', 'صفحات', 'صفحة') + ' زي ما كانت؟')) return;
+            revUndo(ruId);
+            render();
+            return;
+        }
+        if (t.hasAttribute('data-ring')) {
+            settings.ringUnit = t.getAttribute('data-ring');
+            saveSettings();
+            renderRing();
+            return;
+        }
+        if (t.hasAttribute('data-plandone')) {
+            var pdOn = t.getAttribute('data-plandone') === '1';
+            if (!pdOn && !confirm('تلغي «تم» بتاع ورد النهارده؟')) return;
+            settings.planDone = settings.planDone || {};
+            if (pdOn) settings.planDone[todayStr()] = true;
+            else delete settings.planDone[todayStr()];
+            saveSettings();
+            render();
+            return;
+        }
+        var rd = t.getAttribute('data-revd');
+        if (rd) {
+            var rdList = rd.split(',').map(function (x) { return parseInt(x, 10); }).filter(function (p) { return p >= 1 && p <= KH_TOTAL; });
+            if (!rdList.length) return;
+            var rdLabel = (settings.revUnit === 'rub3') ? rub3Bounds(rdList[0]).label : fmtPage(rdList[0]);
+            revPush('item', rdLabel, rdList);
+            rdList.forEach(function (p) { grade(p, true); });
+            render();
+            return;
+        }
+        var key = t.getAttribute('data-gap-key');
+        if (!key) return;
+        var v = parseInt(t.getAttribute('data-gap-val'), 10);
+        var arr = settings[key] || [];
+        var i = arr.indexOf(v);
+        if (i >= 0) {
+            if (arr.length <= 1) return;
+            arr.splice(i, 1);
+        } else {
+            arr.push(v);
+            arr.sort(function (a, b) { return a - b; });
+        }
+        saveSettings(); render();
+    });
+    function bindGapText(inputId, btnId, key) {
+        el(btnId).addEventListener('click', function () {
+            var raw = el(inputId).value || '';
+            var arr = raw.split(/[,،\s]+/).map(function (s) { return parseInt(s, 10); }).filter(function (n) { return n >= 1 && n <= 999; });
+            arr = arr.filter(function (n, i) { return arr.indexOf(n) === i; }).sort(function (a, b) { return a - b; });
+            if (!arr.length) { alert('اكتب فترات صحيحة مفصولة بفواصل، مثل: 1,3,7,14'); return; }
+            settings[key] = arr;
+            saveSettings(); render();
+            el(btnId).textContent = 'تم ✓';
+            setTimeout(function () { el(btnId).textContent = 'حفظ'; }, 1500);
+        });
+    }
+    bindGapText('gapsNewText', 'gapsNewSave', 'gapsNew');
+    bindGapText('gapsOldText', 'gapsOldSave', 'gapsOld');
+    ['planOldJ1', 'planOldJ2', 'planNewJ1', 'planNewJ2', 'planOldDays', 'planNewDays'].forEach(function (pid) {
+        var pe = el(pid);
+        if (!pe) return;
+        pe.addEventListener('change', function () {
+            var pv = parseInt(pe.value, 10);
+            if (!(pv >= 0)) { render(); return; }
+            settings[pid] = pv;
+            saveSettings(); render();
+        });
+    });
+    if (el('btnPlanAuto')) el('btnPlanAuto').addEventListener('click', function () {
+        var span = memJuzSpan();
+        if (!span) { alert('لسه مفيش محفوظ مسجَّل. سجّل محفوظك الأول من تبويب «الهدف».'); return; }
+        var tot = span.j2 - span.j1 + 1;
+        var dNew = tot >= 3 ? 2 : 1;
+        settings.planOldJ1 = span.j1;
+        settings.planOldJ2 = span.j2 - dNew;
+        settings.planNewJ1 = span.j2 - dNew + 1;
+        settings.planNewJ2 = span.j2;
+        settings.planOldDays = Math.max(1, settings.planOldJ2 - settings.planOldJ1 + 1);
+        settings.planNewDays = Math.max(1, (settings.planNewJ2 - settings.planNewJ1 + 1) * 2);
+        settings.planStart = todayStr();
+        saveSettings(); render();
+    });
+    if (el('btnPlanRestart')) el('btnPlanRestart').addEventListener('click', function () {
+        if (!confirm('تبدأ دورة الورد من النهارده تاني؟')) return;
+        settings.planStart = todayStr();
+        saveSettings(); render();
+    });
+    function rngInfoUpdate() {
+        var a = parseInt(el('rngFrom').value, 10), b = parseInt(el('rngTo').value, 10);
+        el('rngInfo').textContent = (a >= 1 && b <= KH_TOTAL && a <= b && b >= 1 && a <= 604)
+            ? 'من ' + surahOf(a)[1] + ' (صفحة ' + a + ') إلى ' + surahOf(b)[1] + ' (صفحة ' + b + ') • ' + (b - a + 1) + ' صفحة'
+            : '';
+    }
+    el('rngFrom').addEventListener('input', rngInfoUpdate);
+    el('rngTo').addEventListener('input', rngInfoUpdate);
+    el('btnRange').addEventListener('click', function () {
+        var a = parseInt(el('rngFrom').value, 10), b = parseInt(el('rngTo').value, 10);
+        if (!(a >= 1 && b <= KH_TOTAL && a <= b && b >= 1)) { alert('اكتب نطاقًا صحيحًا بين صفحة 1 و 604.'); return; }
+        var cat = document.querySelector('input[name=rngCat]:checked').value;
+        var n = recordRange(a, b, cat);
+        el('rngInfo').textContent = n > 0 ? 'تم تسجيل ' + n + ' صفحة (' + (cat === 'o' ? 'قديم' : 'حديث') + ').' : 'كل صفحات هذا النطاق مسجلة من قبل.';
+        render();
+    });
+    el('btnDelRange').addEventListener('click', function () {
+        var a = parseInt(el('delFrom').value, 10), b = parseInt(el('delTo').value, 10);
+        if (!(a >= 1 && b <= KH_TOTAL && a <= b && b >= 1)) { alert('اكتب نطاقًا صحيحًا بين صفحة 1 و 604.'); return; }
+        var cnt = 0;
+        for (var p = a; p <= b; p++) if (pages[String(p)]) cnt++;
+        if (!cnt) { el('delInfo').textContent = 'لا يوجد محفوظ مسجَّل في هذا النطاق.'; return; }
+        if (!confirm('حذف ' + cnt + ' صفحة من محفوظك (من صفحة ' + a + ' إلى ' + b + ')؟ بيتمسحوا من المحفوظ والمراجعة ولا رجوع بعد الحذف.')) return;
+        for (var p2 = a; p2 <= b; p2++) delete pages[String(p2)];
+        savePages();
+        el('delInfo').textContent = 'تم حذف ' + cnt + ' صفحة ✓';
+        render();
+    });
+    el('btnResetAll').addEventListener('click', function () {
+        if (!confirm('تصفير كل التقدّم؟ هيتمسح كل المحفوظ المسجَّل وختمة الصلاة بالمحفوظ. إعداداتك هتفضل. متأكد؟')) return;
+        if (!confirm('تأكيد أخير: لا يمكن التراجع بعد التصفير. اضغط موافق للمتابعة.')) return;
+        pages = {};
+        savePages();
+        salah.pos = 1; salah.weekDone = 0; salah.weekStart = ''; salah.rounds = 0; salah.lastLog = null;
+        saveSalah();
+        alert('تم التصفير ✓ رجعنا للبداية.');
+        render();
+    });
+    el('planStart').addEventListener('change', function () {
+        settings.start = parseInt(el('planStart').value, 10) || 1;
+        saveSettings(); render();
+    });
+    el('planStartPage').addEventListener('change', function () {
+        var n = parseInt(el('planStartPage').value, 10);
+        if (!n || n < 1) n = 1; if (n > 604) n = 604;
+        settings.start = n;
+        saveSettings(); render();
+    });
+    el('setUnit').addEventListener('change', function () { settings.unit = el('setUnit').value; saveSettings(); render(); });
+    el('setRevUnit').addEventListener('change', function () { settings.revUnit = el('setRevUnit').value; saveSettings(); render(); });
+    el('btnResetReview').addEventListener('click', function () {
+        var n = 0;
+        Object.keys(pages).forEach(function (k) { if (pages[k] && pages[k].st !== undefined) n++; });
+        if (!n) { alert('مفيش محفوظ مسجَّل أصلًا.'); return; }
+        if (!confirm('تصفير كل المراجعات؟ هترجع ' + n + ' صفحة لأول مرحلة مراجعة وتبدأ من بكره. المحفوظ نفسه هيفضل مسجَّل زي ما هو.')) return;
+        var tm = addDays(todayStr(), 1);
+        Object.keys(pages).forEach(function (k) { var r = pages[k]; if (r && r.st !== undefined) { r.st = 0; r.due = tm; } });
+        savePages();
+        alert('تم تصفير المراجعات ✓ هتبدأ من بكره بإذن الله.');
+        render();
+    });
+    el('setSalahN').addEventListener('change', function () { var n = parseInt(el('setSalahN').value, 10); if (!n || n < 1) n = 1; if (n > 100) n = 100; salah.paceVal = n; saveSalah(); render(); });
+    el('setSalahUnit').addEventListener('change', function () { salah.paceUnit = el('setSalahUnit').value; saveSalah(); render(); });
+    el('startNew').addEventListener('change', function () { settings.startNew = el('startNew').value || ''; saveSettings(); render(); });
+    el('startOld').addEventListener('change', function () { settings.startOld = el('startOld').value || ''; saveSettings(); render(); });
+    document.querySelectorAll('.sd-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+            var key = b.getAttribute('data-sd') === 'o' ? 'startOld' : 'startNew';
+            var off = parseInt(b.getAttribute('data-off'), 10);
+            settings[key] = off === -1 ? '' : addDays(todayStr(), off || 0);
+            saveSettings(); render();
+        });
+    });
+    document.addEventListener('change', function (ev) {
+        var t = ev.target;
+        if (t && t.id === 'goalDate') {
+            settings.goalDate = t.value || '2027-02-08';
+            saveSettings(); render();
+        }
+        if (t && t.id === 'goalType') { settings.goalType = t.value; saveSettings(); render(); }
+        if (t && t.id === 'goalN') { var gn = parseInt(t.value, 10) || 1; if (gn < 1) gn = 1; if (gn > 604) gn = 604; settings.goalN = gn; saveSettings(); render(); }
+        if (t && t.id === 'goalDl') { settings.goalDeadline = t.value; saveSettings(); render(); }
+    });
+    el('btnWeak').addEventListener('click', function () {
+        var k = String(curPage);
+        var r = pages[k];
+        if (!r) { alert('سجّل الصفحة كمحفوظة أولًا (زر «حفظتُها»)، ثم علّمها كموضع ضعف.'); return; }
+        r.weak = !r.weak;
+        savePages(); renderMushaf();
+    });
+    el('setReview').addEventListener('change', function () { settings.review = el('setReview').value; saveSettings(); render(); });
+    el('setReveal').addEventListener('change', function () { settings.reveal = el('setReveal').value; saveSettings(); render(); });
+    el('setFontSize').addEventListener('change', function () { settings.fontSize = el('setFontSize').value; saveSettings(); applyTypography(); });
+    el('setFontW').addEventListener('change', function () { settings.fontW = el('setFontW').value; saveSettings(); applyTypography(); });
+    el('btnHalf').addEventListener('click', function () { markHalf(curPage); render(); });
+    el('btnDownload').addEventListener('click', downloadAll);
+
+    el('btnExport').addEventListener('click', function () {
+        var data = JSON.stringify({ app: 'rihlati', v: 1, exportedAt: new Date().toISOString(), pages: pages, settings: settings, salah: salah }, null, 2);
+        var blob = new Blob([data], { type: 'application/json' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'rihlati-backup-' + todayStr() + '.json';
+        a.click();
+    });
+    el('importFile').addEventListener('change', function () {
+        var f = el('importFile').files[0];
+        if (!f) return;
+        var rd = new FileReader();
+        rd.onload = function () {
+            try {
+                var d = JSON.parse(rd.result);
+                if (d && (d.app === 'rihlati' || d.app === 'mo3tani') && d.pages) {
+                    pages = d.pages;
+                    if (d.settings) { for (var k in d.settings) settings[k] = d.settings[k]; }
+                    if (d.salah) { for (var k2 in d.salah) salah[k2] = d.salah[k2]; }
+                    savePages(); saveSettings(); saveSalah();
+                    render();
+                    alert('تم استيراد النسخة الاحتياطية بنجاح.');
+                } else alert('الملف غير صالح.');
+            } catch (e) { alert('تعذر قراءة الملف.'); }
+        };
+        rd.readAsText(f);
+    });
+
+    try {
+        el('hijri').textContent = new Intl.DateTimeFormat('ar-EG-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
+    } catch (e) { el('hijri').textContent = todayStr(); }
+
+    applyTypography();
+    render();
+    el('appVer').textContent = 'الإصدار ' + APP_VERSION;
+    el('btnUpdate').addEventListener('click', function () {
+        if (!('serviceWorker' in navigator)) { alert('افتح التطبيق من كروم لتحديثه'); return; }
+        navigator.serviceWorker.getRegistration().then(function (r) {
+            if (r) r.update();
+            setTimeout(function () { alert('إن وُجد تحديث سيُفتح تلقائيًا خلال ثوانٍ، وإلا فأنت على أحدث إصدار (' + APP_VERSION + ').'); }, 1500);
+        });
+    });
+    if ('serviceWorker' in navigator) {
+        var hadController = !!navigator.serviceWorker.controller;
+        var refreshing = false;
+        navigator.serviceWorker.addEventListener('controllerchange', function () {
+            if (!hadController || refreshing) return;
+            refreshing = true;
+            location.reload();
+        });
+        navigator.serviceWorker.register('sw.js').then(function (r) { if (r) r.update(); });
+    }
+})();
+</script>
+</body>
+</html>
