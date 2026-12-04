@@ -515,7 +515,9 @@ h2.c-salah { color: #6d28d9; }
         var juzN = Math.round(cnt / 20);
         var perDay = rub3 * g.length / cyc;
         var juzTxt = juzN >= 1 ? ' (' + arCount(juzN, 'جزء واحد', 'جزأين', 'أجزاء', 'جزءًا') + ')' : '';
-        return name + ': ' + cnt + ' صفحة' + juzTxt + ' ≈ ' + fmtHalf(rub3) + ' ربع. بفتراتك دي بتتقسّم على دورة ' + cyc + ' يوم فيها ' + arCount(g.length, 'مراجعة واحدة', 'مراجتين', 'مراجعات', 'مراجعة') + ' — يعني ورد مراجعة حوالي ' + fmtHalf(perDay) + ' ربع كل يوم.';
+        var cntTxt = arCount(cnt, 'صفحة واحدة', 'صفحتين', 'صفحات', 'صفحة');
+        var perDayTxt = (perDay > 0 && perDay < 0.5) ? 'أقل من نص ربع' : ('حوالي ' + fmtHalf(perDay) + ' ربع');
+        return name + ': ' + cntTxt + juzTxt + ' ≈ ' + fmtHalf(rub3) + ' ربع. بفتراتك دي بتتقسّم على دورة ' + cyc + ' يوم فيها ' + arCount(g.length, 'مراجعة واحدة', 'مراجتين', 'مراجعات', 'مراجعة') + ' — يعني ورد مراجعة ' + perDayTxt + ' كل يوم.';
     }
     function renderGapCalcs() {
         var en = el('gapsNewCalc'); if (en) en.textContent = gapCalcText('n');
