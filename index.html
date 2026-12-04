@@ -1092,7 +1092,7 @@ h2.c-salah { color: #6d28d9; }
             }
             if (settings.catchDays && settings.catchDays.length) {
                 var names = settings.catchDays.slice().sort(function (a, b) { return a - b; }).map(function (i) { return DAY_NAMES[i]; }).join('، ');
-                ch += '<div class="muted">أيام الاستدراك: ' + names + (settings.catchDays.indexOf(new Date().getDay()) >= 0 && od.length ? ' — والنهارده واحد منها، لا تؤجّل.' : '.') + '</div>';
+                ch += '<div class="muted">أيام الاستدراك: ' + names + '.</div>';
             } else {
                 ch += '<div class="muted">أيام الاستدراك من «إعدادات المراجعة».</div>';
             }
