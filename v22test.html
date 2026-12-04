@@ -748,12 +748,20 @@ body { display: flex; flex-direction: column; }
         if (!memJuzSpan()) { box.innerHTML = '<div class="muted">أول ما تسجّل محفوظك، هيظهر هنا ترتيب الدورة يوم بيوم.</div>'; return; }
         var c = planCycle();
         var anchor = planAnchor();
-        var per = 6;
+        var per = 4;
         var pages = Math.max(1, Math.ceil(c.cyc / per));
         if (planPg >= pages) planPg = pages - 1;
         var start = planPg * per;
         var rows = Math.min(per, c.cyc - start);
-        var out = '<div class="muted" style="font-weight:700;margin-top:4px">خطة الدورة (' + planDayTxt(c.cyc) + ') — ' + (planPg + 1) + ' / ' + pages + '</div>';
+        var pager = '';
+        if (pages > 1) {
+            pager = '<span style="display:flex;gap:4px;align-items:center">' +
+                '<button class="btn btn-small" data-planpg="-1"' + (planPg <= 0 ? ' disabled' : '') + '>‹</button>' +
+                '<span class="muted">' + (planPg + 1) + ' / ' + pages + '</span>' +
+                '<button class="btn btn-small" data-planpg="1"' + (planPg >= pages - 1 ? ' disabled' : '') + '>›</button></span>';
+        }
+        var out = '<div class="row between" style="align-items:center;margin-top:2px">' +
+            '<span class="muted" style="font-weight:700">خطة الدورة (' + planDayTxt(c.cyc) + ')</span>' + pager + '</div>';
         for (var i = start; i < start + rows; i++) {
             var dstr = addDays(anchor, i);
             var oP = c.oc.length ? c.oc[i % c.oc.length] : [];
@@ -762,15 +770,10 @@ body { display: flex; flex-direction: column; }
             var bits = [];
             if (oP.length) bits.push('قديم: ' + planRangeShort(oP));
             if (nP.length) bits.push('جديد: ' + planRangeShort(nP));
-            out += '<div class="planitem ' + (isToday ? 'newi' : '') + '" style="flex-direction:column;align-items:stretch;gap:0;padding:5px 8px;flex:0 0 auto">' +
+            out += '<div class="planitem ' + (isToday ? 'newi' : '') + '" style="flex-direction:column;align-items:stretch;gap:0;padding:4px 8px;flex:0 0 auto">' +
                 '<div class="pi-name">يوم ' + (i + 1) + (isToday ? ' (النهارده)' : '') + ' · ' + dstr.slice(8) + '/' + dstr.slice(5, 7) + '</div>' +
                 '<div class="pi-sub">' + (bits.length ? bits.join(' · ') : '—') + '</div>' +
                 '</div>';
-        }
-        if (pages > 1) {
-            out += '<div class="listpager" style="flex:0 0 auto"><button class="btn btn-small" data-planpg="-1"' + (planPg <= 0 ? ' disabled' : '') + '>‹</button>' +
-                '<span class="muted">' + (planPg + 1) + ' / ' + pages + '</span>' +
-                '<button class="btn btn-small" data-planpg="1"' + (planPg >= pages - 1 ? ' disabled' : '') + '>›</button></div>';
         }
         box.innerHTML = out;
     }
@@ -2047,4 +2050,4 @@ body { display: flex; flex-direction: column; }
 })();
 </script>
 </body>
-                </html>
+            </html>
