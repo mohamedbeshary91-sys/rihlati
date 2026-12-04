@@ -38,7 +38,7 @@ body {
 .chip { padding: 6px 13px; border-radius: 999px; border: 1px solid #c9c19c; background: #f3eeda; color: #33301f; font-size: 0.88rem; font-family: inherit; cursor: pointer; }
 .chip.on { background: #0e7a44; color: #fff; border-color: #0e7a44; font-weight: 700; }
 .row.between { justify-content: space-between; }
-.statgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; }
+.statgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; text-align: center; }
 .stat { background: #f3eeda; border: 1px solid #e3dcc4; border-radius: 12px; padding: 8px 4px; }
 .stat b { display: block; font-size: 1.29rem; color: #4b5527; }
 .stat span { font-size: 0.71rem; color: #7a7355; }
@@ -111,9 +111,9 @@ body { display: flex; flex-direction: column; }
 .pgbar { flex: 0 0 auto; display: flex; gap: 4px; }
 .pgbar button { flex: 1; padding: 7px 2px; font-size: 0.78rem; font-weight: 800; border-radius: 10px; border: 1.5px solid #ddd3bd; background: #fffdf8; color: #6b6252; font-family: inherit; cursor: pointer; }
 .pgbar button.on { background: #17255c; border-color: #17255c; color: #fff; }
-.page { flex: 1 1 auto; min-height: 0; display: none; flex-direction: column; gap: 7px; overflow: hidden; }
+.page { flex: 1 1 auto; min-height: 0; display: none; flex-direction: column; gap: 5px; overflow: hidden; }
 .page.on { display: flex; }
-.card { flex: 0 0 auto; padding: 10px 12px; gap: 6px; }
+.card { flex: 0 0 auto; padding: 8px 10px; gap: 5px; }
 .card h2 { font-size: 1rem; }
 .card.fill { flex: 1 1 auto; min-height: 0; overflow: hidden; }
 .mushafbox.fit { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; }
@@ -130,6 +130,31 @@ body { display: flex; flex-direction: column; }
 .btn { padding: 8px 12px; font-size: 0.88rem; }
 .btn-small { padding: 5px 9px; font-size: 0.78rem; }
 .muted { font-size: 0.76rem; }
+
+/* ===== v23: ألوان وهوية لكل قسم ===== */
+.pgbar button.on.k-green { background: #0e7a44; border-color: #0e7a44; }
+.pgbar button.on.k-teal  { background: #0f766e; border-color: #0f766e; }
+.pgbar button.on.k-amber { background: #b45309; border-color: #b45309; }
+.pgbar button.on.k-violet{ background: #6d28d9; border-color: #6d28d9; }
+.pgbar button.on.k-slate { background: #334155; border-color: #334155; }
+.card.k-green  { background: #eef8f1; border-color: #bfe6cf; }
+.card.k-blue   { background: #f1f7fd; border-color: #cfe3f7; }
+.card.k-teal   { background: #edfaf7; border-color: #b7ddd0; }
+.card.k-amber  { background: #fdf6e7; border-color: #f0d9ae; }
+.card.k-violet { background: #f8f4fe; border-color: #ddd0f5; }
+.card.k-slate  { background: #f5f7f9; border-color: #d7dde4; }
+.card.k-green h2  { color: #0a5c33; }
+.card.k-blue h2   { color: #17255c; }
+.card.k-teal h2   { color: #0f766e; }
+.card.k-amber h2  { color: #92400e; }
+.card.k-violet h2 { color: #6d28d9; }
+.card.k-slate h2  { color: #334155; }
+.navbar button.on { color: #0e7a44; }
+.sg { margin: 6px 0 2px; padding: 6px 10px; border-radius: 10px; font-weight: 800; font-size: 0.86rem; color: #fff; }
+.sg-teal { background: linear-gradient(90deg,#14b8a6,#0f766e); }
+.sg-green { background: linear-gradient(90deg,#22b573,#0a5c33); }
+.sg-amber { background: linear-gradient(90deg,#f59e0b,#b45309); }
+.sg-violet { background: linear-gradient(90deg,#8b5cf6,#6d28d9); }
 </style>
 </head>
 <body>
@@ -137,14 +162,13 @@ body { display: flex; flex-direction: column; }
 
         <section id="view-home" class="view">
         <div class="pgbar" data-view="home">
-            <button type="button" data-pg="new">الجديد</button>
-            <button type="button" data-pg="word">الورد</button>
-            <button type="button" data-pg="rev">المراجعة</button>
-            <button type="button" data-pg="sum">الملخص</button>
+            <button type="button" data-pg="today" class="k-green">اليوم</button>
+            <button type="button" data-pg="goal" class="k-teal">الهدف</button>
+            <button type="button" data-pg="rev" class="k-amber">المراجعة</button>
         </div>
 
-        <div class="page" data-page="new">
-            <div class="card">
+        <div class="page on" data-page="today">
+            <div class="card k-green">
                 <h2 class="c-new">حفظ اليوم الجديد</h2>
                 <div class="row between">
                     <span class="muted">بداية الحفظ: سورة</span>
@@ -156,8 +180,37 @@ body { display: flex; flex-direction: column; }
                 </div>
                 <div id="planNew"></div>
             </div>
-            <div class="card" id="goalCard" style="border-color:#bfe6cf;background:#eef8f1"></div>
-            <div class="card">
+            <div class="card k-blue">
+                <h2>ورد المراجعة النهارده (قديم + جديد)</h2>
+                <div id="dayPlanBox"></div>
+            </div>
+            <div class="card k-violet" id="salahCard"></div>
+        </div>
+
+        <div class="page" data-page="goal">
+            <div class="card k-teal">
+                <div class="row between"><h2>قد إيه حفظت من القرآن</h2><span class="muted" id="hijri"></span></div>
+                <div id="ringBox"></div>
+                <div class="statgrid">
+                    <div class="stat tile-m"><b id="stM" class="c-m">0</b><span>متقن</span></div>
+                    <div class="stat tile-r"><b id="stR" class="c-r">0</b><span>أُراجع</span></div>
+                    <div class="stat tile-h"><b id="stH" class="c-h">0</b><span>أحفظ</span></div>
+                    <div class="stat"><b id="stLeft">604</b><span>الباقي</span></div>
+                </div>
+                <div class="bar"><i id="stBar" style="width:0%"></i></div>
+                <div class="muted" id="stLine"></div>
+
+            </div>
+            <div class="card k-amber" id="goalCard"></div>
+        </div>
+
+        <div class="page" data-page="rev">
+            <div id="catchupBox"></div>
+            <div class="card fill k-amber">
+                <h2 class="c-rev">مراجعة اليوم</h2>
+                <div id="planRev"></div>
+            </div>
+            <div class="card k-slate">
                 <details>
                     <summary>تسجيل محفوظ سابق (بالصفحات)</summary>
                     <div class="muted">سجّل نطاق صفحات وحدد نوعه — المسجَّل من قبل لن يتغيّر.</div>
@@ -175,7 +228,7 @@ body { display: flex; flex-direction: column; }
                     <button class="btn btn-primary" id="btnRange">سجّل النطاق</button>
                 </details>
             </div>
-            <div class="card">
+            <div class="card k-slate">
                 <details>
                     <summary>حذف تسجيل محفوظ</summary>
                     <div class="muted">لو سجّلت نطاقًا بالغلط: اكتب حدوده واحذفه. لا رجوع بعد الحذف.</div>
@@ -189,41 +242,6 @@ body { display: flex; flex-direction: column; }
                     <button class="btn" id="btnDelRange" style="border-color:#e8c88a;color:#92400e">احذف النطاق</button>
                 </details>
             </div>
-        </div>
-
-        <div class="page" data-page="word">
-            <div class="card" style="border-color:#cfe3f7;background:#f3f8fd">
-                <h2 style="color:#17255c">قد إيه حفظت من القرآن</h2>
-                <div id="ringBox"></div>
-            </div>
-            <div class="card" style="border-color:#cfe3f7;background:#f3f8fd">
-                <h2 style="color:#1e3a8a">ورد المراجعة النهارده (قديم + جديد)</h2>
-                <div id="dayPlanBox"></div>
-            </div>
-        </div>
-
-        <div class="page" data-page="rev">
-            <div id="catchupBox"></div>
-            <div class="card fill">
-                <h2 class="c-rev">مراجعة اليوم</h2>
-                <div id="planRev"></div>
-            </div>
-        </div>
-
-        <div class="page" data-page="sum">
-            <div class="card">
-                <h2>ملخّص الحفظ</h2>
-                <div class="statgrid">
-                    <div class="stat tile-m"><b id="stM" class="c-m">0</b><span>متقن</span></div>
-                    <div class="stat tile-r"><b id="stR" class="c-r">0</b><span>أُراجع</span></div>
-                    <div class="stat tile-h"><b id="stH" class="c-h">0</b><span>أحفظ</span></div>
-                    <div class="stat"><b id="stLeft">604</b><span>الباقي</span></div>
-                </div>
-                <div class="bar"><i id="stBar" style="width:0%"></i></div>
-                <div class="muted" id="stLine"></div>
-                <div class="muted" id="hijri" style="text-align:center"></div>
-            </div>
-            <div class="card" id="salahCard" style="border-color:#ddd0f5;background:#f9f5fe"></div>
         </div>
     </section>
 
@@ -292,15 +310,14 @@ body { display: flex; flex-direction: column; }
 
         <section id="view-progress" class="view">
         <div class="pgbar" data-view="progress">
-            <button type="button" data-pg="gen">عام</button>
-            <button type="button" data-pg="hifz">الحفظ</button>
-            <button type="button" data-pg="rev">المراجعة</button>
-            <button type="button" data-pg="split">التقسيم</button>
-            <button type="button" data-pg="back">نسخ</button>
+            <button type="button" data-pg="gen" class="k-slate">عام</button>
+            <button type="button" data-pg="rev" class="k-amber">المراجعة</button>
+            <button type="button" data-pg="split" class="k-teal">التقسيم</button>
         </div>
 
-        <div class="page" data-page="gen">
-            <div class="card">
+        <div class="page on" data-page="gen">
+
+            <div class="card k-slate">
                 <div class="row between">
                     <span>إصدار التطبيق</span>
                     <span class="muted" id="appVer"></span>
@@ -340,10 +357,8 @@ body { display: flex; flex-direction: column; }
                     </ol>
                 </details>
             </div>
-        </div>
 
-        <div class="page" data-page="hifz">
-            <div class="card">
+            <div class="card k-green">
                 <div class="row between">
                     <span>بداية الخطة</span>
                     <span class="muted" id="setStartInfo"></span>
@@ -390,7 +405,8 @@ body { display: flex; flex-direction: column; }
         </div>
 
         <div class="page" data-page="rev">
-            <div class="card">
+
+            <div class="card k-amber">
                 <div class="row between">
                     <span>نظام المراجعة</span>
                     <select id="setReview">
@@ -453,10 +469,26 @@ body { display: flex; flex-direction: column; }
                     <div class="muted" id="startOldInfo"></div>
                 </div>
             </div>
+
+            <div class="card k-slate" style="border-color:#bfe0dd;background:#eff7f6">
+                <h2 style="color:#0f766e">القراءة بلا إنترنت</h2>
+                <div class="muted" id="dlStatus"></div>
+                <div class="bar"><i id="dlBar" style="width:0%"></i></div>
+                <button class="btn btn-soft" id="btnDownload">تنزيل كل صفحات المصحف</button>
+            </div>
+            <div class="card" style="border-color:#f3d9a4;background:#fdf8ee">
+                <h2 style="color:#92400e">النسخ الاحتياطي</h2>
+                <div class="row">
+                    <button class="btn btn-soft" id="btnExport">تصدير نسخة احتياطية</button>
+                    <label class="btn btn-soft" for="importFile">استيراد نسخة</label>
+                    <input type="file" id="importFile" accept="application/json" style="display:none">
+                </div>
+                <div class="muted">بياناتك محفوظة على جهازك فقط. صدّر نسخة كل فترة.</div>
+            </div>
         </div>
 
         <div class="page" data-page="split">
-            <div class="card fill">
+            <div class="card fill k-teal">
                 <div class="row between">
                     <span>القديم: من الجزء</span>
                     <span><input type="number" id="planOldJ1" min="1" max="30" style="width:58px"> إلى <input type="number" id="planOldJ2" min="1" max="30" style="width:58px"></span>
@@ -484,24 +516,6 @@ body { display: flex; flex-direction: column; }
                 <div id="planPreview"></div>
             </div>
         </div>
-
-        <div class="page" data-page="back">
-            <div class="card" style="border-color:#bfe0dd;background:#eff7f6">
-                <h2 style="color:#0f766e">القراءة بلا إنترنت</h2>
-                <div class="muted" id="dlStatus"></div>
-                <div class="bar"><i id="dlBar" style="width:0%"></i></div>
-                <button class="btn btn-soft" id="btnDownload">تنزيل كل صفحات المصحف</button>
-            </div>
-            <div class="card" style="border-color:#f3d9a4;background:#fdf8ee">
-                <h2 style="color:#92400e">النسخ الاحتياطي</h2>
-                <div class="row">
-                    <button class="btn btn-soft" id="btnExport">تصدير نسخة احتياطية</button>
-                    <label class="btn btn-soft" for="importFile">استيراد نسخة</label>
-                    <input type="file" id="importFile" accept="application/json" style="display:none">
-                </div>
-                <div class="muted">بياناتك محفوظة على جهازك فقط. صدّر نسخة كل فترة.</div>
-            </div>
-        </div>
     </section>
 </div>
 
@@ -515,7 +529,7 @@ body { display: flex; flex-direction: column; }
 (function () {
     'use strict';
     var KH_TOTAL = 604;
-    var APP_VERSION = '22';
+    var APP_VERSION = '23';
     var PAGE_CACHE = 'mo3tani-pages-v1';
     var KH_IMG = 'https://cdn.jsdelivr.net/gh/tarekeldeeb/madina_images@w1024/w1024_page';
     var KH_SURAHS = [[1, "الفاتحة", 1], [2, "البقرة", 2], [3, "آل عمران", 50], [4, "النساء", 77], [5, "المائدة", 106], [6, "الأنعام", 128], [7, "الأعراف", 151], [8, "الأنفال", 177], [9, "التوبة", 187], [10, "يونس", 208], [11, "هود", 221], [12, "يوسف", 235], [13, "الرعد", 249], [14, "ابراهيم", 255], [15, "الحجر", 262], [16, "النحل", 267], [17, "الإسراء", 282], [18, "الكهف", 293], [19, "مريم", 305], [20, "طه", 312], [21, "الأنبياء", 322], [22, "الحج", 332], [23, "المؤمنون", 342], [24, "النور", 350], [25, "الفرقان", 359], [26, "الشعراء", 367], [27, "النمل", 377], [28, "القصص", 385], [29, "العنكبوت", 396], [30, "الروم", 404], [31, "لقمان", 411], [32, "السجدة", 415], [33, "الأحزاب", 418], [34, "سبإ", 428], [35, "فاطر", 434], [36, "يس", 440], [37, "الصافات", 446], [38, "ص", 453], [39, "الزمر", 458], [40, "غافر", 467], [41, "فصلت", 477], [42, "الشورى", 483], [43, "الزخرف", 489], [44, "الدخان", 496], [45, "الجاثية", 499], [46, "الأحقاف", 502], [47, "محمد", 507], [48, "الفتح", 511], [49, "الحجرات", 515], [50, "ق", 518], [51, "الذاريات", 520], [52, "الطور", 523], [53, "النجم", 526], [54, "القمر", 528], [55, "الرحمن", 531], [56, "الواقعة", 534], [57, "الحديد", 537], [58, "المجادلة", 542], [59, "الحشر", 545], [60, "الممتحنة", 549], [61, "الصف", 551], [62, "الجمعة", 553], [63, "المنافقون", 554], [64, "التغابن", 556], [65, "الطلاق", 558], [66, "التحريم", 560], [67, "الملك", 562], [68, "القلم", 564], [69, "الحاقة", 566], [70, "المعارج", 568], [71, "نوح", 570], [72, "الجن", 572], [73, "المزمل", 574], [74, "المدثر", 575], [75, "القيامة", 577], [76, "الانسان", 578], [77, "المرسلات", 580], [78, "النبإ", 582], [79, "النازعات", 583], [80, "عبس", 585], [81, "التكوير", 586], [82, "الإنفطار", 587], [83, "المطففين", 587], [84, "الإنشقاق", 589], [85, "البروج", 590], [86, "الطارق", 591], [87, "الأعلى", 591], [88, "الغاشية", 592], [89, "الفجر", 593], [90, "البلد", 594], [91, "الشمس", 595], [92, "الليل", 595], [93, "الضحى", 596], [94, "الشرح", 596], [95, "التين", 597], [96, "العلق", 597], [97, "القدر", 598], [98, "البينة", 598], [99, "الزلزلة", 599], [100, "العاديات", 599], [101, "القارعة", 600], [102, "التكاثر", 600], [103, "العصر", 601], [104, "الهمزة", 601], [105, "الفيل", 601], [106, "قريش", 602], [107, "الماعون", 602], [108, "الكوثر", 602], [109, "الكافرون", 603], [110, "النصر", 603], [111, "المسد", 603], [112, "الإخلاص", 604], [113, "الفلق", 604], [114, "الناس", 604]];
@@ -614,7 +628,7 @@ body { display: flex; flex-direction: column; }
         var juzTxt = juzN >= 1 ? ' (' + arCount(juzN, 'جزء واحد', 'جزأين', 'أجزاء', 'جزءًا') + ')' : '';
         var cntTxt = arCount(cnt, 'صفحة واحدة', 'صفحتين', 'صفحات', 'صفحة');
         var perDayTxt = (perDay > 0 && perDay < 0.5) ? 'أقل من نص ربع' : ('حوالي ' + fmtHalf(perDay) + ' ربع');
-        return name + ': ' + cntTxt + juzTxt + ' ≈ ' + fmtHalf(rub3) + ' ربع. بفتراتك دي بتتقسّم على دورة ' + cyc + ' يوم فيها ' + arCount(g.length, 'مراجعة واحدة', 'مراجتين', 'مراجعات', 'مراجعة') + ' — يعني ورد مراجعة ' + perDayTxt + ' كل يوم.';
+        return name + ': ' + cntTxt + juzTxt + ' ≈ ' + fmtHalf(rub3) + ' ربع. دورة ' + cyc + ' يوم، فيها ' + arCount(g.length, 'مراجعة واحدة', 'مراجتين', 'مراجعات', 'مراجعة') + ' — يعني ' + perDayTxt + ' كل يوم.';
     }
     function renderGapCalcs() {
         var en = el('gapsNewCalc'); if (en) en.textContent = gapCalcText('n');
@@ -725,20 +739,19 @@ body { display: flex; flex-direction: column; }
         }
         var perOld = c.oldPages.length / c.od;
         if (el('planCalcOld')) {
-            el('planCalcOld').textContent = 'القديم: ' + planJuzTxt(oldJ) + ' (' + c.oldPages.length + ' صفحة) ÷ ' + planDayTxt(c.od) + ' = ' +
-                arCount(Math.max(1, Math.round(perOld)), 'صفحة واحدة', 'صفحتين', 'صفحات', 'صفحة') + ' كل يوم' +
-                (perOld / 20 >= 0.95 ? ' (≈ ' + fmtHalf(perOld / 20) + ' جزء)' : '') + '.';
+            el('planCalcOld').textContent = 'القديم: ' + planJuzTxt(oldJ) + ' ÷ ' + planDayTxt(c.od) + ' = ' +
+                arCount(Math.max(1, Math.round(perOld)), 'صفحة واحدة', 'صفحتين', 'صفحات', 'صفحة') + ' يوميًا.';
         }
         var perNew = c.newPages.length / c.nd;
         if (el('planCalcNew')) {
             el('planCalcNew').textContent = c.hasNew
-                ? ('الجديد: ' + planJuzTxt(newJ) + ' (' + c.newPages.length + ' صفحة) ÷ ' + planDayTxt(c.nd) + ' = ' +
-                    arCount(Math.max(1, Math.round(perNew)), 'صفحة واحدة', 'صفحتين', 'صفحات', 'صفحة') + ' كل يوم، وبيتلف ' +
+                ? ('الجديد: ' + planJuzTxt(newJ) + ' ÷ ' + planDayTxt(c.nd) + ' = ' +
+                    arCount(Math.max(1, Math.round(perNew)), 'صفحة واحدة', 'صفحتين', 'صفحات', 'صفحة') + ' يوميًا، وبيلف ' +
                     arCount(Math.max(1, Math.round(c.cyc / c.nd)), 'مرة واحدة', 'مرتين', 'مرات', 'مرة') + ' في الدورة.')
                 : 'الجديد: مفيش نطاق متحدد — القديم لوحده.';
         }
         if (el('planCycleInfo')) {
-            el('planCycleInfo').textContent = 'الدورة الكاملة ' + planDayTxt(c.cyc) + '، وبعدها تبدأ من الأول: القديم بيتقسم على ' + planDayTxt(c.od) + '، والجديد بيلف كل ' + planDayTxt(c.nd) + '.';
+            el('planCycleInfo').textContent = 'الدورة ' + planDayTxt(c.cyc) + ': القديم كل ' + planDayTxt(c.od) + '، والجديد يلف كل ' + planDayTxt(c.nd) + '.';
         }
         renderPlanPreview();
     }
@@ -857,7 +870,7 @@ body { display: flex; flex-direction: column; }
         var pct = totMem * 100 / KH_TOTAL;
         var pctTxt = pct >= 10 ? String(Math.round(pct)) : (pct > 0 ? String(Math.round(pct * 10) / 10) : '0');
         var juzTxt = fmtHalf(totMem / 20.1);
-        var svg = '<svg viewBox="0 0 100 100" width="176" height="176" role="img" aria-label="نسبة المحفوظ من القرآن">' +
+        var svg = '<svg viewBox="0 0 100 100" width="146" height="146" role="img" aria-label="نسبة المحفوظ من القرآن">' +
             '<circle cx="50" cy="50" r="' + r + '" fill="none" stroke="#ece5d0" stroke-width="' + sw + '"/>' +
             (part ? '<path d="' + part + '" fill="none" stroke="#e0a92e" stroke-width="' + sw + '"/>' : '') +
             (full ? '<path d="' + full + '" fill="none" stroke="#0e7a44" stroke-width="' + sw + '"/>' : '') +
@@ -871,9 +884,7 @@ body { display: flex; flex-direction: column; }
             [['juz', 'أجزاء'], ['hizb', 'أحزاب'], ['page', 'صفحات']].map(function (x) {
                 return '<button class="chip' + (u === x[0] ? ' on' : '') + '" data-ring="' + x[0] + '">' + x[1] + '</button>';
             }).join('') + '</div>';
-        var legend = '<div class="muted" style="text-align:center">' +
-            '<span style="color:#0f766e">●</span> متقن · <span style="color:#0e7a44">●</span> محفوظ · ' +
-            '<span style="color:#e0a92e">●</span> جزء منه · <span style="color:#c9c19c">●</span> لسه</div>';
+        var legend = '';
         box.innerHTML = '<div style="display:flex;justify-content:center">' + svg + '</div>' + legend + chips +
             '<div class="muted" style="text-align:center">' + arCount(totMem, 'صفحة واحدة', 'صفحتين', 'صفحات', 'صفحة') + ' من ' + KH_TOTAL +
             ' — والمتقن ' + arCount(totMas, 'صفحة واحدة', 'صفحتين', 'صفحات', 'صفحة') + '.</div>';
@@ -1160,30 +1171,28 @@ body { display: flex; flex-direction: column; }
             }
         }
         var prefTxt = pref ? ('حتى صفحة ' + pref + ' — الجزء ' + juzOf(pref) + (pref === juzEndPage(juzOf(pref)) ? ' مكتملاً' : '')) : 'لا شيء بعد';
-        html += '<div style="background:#d9efe7;border-radius:10px;padding:8px 10px">مسجَّل الآن: <b>' + prefTxt + '</b></div>';
-        html += '<div class="row" style="margin-top:4px"><span>ختمتُ حتى الآن</span>' +
-            '<input type="number" id="goalJuz" min="0" max="30" placeholder="0" value="' + (pref ? juzOf(pref) : 0) + '" style="width:64px"><span>جزءًا كاملاً</span>' +
+        html += '<div class="muted" style="background:#e9f6ee;border-radius:8px;padding:3px 8px">مسجَّل: <b>' + prefTxt + '</b></div>';
+        html += '<div class="row" style="margin-top:2px"><span>ختمتُ</span>' +
+            '<input type="number" id="goalJuz" min="0" max="30" placeholder="0" value="' + (pref ? juzOf(pref) : 0) + '" style="width:58px"><span>جزءًا</span>' +
+            '<span class="muted">أو صفحة</span><input type="number" id="goalJuzPage" min="1" max="604" placeholder="—" style="width:66px">' +
             '<button class="btn btn-primary btn-small" data-goaljuz="1">سجّل</button></div>' +
-            '<div class="row"><span class="muted">أو حتى صفحة</span>' +
-            '<input type="number" id="goalJuzPage" min="1" max="604" placeholder="اختياري" style="width:86px"></div>' +
-            '<div class="muted">تُسجَّل كمحفوظ قديم وتبدأ مراجعتها. لنطاق غير متصل: «تسجيل محفوظ سابق» بالأسفل.</div>';
+            '';
         var gt = settings.goalType || 'full';
         var gdl = settings.goalDeadline || (settings.goalDate ? 'date' : 'ramadan');
-        html += '<div style="border-top:1px dashed #c9c19c;margin-top:2px"></div>' +
-            '<div class="row"><span>هدفي:</span><select id="goalType">' +
+        html += '<div class="row" style="border-top:1px dashed #c9c19c;padding-top:4px"><span>هدفي:</span><select id="goalType">' +
             '<option value="full"' + (gt === 'full' ? ' selected' : '') + '>ختمة كاملة</option>' +
             '<option value="juz"' + (gt === 'juz' ? ' selected' : '') + '>عدد أجزاء</option>' +
             '<option value="pages"' + (gt === 'pages' ? ' selected' : '') + '>عدد صفحات</option></select>' +
-            '<input type="number" id="goalN" min="1" max="604" value="' + (parseInt(settings.goalN, 10) || 5) + '" style="width:70px;' + (gt === 'full' ? 'display:none' : '') + '"></div>' +
-            '<div class="row"><span>الموعد:</span><select id="goalDl">' +
+            '<input type="number" id="goalN" min="1" max="604" value="' + (parseInt(settings.goalN, 10) || 5) + '" style="width:62px;' + (gt === 'full' ? 'display:none' : '') + '">' +
+            '<span>الموعد:</span><select id="goalDl">' +
             '<option value="none"' + (gdl === 'none' ? ' selected' : '') + '>بدون موعد — على راحتي</option>' +
             '<option value="ramadan"' + (gdl === 'ramadan' ? ' selected' : '') + '>أول رمضان 1448</option>' +
             '<option value="date"' + (gdl === 'date' ? ' selected' : '') + '>تاريخ أحدده</option></select>' +
-            '<input type="date" id="goalDate" value="' + (settings.goalDate || RAMADAN_1448) + '" style="' + (gdl === 'date' ? '' : 'display:none') + '"></div>' +
-            '<div class="muted" style="font-size:12px">عدد الأجزاء أو الصفحات يُحسب من بداية المصحف. أول رمضان 1448 تقديريًا (أم القرى)، والرسمي بالرؤية.</div>';
+            '<input type="date" id="goalDate" value="' + (settings.goalDate || RAMADAN_1448) + '" style="' + (gdl === 'date' ? '' : 'display:none') + '">' +
+            '<div class="muted" style="font-size:11px">يُحسب من بداية المصحف. أول رمضان 1448 تقديري (أم القرى)، والرسمي بالرؤية.</div>';
         box.innerHTML = html;
     }
-    var ui = { home: 'new', progress: 'gen' };
+    var ui = { home: 'today', progress: 'gen' };
     var revPage = 0, revTab = 'due', REV_PER = 4, planPg = 0;
     function applySeg() {
         ['home', 'progress'].forEach(function (v) {
@@ -1239,7 +1248,6 @@ body { display: flex; flex-direction: column; }
         if (!box) return;
         var end = memorizedPrefix();
         var html = '<h2 class="c-salah">قرآنك محفوظك — الصلاة بالمحفوظ</h2>';
-        html += '<div class="muted">ختمة منفصلة لمحفوظك: تقرأه في صلاتك بالترتيب من أوله، تخلصه وترجع له تاني.</div>';
         if (!end) {
             html += '<div style="background:#f1ebfc;border-radius:10px;padding:8px 10px">لا محفوظ مسجَّل بعد — سجّل ما حفظته من كارت الهدف بالأعلى («ختمتُ حتى الآن»)، وهتلاقي ختمتك هنا جاهزة.</div>';
         } else {
@@ -2050,4 +2058,4 @@ body { display: flex; flex-direction: column; }
 })();
 </script>
 </body>
-    </html>
+           </html>
