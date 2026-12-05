@@ -295,6 +295,7 @@ h2.c-salah { color: #6d28d9; }
                     <span class="revval"><input type="date" id="startNew"><button class="btn btn-small sd-btn" data-sd="n" data-off="-1">امسح</button></span>
                 </div>
                 <div class="revline" id="startNewInfo"></div>
+                <div class="revline" id="newRegBox"></div>
             </div>
 
             <div class="revcard rev-days">
@@ -671,8 +672,8 @@ function rangePageBounds(cat) {
         return String(wv);
     }
     function renderRegBox(cat) {
-        var box = el('oldRegBox');
-        if (!box || cat !== 'o') return;
+        var box = el(cat === 'o' ? 'oldRegBox' : 'newRegBox');
+        if (!box) return;
         var q = rangeRegCount(cat);
         if (q.n >= q.total) { box.innerHTML = ''; return; }
         box.innerHTML = '<button class="btn btn-small revreg" type="button" data-reg="' + cat + '">سجّل الأجزاء ' + q.from + '–' + q.to + ' (' + q.total + ' صفحة) كمحفوظ</button>';
@@ -681,6 +682,7 @@ function rangePageBounds(cat) {
         var en = el('gapsNewCalc'); if (en) en.textContent = gapCalcText('n');
         var eo = el('gapsOldCalc'); if (eo) eo.textContent = gapCalcText('o');
         renderRegBox('o');
+        renderRegBox('n');
     }
     function todayStr(d) {
         var dt = d || new Date();
@@ -1586,6 +1588,18 @@ function rangePageBounds(cat) {
             var r = pages[k];
             if (r && (r.st || 0) >= 0 && !r.due) { r.due = todayStr(); fixed++; }
         });
+        var t0 = todayStr();
+        ['o', 'n'].forEach(function (cat) {
+            var D = cat === 'o' ? (settings.cycOld || 0) : (settings.cycNew || 0);
+            if (!D) D = sumGaps(gapsFor(cat)) || 0;
+            if (!D) return;
+            var list = cycleList(cat).filter(function (pp) { var rr = pages[String(pp)]; return rr && (rr.st || 0) === 0; });
+            if (!list.length) return;
+            var start = (cat === 'o' ? settings.startOld : settings.startNew) || t0;
+            if (start < t0) start = t0;
+            list.forEach(function (pp, i) { pages[String(pp)].due = addDays(start, Math.floor(i * D / list.length)); });
+            fixed += list.length;
+        });
         if (fixed) savePages();
         applyTypography();
         render();
@@ -1930,7 +1944,19 @@ function rangePageBounds(cat) {
         if (!(a >= 1 && b <= KH_TOTAL && a <= b && b >= 1)) { alert('اكتب نطاقًا صحيحًا بين صفحة 1 و 604.'); return; }
         var cat = document.querySelector('input[name=rngCat]:checked').value;
         var n = recordRange(a, b, cat);
-        el('rngInfo').textContent = n > 0 ? 'تم تسجيل ' + n + ' صفحة (' + (cat === 'o' ? 'قديم' : 'حديث') + ').' : 'كل صفحات هذا النطاق مسجلة من قبل.';
+        var j1 = juzOf(a), j2 = juzOf(b);
+        if (cat === 'n') {
+            settings.juzNewFrom = Math.min(settings.juzNewFrom || j1, j1);
+            settings.juzNewTo = Math.max(settings.juzNewTo || j2, j2);
+            if (!settings.cycNew) settings.cycNew = sumGaps(settings.gapsNew) || 60;
+        } else {
+            settings.juzOldFrom = Math.min(settings.juzOldFrom || j1, j1);
+            settings.juzOldTo = Math.max(settings.juzOldTo || j2, j2);
+            if (!settings.cycOld) settings.cycOld = sumGaps(settings.gapsOld) || 120;
+        }
+        saveSettings();
+        spreadCycle(cat);
+        el('rngInfo').textContent = n > 0 ? 'تم تسجيل ' + n + ' صفحة (' + (cat === 'o' ? 'قديم' : 'حديث') + ') وجدولتها للمراجعة ✓' : 'كل صفحات هذا النطاق مسجلة من قبل.';
         render();
     });
     el('btnDelRange').addEventListener('click', function () {
