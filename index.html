@@ -236,6 +236,7 @@ h2.c-salah { color: #6d28d9; }
             <h2 style="color:#17255c">قرآنك محفوظك — نسبة المحفوظ</h2>
             <div id="ringBox"></div>
         </div>
+        <div class="card" data-seg="today" id="achCard"></div>
         <div class="card" data-seg="today">
             <h2 class="c-rev">مراجعة اليوم</h2>
             <div class="muted" id="todayRevLine">…</div>
@@ -443,6 +444,19 @@ h2.c-salah { color: #6d28d9; }
                     <option value="bold">عريض</option>
                 </select>
             </div>
+            <div class="sg sg-green">الأسبوع 📅</div>
+            <div class="row between">
+                <span>بداية الأسبوع</span>
+                <select id="setWeekStart">
+                    <option value="6">السبت</option>
+                    <option value="0">الأحد</option>
+                    <option value="1">الاثنين</option>
+                    <option value="2">الثلاثاء</option>
+                    <option value="3">الأربعاء</option>
+                    <option value="4">الخميس</option>
+                    <option value="5">الجمعة</option>
+                </select>
+            </div>
             <div class="sg sg-violet">الاختبار ✍️</div>
             <div class="row between">
                 <span>أسلوب الكشف في الاختبار</span>
@@ -506,7 +520,7 @@ h2.c-salah { color: #6d28d9; }
 (function () {
     'use strict';
     var KH_TOTAL = 604;
-    var APP_VERSION = '20.26';
+    var APP_VERSION = '20.27';
     var PAGE_CACHE = 'mo3tani-pages-v1';
     var KH_IMG = 'https://cdn.jsdelivr.net/gh/tarekeldeeb/madina_images@w1024/w1024_page';
     var KH_SURAHS = [[1, "الفاتحة", 1], [2, "البقرة", 2], [3, "آل عمران", 50], [4, "النساء", 77], [5, "المائدة", 106], [6, "الأنعام", 128], [7, "الأعراف", 151], [8, "الأنفال", 177], [9, "التوبة", 187], [10, "يونس", 208], [11, "هود", 221], [12, "يوسف", 235], [13, "الرعد", 249], [14, "ابراهيم", 255], [15, "الحجر", 262], [16, "النحل", 267], [17, "الإسراء", 282], [18, "الكهف", 293], [19, "مريم", 305], [20, "طه", 312], [21, "الأنبياء", 322], [22, "الحج", 332], [23, "المؤمنون", 342], [24, "النور", 350], [25, "الفرقان", 359], [26, "الشعراء", 367], [27, "النمل", 377], [28, "القصص", 385], [29, "العنكبوت", 396], [30, "الروم", 404], [31, "لقمان", 411], [32, "السجدة", 415], [33, "الأحزاب", 418], [34, "سبإ", 428], [35, "فاطر", 434], [36, "يس", 440], [37, "الصافات", 446], [38, "ص", 453], [39, "الزمر", 458], [40, "غافر", 467], [41, "فصلت", 477], [42, "الشورى", 483], [43, "الزخرف", 489], [44, "الدخان", 496], [45, "الجاثية", 499], [46, "الأحقاف", 502], [47, "محمد", 507], [48, "الفتح", 511], [49, "الحجرات", 515], [50, "ق", 518], [51, "الذاريات", 520], [52, "الطور", 523], [53, "النجم", 526], [54, "القمر", 528], [55, "الرحمن", 531], [56, "الواقعة", 534], [57, "الحديد", 537], [58, "المجادلة", 542], [59, "الحشر", 545], [60, "الممتحنة", 549], [61, "الصف", 551], [62, "الجمعة", 553], [63, "المنافقون", 554], [64, "التغابن", 556], [65, "الطلاق", 558], [66, "التحريم", 560], [67, "الملك", 562], [68, "القلم", 564], [69, "الحاقة", 566], [70, "المعارج", 568], [71, "نوح", 570], [72, "الجن", 572], [73, "المزمل", 574], [74, "المدثر", 575], [75, "القيامة", 577], [76, "الانسان", 578], [77, "المرسلات", 580], [78, "النبإ", 582], [79, "النازعات", 583], [80, "عبس", 585], [81, "التكوير", 586], [82, "الإنفطار", 587], [83, "المطففين", 587], [84, "الإنشقاق", 589], [85, "البروج", 590], [86, "الطارق", 591], [87, "الأعلى", 591], [88, "الغاشية", 592], [89, "الفجر", 593], [90, "البلد", 594], [91, "الشمس", 595], [92, "الليل", 595], [93, "الضحى", 596], [94, "الشرح", 596], [95, "التين", 597], [96, "العلق", 597], [97, "القدر", 598], [98, "البينة", 598], [99, "الزلزلة", 599], [100, "العاديات", 599], [101, "القارعة", 600], [102, "التكاثر", 600], [103, "العصر", 601], [104, "الهمزة", 601], [105, "الفيل", 601], [106, "قريش", 602], [107, "الماعون", 602], [108, "الكوثر", 602], [109, "الكافرون", 603], [110, "النصر", 603], [111, "المسد", 603], [112, "الإخلاص", 604], [113, "الفلق", 604], [114, "الناس", 604]];
@@ -787,7 +801,7 @@ function rangePageBounds(cat) {
     }
 
     var pages = {};
-    var settings = { start: 1, dailyNew: 1, unit: 'page', review: 'spaced', revUnit: 'juz', revUnitOld: 'juz', revUnitNew: 'hizb', reveal: 'gradual', gapsNew: [1, 3, 7, 14, 30, 60], gapsOld: [7, 30, 90], fontSize: 'm', fontW: 'reg', ringUnit: 'juz', catchDay: '', catchDays: [], catchSkip: '', catchYes: '', catchEvery: 0, catchAnchor: '', startNew: '', startOld: '', goalGridUnit: 'juz', cycNew: 0, cycOld: 0, juzNewFrom: 0, juzNewTo: 0, juzOldFrom: 0, juzOldTo: 0 };
+    var settings = { start: 1, dailyNew: 1, unit: 'page', review: 'spaced', revUnit: 'juz', revUnitOld: 'juz', revUnitNew: 'hizb', reveal: 'gradual', gapsNew: [1, 3, 7, 14, 30, 60], gapsOld: [7, 30, 90], fontSize: 'm', fontW: 'reg', ringUnit: 'juz', catchDay: '', catchDays: [], catchSkip: '', catchYes: '', catchEvery: 0, catchAnchor: '', startNew: '', startOld: '', goalGridUnit: 'juz', weekStartDay: 6, cycNew: 0, cycOld: 0, juzNewFrom: 0, juzNewTo: 0, juzOldFrom: 0, juzOldTo: 0 };
     var FONT_SIZES = { s: '15px', m: '17px', l: '20px', xl: '23px' };
     function syncNavPad() {
         var nav = document.querySelector('.navbar');
@@ -870,6 +884,8 @@ function rangePageBounds(cat) {
             r.st = Math.floor(r.st || 0) + 1;
             if (r.st >= gaps.length) { r.st = gaps.length; r.due = null; }
             else r.due = settings.review === 'weekly' ? addDays(t, 1) : addDays(t, gaps[r.st]);
+            statBump('rev', t);
+            if (r.st >= gaps.length) noteHizbDone(p, t);
         } else {
             r.st = 0;
             r.due = addDays(t, 1);
@@ -1051,7 +1067,9 @@ function rangePageBounds(cat) {
     }
     function weekStartStr(t) {
         var d = new Date(t + 'T12:00:00');
-        var back = (d.getDay() + 1) % 7;
+        var ws = parseInt(settings.weekStartDay, 10);
+        if (isNaN(ws)) ws = 6;
+        var back = (d.getDay() - ws + 7) % 7;
         d.setDate(d.getDate() - back);
         return todayStr(d);
     }
@@ -1111,6 +1129,37 @@ function rangePageBounds(cat) {
         html += '<div class="muted">خلصت ' + doneN + ' من ' + mx + ' جزء في الختمة الحالية</div>';
         html += '<div class="muted">ختمات مكتملة: <b>' + (salah.rounds || 0) + '</b></div>';
         html += '<div class="row"><button class="btn btn-small" data-salahreset="1" style="border-color:#d9c7f5;color:#6d28d9">تصفير الختمة</button></div>';
+        box.innerHTML = html;
+    }
+    function renderAch() {
+        var box = el('achCard');
+        if (!box) return;
+        var ws = weekStartStr(todayStr());
+        function weekSum(kind) {
+            var o = stats[kind] || {}, n = 0, days = {};
+            Object.keys(o).forEach(function (d) { if (d >= ws) { n += o[d]; days[d] = 1; } });
+            return { n: n, days: Object.keys(days).length };
+        }
+        var rev = weekSum('rev');
+        var sl = weekSum('salah');
+        var hz = 0;
+        Object.keys(stats.doneHizb || {}).forEach(function (h) { if (stats.doneHizb[h] >= ws) hz++; });
+        var pref = memorizedPrefix(), gEnd = goalEndPage();
+        var pct = gEnd ? Math.min(100, Math.round(pref * 100 / gEnd)) : 0;
+        var rows = [
+            ['صفحات راجعتها', rev.n ? rev.n + ' صفحة' : 'لسه'],
+            ['أحزاب خلّصتها', hz ? hz + ' حزب' : 'لسه'],
+            ['أيام متابعة', rev.days ? rev.days + ' يوم' : 'لسه'],
+            ['أجزاء في ختمة الصلاة', sl.n ? sl.n + ' جزء' : 'لسه']
+        ];
+        var html = '<h2 style="color:#17255c">إنجازات الأسبوع</h2>' +
+            '<div class="muted" style="margin-bottom:6px">من ' + ws + ' لحد النهارده</div>';
+        html += rows.map(function (r) {
+            return '<div class="row between" style="padding:4px 0"><span>' + r[0] + '</span><b style="color:#17255c">' + r[1] + '</b></div>';
+        }).join('');
+        html += '<div style="margin-top:8px">' +
+            '<div class="row between"><span class="muted">من هدفك</span><span class="muted">' + pct + '%</span></div>' +
+            '<div class="bar"><i style="width:' + pct + '%"></i></div></div>';
         box.innerHTML = html;
     }
     function renderCatchChips() {
@@ -1233,6 +1282,7 @@ function rangePageBounds(cat) {
         if (gc) gc.open = !memorizedPrefix();
         el('setFontSize').value = settings.fontSize;
         el('setFontW').value = settings.fontW;
+        if (el('setWeekStart')) el('setWeekStart').value = String(settings.weekStartDay === undefined ? 6 : settings.weekStartDay);
         applyTypography();
     }
 
@@ -1748,15 +1798,33 @@ function rangePageBounds(cat) {
             catch (e2) { box.textContent = todayStr(); }
         }
     }
+    var STATS_KEY = 'hifz.stats.v1';
+    var stats = (function () { try { return JSON.parse(localStorage.getItem(STATS_KEY) || '{}') || {}; } catch (e) { return {}; } })();
+    function saveStats() { try { localStorage.setItem(STATS_KEY, JSON.stringify(stats)); } catch (e) { } }
+    function statBump(kind, d) { stats[kind] = stats[kind] || {}; stats[kind][d] = (stats[kind][d] || 0) + 1; saveStats(); }
+    function noteHizbDone(p, day) {
+        var h = hizbOf(p);
+        var b = hizbBounds(p);
+        var ok = true;
+        for (var x = b.start; x <= b.end; x++) {
+            var r = pages[String(x)];
+            if (!r || (r.st || 0) < maxStage(r.cat || 'n')) { ok = false; break; }
+        }
+        if (!ok) return;
+        stats.doneHizb = stats.doneHizb || {};
+        if (!stats.doneHizb[h]) { stats.doneHizb[h] = day; saveStats(); }
+    }
     var _ac = null;
-    function playChime() {
+    function playChime(kind) {
         try {
             var AC = window.AudioContext || window.webkitAudioContext;
             if (!AC) return;
             if (!_ac) _ac = new AC();
             if (_ac.state === 'suspended') _ac.resume();
             var t0 = _ac.currentTime;
-            [880, 1174.66].forEach(function (f, i) {
+            var pairs = { mark: [880, 1174.66], salah: [659.25, 880], grid: [783.99, 1046.5], save: [523.25, 783.99] };
+            var notes = pairs[kind] || pairs.mark;
+            notes.forEach(function (f, i) {
                 var o = _ac.createOscillator(), g = _ac.createGain();
                 o.type = 'sine';
                 o.frequency.value = f;
@@ -1782,6 +1850,7 @@ function rangePageBounds(cat) {
         renderGoal();
         renderGrid();
         renderUndo();
+        renderAch();
         renderSalah();
         renderRing();
         applySeg();
@@ -1953,6 +2022,7 @@ function rangePageBounds(cat) {
             if (gDate) settings.goalDate = gDate;
             settings.goalSavedAt = todayStr();
             saveSettings();
+            playChime('save');
             render();
             return;
         }
@@ -1987,6 +2057,8 @@ function rangePageBounds(cat) {
             if (!mx2) { alert('سجّل محفوظك الأول.'); return; }
             var jj = salahJuz();
             pushUndoSalah('جزء ' + jj, { juz: jj, rounds: salah.rounds || 0 });
+            statBump('salah', todayStr());
+            playChime('salah');
             if (jj >= mx2) { salah.juz = 1; salah.rounds = (salah.rounds || 0) + 1; alert('ما شاء الله، أتممت ختمة الصلاة بالمحفوظ رقم ' + salah.rounds + ' — رجعت للجزء 1 ✓'); }
             else { salah.juz = jj + 1; alert('تقبّل الله. الجزء اللي بعده: ' + salah.juz + ' ✓'); }
             saveSalah(); render();
@@ -2062,6 +2134,7 @@ function rangePageBounds(cat) {
             if (!confirm('تأكيد: خلّصت كل مراجعات النهارده (' + allDue.length + ' صفحة)؟')) return;
             pushUndo('كل مراجعة اليوم (' + allDue.length + ' صفحة)', snapshotPages(allDue.map(function (d) { return d.p; })));
             allDue.forEach(function (d) { grade(d.p, true); });
+            playChime('mark');
             render();
             return;
         }
@@ -2081,6 +2154,7 @@ function rangePageBounds(cat) {
                     var catG = (nf0 && nt0 && jA >= nf0 && jB <= nt0) ? 'n' : 'o';
                     recordRange(gs.b.start, gs.b.end, catG);
                     spreadCycle(catG);
+                    playChime('grid');
                 }
             } else {
                 var list0 = [];
@@ -2090,6 +2164,7 @@ function rangePageBounds(cat) {
                 pushUndo(gs.b.lbl, snap0, 'del');
                 for (var gp2 = gs.b.start; gp2 <= gs.b.end; gp2++) delete pages[String(gp2)];
                 savePages();
+                playChime('grid');
             }
             render();
             return;
@@ -2108,7 +2183,7 @@ function rangePageBounds(cat) {
             var plist = rd.split(',').map(function (x) { return parseInt(x, 10); }).filter(function (x) { return x >= 1 && x <= KH_TOTAL; });
             pushUndo(t.getAttribute('data-revlbl') || (plist.length + ' صفحة'), snapshotPages(plist));
             plist.forEach(function (p) { grade(p, true); });
-            playChime();
+            playChime('mark');
             render();
             return;
         }
@@ -2317,6 +2392,7 @@ function rangePageBounds(cat) {
     el('setReveal').addEventListener('change', function () { settings.reveal = el('setReveal').value; saveSettings(); render(); });
     el('setFontSize').addEventListener('change', function () { settings.fontSize = el('setFontSize').value; saveSettings(); applyTypography(); });
     el('setFontW').addEventListener('change', function () { settings.fontW = el('setFontW').value; saveSettings(); applyTypography(); });
+    el('setWeekStart').addEventListener('change', function () { settings.weekStartDay = parseInt(el('setWeekStart').value, 10); saveSettings(); playChime('save'); render(); });
     el('btnHalf').addEventListener('click', function () { markHalf(curPage); render(); });
     el('btnDownload').addEventListener('click', downloadAll);
 
@@ -2456,4 +2532,4 @@ function rangePageBounds(cat) {
 })();
 </script>
 </body>
-            </html>
+    </html>
