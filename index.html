@@ -197,6 +197,7 @@ h2.c-salah { color: #6d28d9; }
             <button type="button" data-seg="goal" class="seg-goal">الهدف</button>
         </div>
         <div id="catchAsk" data-seg="today"></div>
+        <div data-seg="today" id="installTop" style="display:none;margin:0 0 8px"><button type="button" class="btn btn-soft" id="btnInstallTop" style="border-color:#c7d2fe;background:#eef2ff;color:#3730a3">📲 ثبّت التطبيق على الهاتف</button></div>
         <div class="card" data-seg="goal" id="gridCard"></div>
         <div id="undoBox2" data-seg="goal"></div>
         <div class="card" id="goalCard" data-seg="goal" style="border-color:#bfe6cf;background:#eef8f1"></div>
@@ -478,6 +479,11 @@ h2.c-salah { color: #6d28d9; }
             <div class="muted">لو حسّيت إن المراجعة أو الأرقام مش محدثة بعد ما سجّلت حاجة، دوس هنا: التطبيق بيقرأ المحفوظ من جديد ويعيد حساب الاستحقاق.</div>
             <button class="btn btn-soft" id="btnRefresh">تحديث البيانات دلوقتي</button>
             <div class="muted" id="refreshInfo"></div>
+        </div>
+        <div class="card" id="installCard" style="border-color:#c7d2fe;background:#eef2ff;display:none">
+            <h2 style="color:#3730a3">ثبّت التطبيق على الهاتف 📲</h2>
+            <div class="muted" id="installNote"></div>
+            <button class="btn" id="btnInstall" style="border-color:#a5b4fc;color:#3730a3;display:none">ثبّت التطبيق على الهاتف</button>
         </div>
         <div class="card" style="border-color:#f3d9a4;background:#fdf8ee">
             <h2 style="color:#92400e">النسخ الاحتياطي</h2>
@@ -1837,6 +1843,40 @@ function rangePageBounds(cat) {
             });
         } catch (e) { }
     }
+    var deferredInstall = null;
+    function isIOS() {
+        return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    }
+    function isStandalone() {
+        try { if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true; } catch (e) {}
+        return window.navigator.standalone === true;
+    }
+    function renderInstall() {
+        var card = el('installCard'), top = el('installTop'), btn = el('btnInstall'), note = el('installNote');
+        if (!card) return;
+        if (isStandalone()) { card.style.display = 'none'; if (top) top.style.display = 'none'; return; }
+        card.style.display = '';
+        if (deferredInstall) {
+            btn.style.display = '';
+            note.textContent = 'دوس الزرار وبعدها «تثبيت». هتلاقي أيقونة التطبيق على شاشة الهاتف.';
+            if (top) top.style.display = '';
+        } else {
+            btn.style.display = 'none';
+            if (top) top.style.display = 'none';
+            note.textContent = isIOS() ? 'من سفاري: زرار المشاركة ⬆️ ← «إضافة إلى الشاشة الرئيسية» ← «إضافة».' : 'من كروم: النقط الثلاث ⋮ فوق ← «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».';
+        }
+    }
+    function doInstall() {
+        if (!deferredInstall) { renderInstall(); return; }
+        var p = deferredInstall;
+        deferredInstall = null;
+        try { p.prompt(); } catch (e) {}
+        if (p.userChoice && p.userChoice.then) p.userChoice.then(function () { renderInstall(); }, function () { renderInstall(); });
+        else renderInstall();
+    }
+    window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferredInstall = e; renderInstall(); });
+    window.addEventListener('appinstalled', function () { deferredInstall = null; renderInstall(); });
+
     function render() {
         ['home', 'mushaf', 'test', 'progress'].forEach(function (v) {
             el('view-' + v).style.display = v === view ? 'flex' : 'none';
@@ -1851,6 +1891,7 @@ function rangePageBounds(cat) {
         renderGrid();
         renderUndo();
         renderAch();
+        renderInstall();
         renderSalah();
         renderRing();
         applySeg();
@@ -2393,6 +2434,8 @@ function rangePageBounds(cat) {
     el('setFontSize').addEventListener('change', function () { settings.fontSize = el('setFontSize').value; saveSettings(); applyTypography(); });
     el('setFontW').addEventListener('change', function () { settings.fontW = el('setFontW').value; saveSettings(); applyTypography(); });
     el('setWeekStart').addEventListener('change', function () { settings.weekStartDay = parseInt(el('setWeekStart').value, 10); saveSettings(); playChime('save'); render(); });
+    el('btnInstall').addEventListener('click', doInstall);
+    if (el('btnInstallTop')) el('btnInstallTop').addEventListener('click', doInstall);
     el('btnHalf').addEventListener('click', function () { markHalf(curPage); render(); });
     el('btnDownload').addEventListener('click', downloadAll);
 
@@ -2532,4 +2575,4 @@ function rangePageBounds(cat) {
 })();
 </script>
 </body>
-    </html>
+            </html>
