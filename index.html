@@ -1137,6 +1137,12 @@ function rangePageBounds(cat) {
         html += '<div class="row"><button class="btn btn-small" data-salahreset="1" style="border-color:#d9c7f5;color:#6d28d9">تصفير الختمة</button></div>';
         box.innerHTML = html;
     }
+    function weekNice(ws) {
+        try {
+            var d = new Date(ws + 'T12:00:00');
+            return d.toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' });
+        } catch (e) { return ws; }
+    }
     function renderAch() {
         var box = el('achCard');
         if (!box) return;
@@ -1159,7 +1165,7 @@ function rangePageBounds(cat) {
             ['أجزاء في ختمة الصلاة', sl.n ? sl.n + ' جزء' : 'لسه']
         ];
         var html = '<h2 style="color:#17255c">إنجازات الأسبوع</h2>' +
-            '<div class="muted" style="margin-bottom:6px">من ' + ws + ' لحد النهارده</div>';
+            '<div class="muted" style="margin-bottom:6px">من ' + weekNice(ws) + ' لحد النهارده</div>';
         html += rows.map(function (r) {
             return '<div class="row between" style="padding:4px 0"><span>' + r[0] + '</span><b style="color:#17255c">' + r[1] + '</b></div>';
         }).join('');
@@ -2575,4 +2581,4 @@ function rangePageBounds(cat) {
 })();
 </script>
 </body>
-            </html>
+        </html>
