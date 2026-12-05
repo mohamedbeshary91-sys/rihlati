@@ -2073,7 +2073,6 @@ function rangePageBounds(cat) {
                 var nf0 = settings.juzNewFrom || 0, nt0 = settings.juzNewTo || 0;
                 var catG = (nf0 && nt0 && jA >= nf0 && jB <= nt0) ? 'n' : 'o';
                 recordRange(gs.b.start, gs.b.end, catG);
-                syncRangesAndSchedule();
             } else {
                 for (var gp = gs.b.start; gp <= gs.b.end; gp++) delete pages[String(gp)];
                 savePages();
@@ -2435,4 +2434,4 @@ function rangePageBounds(cat) {
 })();
 </script>
 </body>
-            </html>
+                                      </html>
