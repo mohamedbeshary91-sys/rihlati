@@ -468,6 +468,7 @@ h2.c-salah { color: #6d28d9; }
             </div>
             <div class="muted">بياناتك محفوظة على جهازك فقط. صدّر نسخة كل فترة.</div>
         </div>
+        <div class="muted" style="text-align:center;font-size:0.72rem;color:#a39a86;margin-top:2px">إصدار <span id="appVerTiny"></span></div>
         <details class="card" id="guideCard">
             <summary>دليل الاستخدام — ٥ خطوات</summary>
             <ol style="margin:6px 0 0;padding-right:20px;display:flex;flex-direction:column;gap:6px">
@@ -2232,6 +2233,7 @@ function rangePageBounds(cat) {
     render();
     document.documentElement.setAttribute('data-ver', APP_VERSION);
     if (el('appVer')) el('appVer').textContent = '';
+    if (el('appVerTiny')) el('appVerTiny').textContent = APP_VERSION;
     if (el('appVerHome')) el('appVerHome').textContent = '';
     el('btnUpdate').addEventListener('click', function () {
         if (!('serviceWorker' in navigator)) { alert('افتح التطبيق من كروم لتحديثه'); return; }
@@ -2256,4 +2258,4 @@ function rangePageBounds(cat) {
 })();
 </script>
 </body>
-        </html>
+            </html>
