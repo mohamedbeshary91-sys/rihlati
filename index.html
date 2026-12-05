@@ -610,7 +610,8 @@ function gapCalcText(cat) {
         if (!cnt) return 'مفيش صفحات في ' + name + ' جوه الأجزاء ' + r.from + '–' + r.to + '.';
         var juzN = r.to - r.from + 1;
         var D = cat === 'o' ? (settings.cycOld || 0) : (settings.cycNew || 0);
-        var perDay = cnt * g.length / cyc;
+        var Dd = D > 0 ? D : cyc;
+        var perDay = Dd > 0 ? cnt / Dd : 0;
         var perDayPages = perDay;
         var rub3 = perDay / 2.5;
         var perDayTxt = (rub3 > 0 && rub3 < 0.5) ? 'أقل من نص ربع' : ('حوالي ' + fmtHalf(Math.round(rub3 * 10) / 10) + ' ربع');
