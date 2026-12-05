@@ -2074,7 +2074,10 @@ function rangePageBounds(cat) {
         if (gcl) {
             var gu = parseInt(gcl, 10), gs = gridState(gu);
             if (gs.reg === 0) {
-                recordRange(gs.b.start, gs.b.end, 'o');
+                var jA = juzOf(gs.b.start), jB = juzOf(gs.b.end);
+                var nf0 = settings.juzNewFrom || 0, nt0 = settings.juzNewTo || 0;
+                var catG = (nf0 && nt0 && jA >= nf0 && jB <= nt0) ? 'n' : 'o';
+                recordRange(gs.b.start, gs.b.end, catG);
                 syncRangesAndSchedule();
             } else {
                 if (!confirm('أشيل تعليم ' + gs.b.lbl + '؟ هيتشال تسجيل صفحاته ومراجعتها.')) return;
@@ -2438,4 +2441,4 @@ function rangePageBounds(cat) {
 })();
 </script>
 </body>
-    </html>
+                    </html>
