@@ -172,8 +172,7 @@ h2.c-salah { color: #6d28d9; }
 .revdone { width: 100%; }
 .gridwrap { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 8px; }
 .gcell { border: 1px solid #e3dcc4; background: #faf7ef; color: #6b6252; border-radius: 10px; padding: 9px 0; font-size: 0.85rem; font-weight: 800; text-align: center; cursor: pointer; }
-.gcell.r { background: #fde8e4; border-color: #f3b8ab; color: #a5321f; }
-.gcell.d { background: #e4f5e9; border-color: #a9d9ba; color: #0a5c33; }
+.gcell.d { background: #dff2e6; border-color: #8fcaa6; color: #0a5c33; }
 .glegend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 0.8rem; color: #6b6252; margin-top: 8px; }
 .gdot { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-inline-end: 4px; vertical-align: middle; }
 .undorow { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #fff8e6; border: 1px solid #ecdcae; border-radius: 10px; padding: 6px 10px; font-size: 0.88rem; color: #6b6252; margin-bottom: 6px; }
@@ -1728,7 +1727,7 @@ function rangePageBounds(cat) {
         var cells = '';
         for (var u = 1; u <= n; u++) {
             var st = gridState(u);
-            var cls = st.reg === 0 ? '' : (st.done === st.tot ? ' d' : ' r');
+            var cls = st.reg === 0 ? '' : ' d';
             cells += '<button type="button" class="gcell' + cls + '" data-gcell="' + u + '">' + u + '</button>';
         }
         box.innerHTML = '<h2>الإحصائية</h2>' +
@@ -1737,9 +1736,8 @@ function rangePageBounds(cat) {
             '<option value="hizb"' + (gu === 'hizb' ? ' selected' : '') + '>بالأحزاب (60 مربع)</option></select></div>' +
             '<div class="gridwrap">' + cells + '</div>' +
             '<div class="glegend"><span><i class="gdot" style="background:#faf7ef;border:1px solid #e3dcc4"></i>لسه مش مسجّل</span>' +
-            '<span><i class="gdot" style="background:#fde8e4;border:1px solid #f3b8ab"></i>علّمته محفوظ</span>' +
-            '<span><i class="gdot" style="background:#e4f5e9;border:1px solid #a9d9ba"></i>خلص</span></div>' +
-            '<div class="muted" style="font-size:12px;margin-top:6px">دوس على المربع يعلّمه محفوظ (وبيتسجل في المحفوظ والمراجعة مع بعض)، ودوس تاني تشيل التعليم.</div>';
+            '<span><i class="gdot" style="background:#dff2e6;border:1px solid #8fcaa6"></i>محفوظ</span></div>' +
+            '<div class="muted" style="font-size:12px;margin-top:6px">دوس على الرقم يبقى أخضر = محفوظ (وبيتسجل في المحفوظ والمراجعة مع بعض)، ودوس تاني تشيل التعليم.</div>';
     }
     function render() {
         ['home', 'mushaf', 'test', 'progress'].forEach(function (v) {
@@ -2441,4 +2439,4 @@ function rangePageBounds(cat) {
 })();
 </script>
 </body>
-                    </html>
+    </html>
