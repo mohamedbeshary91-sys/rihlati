@@ -300,6 +300,8 @@ h2.c-salah { color: #6d28d9; }
             <div class="revcard rev-days">
                 <div class="revhead">أيام الاستدراك</div>
                 <div class="chiprow" id="catchDaysChips"></div>
+                <div class="revhead" style="margin-top:10px">أو كل كام يوم؟</div>
+                <div class="chiprow" id="catchEveryChips"></div>
             </div>
 
             <details class="revmore">
@@ -450,6 +452,12 @@ h2.c-salah { color: #6d28d9; }
             <div class="bar"><i id="dlBar" style="width:0%"></i></div>
             <button class="btn btn-soft" id="btnDownload">تنزيل كل صفحات المصحف</button>
         </div>
+        <div class="card" style="border-color:#bfe0dd;background:#eff7f6">
+            <h2 style="color:#0f766e">تحديث البيانات 🔄</h2>
+            <div class="muted">لو حسّيت إن المراجعة أو الأرقام مش محدثة بعد ما سجّلت حاجة، دوس هنا: التطبيق بيقرأ المحفوظ من جديد ويعيد حساب الاستحقاق.</div>
+            <button class="btn btn-soft" id="btnRefresh">تحديث البيانات دلوقتي</button>
+            <div class="muted" id="refreshInfo"></div>
+        </div>
         <div class="card" style="border-color:#f3d9a4;background:#fdf8ee">
             <h2 style="color:#92400e">النسخ الاحتياطي</h2>
             <div class="row">
@@ -490,7 +498,7 @@ h2.c-salah { color: #6d28d9; }
 (function () {
     'use strict';
     var KH_TOTAL = 604;
-    var APP_VERSION = '20.16';
+    var APP_VERSION = '20.17';
     var PAGE_CACHE = 'mo3tani-pages-v1';
     var KH_IMG = 'https://cdn.jsdelivr.net/gh/tarekeldeeb/madina_images@w1024/w1024_page';
     var KH_SURAHS = [[1, "الفاتحة", 1], [2, "البقرة", 2], [3, "آل عمران", 50], [4, "النساء", 77], [5, "المائدة", 106], [6, "الأنعام", 128], [7, "الأعراف", 151], [8, "الأنفال", 177], [9, "التوبة", 187], [10, "يونس", 208], [11, "هود", 221], [12, "يوسف", 235], [13, "الرعد", 249], [14, "ابراهيم", 255], [15, "الحجر", 262], [16, "النحل", 267], [17, "الإسراء", 282], [18, "الكهف", 293], [19, "مريم", 305], [20, "طه", 312], [21, "الأنبياء", 322], [22, "الحج", 332], [23, "المؤمنون", 342], [24, "النور", 350], [25, "الفرقان", 359], [26, "الشعراء", 367], [27, "النمل", 377], [28, "القصص", 385], [29, "العنكبوت", 396], [30, "الروم", 404], [31, "لقمان", 411], [32, "السجدة", 415], [33, "الأحزاب", 418], [34, "سبإ", 428], [35, "فاطر", 434], [36, "يس", 440], [37, "الصافات", 446], [38, "ص", 453], [39, "الزمر", 458], [40, "غافر", 467], [41, "فصلت", 477], [42, "الشورى", 483], [43, "الزخرف", 489], [44, "الدخان", 496], [45, "الجاثية", 499], [46, "الأحقاف", 502], [47, "محمد", 507], [48, "الفتح", 511], [49, "الحجرات", 515], [50, "ق", 518], [51, "الذاريات", 520], [52, "الطور", 523], [53, "النجم", 526], [54, "القمر", 528], [55, "الرحمن", 531], [56, "الواقعة", 534], [57, "الحديد", 537], [58, "المجادلة", 542], [59, "الحشر", 545], [60, "الممتحنة", 549], [61, "الصف", 551], [62, "الجمعة", 553], [63, "المنافقون", 554], [64, "التغابن", 556], [65, "الطلاق", 558], [66, "التحريم", 560], [67, "الملك", 562], [68, "القلم", 564], [69, "الحاقة", 566], [70, "المعارج", 568], [71, "نوح", 570], [72, "الجن", 572], [73, "المزمل", 574], [74, "المدثر", 575], [75, "القيامة", 577], [76, "الانسان", 578], [77, "المرسلات", 580], [78, "النبإ", 582], [79, "النازعات", 583], [80, "عبس", 585], [81, "التكوير", 586], [82, "الإنفطار", 587], [83, "المطففين", 587], [84, "الإنشقاق", 589], [85, "البروج", 590], [86, "الطارق", 591], [87, "الأعلى", 591], [88, "الغاشية", 592], [89, "الفجر", 593], [90, "البلد", 594], [91, "الشمس", 595], [92, "الليل", 595], [93, "الضحى", 596], [94, "الشرح", 596], [95, "التين", 597], [96, "العلق", 597], [97, "القدر", 598], [98, "البينة", 598], [99, "الزلزلة", 599], [100, "العاديات", 599], [101, "القارعة", 600], [102, "التكاثر", 600], [103, "العصر", 601], [104, "الهمزة", 601], [105, "الفيل", 601], [106, "قريش", 602], [107, "الماعون", 602], [108, "الكوثر", 602], [109, "الكافرون", 603], [110, "النصر", 603], [111, "المسد", 603], [112, "الإخلاص", 604], [113, "الفلق", 604], [114, "الناس", 604]];
@@ -543,6 +551,7 @@ h2.c-salah { color: #6d28d9; }
     }
     function spreadCycle(cat) {
         var D = cat === 'o' ? (settings.cycOld || 0) : (settings.cycNew || 0);
+        if (!D) D = sumGaps(gapsFor(cat)) || 0;
         if (!D) return 0;
         var list = cycleList(cat);
         if (!list.length) return 0;
@@ -684,7 +693,7 @@ function rangePageBounds(cat) {
     }
 
     var pages = {};
-    var settings = { start: 1, dailyNew: 1, unit: 'page', review: 'spaced', revUnit: 'juz', reveal: 'gradual', gapsNew: [1, 3, 7, 14, 30, 60], gapsOld: [7, 30, 90], fontSize: 'm', fontW: 'reg', ringUnit: 'juz', catchDay: '', catchDays: [], catchSkip: '', catchYes: '', startNew: '', startOld: '', cycNew: 0, cycOld: 0, juzNewFrom: 0, juzNewTo: 0, juzOldFrom: 0, juzOldTo: 0 };
+    var settings = { start: 1, dailyNew: 1, unit: 'page', review: 'spaced', revUnit: 'juz', reveal: 'gradual', gapsNew: [1, 3, 7, 14, 30, 60], gapsOld: [7, 30, 90], fontSize: 'm', fontW: 'reg', ringUnit: 'juz', catchDay: '', catchDays: [], catchSkip: '', catchYes: '', catchEvery: 0, catchAnchor: '', startNew: '', startOld: '', cycNew: 0, cycOld: 0, juzNewFrom: 0, juzNewTo: 0, juzOldFrom: 0, juzOldTo: 0 };
     var FONT_SIZES = { s: '15px', m: '17px', l: '20px', xl: '23px' };
     function syncNavPad() {
         var nav = document.querySelector('.navbar');
@@ -1055,6 +1064,50 @@ function rangePageBounds(cat) {
             box.appendChild(b);
         });
     }
+    function isCatchDay(d) {
+        var t = d || todayStr();
+        var wd = new Date(t + 'T12:00:00').getDay();
+        if ((settings.catchDays || []).indexOf(wd) >= 0) return true;
+        var N = settings.catchEvery || 0;
+        if (N > 0) {
+            var a = settings.catchAnchor || t;
+            var diff = Math.round((new Date(t + 'T12:00:00') - new Date(a + 'T12:00:00')) / 86400000);
+            if (diff >= 0 && diff % N === 0) return true;
+        }
+        return false;
+    }
+    function nextCatchDay() {
+        var t = todayStr();
+        for (var i = 1; i <= 30; i++) {
+            var d = addDays(t, i);
+            if (isCatchDay(d)) {
+                var dt = new Date(d + 'T12:00:00');
+                return DAY_NAMES[dt.getDay()] + ' ' + dt.getDate() + '-' + (dt.getMonth() + 1);
+            }
+        }
+        return '';
+    }
+    function renderCatchEveryChips() {
+        var box = el('catchEveryChips');
+        if (!box) return;
+        var opts = [[0, 'بدون'], [2, 'كل يومين'], [3, 'كل ٣ أيام'], [5, 'كل ٥ أيام'], [7, 'كل أسبوع']];
+        var cur = settings.catchEvery || 0;
+        box.innerHTML = '';
+        opts.forEach(function (o) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'chip' + (cur === o[0] ? ' on' : '');
+            b.textContent = o[1];
+            b.addEventListener('click', function () {
+                settings.catchEvery = o[0];
+                settings.catchAnchor = todayStr();
+                saveSettings();
+                renderCatchEveryChips();
+                render();
+            });
+            box.appendChild(b);
+        });
+    }
     function renderSummary() {
         var c = counts();
         var done = c.m + c.r + c.h;
@@ -1093,7 +1146,13 @@ function rangePageBounds(cat) {
         }
         el('cycNew').value = settings.cycNew || sumGaps(settings.gapsNew) || 60;
         el('cycOld').value = settings.cycOld || sumGaps(settings.gapsOld) || 120;
+        if (!settings.cycNew || !settings.cycOld) {
+            settings.cycNew = parseInt(el('cycNew').value, 10) || sumGaps(settings.gapsNew) || 60;
+            settings.cycOld = parseInt(el('cycOld').value, 10) || sumGaps(settings.gapsOld) || 120;
+            saveSettings();
+        }
         renderCatchChips();
+        renderCatchEveryChips();
         renderGapCalcs();
         el('startNew').value = settings.startNew || '';
         el('startOld').value = settings.startOld || '';
@@ -1238,7 +1297,8 @@ function rangePageBounds(cat) {
         if (cbx) {
             var od = overduePages();
             var skipToday = (settings.catchSkip === todayStr());
-            var ch = '<div class="card" style="border-color:#f0d9ae;background:#fdf6e3"><h2 style="color:#92400e">المراجعة المتأخرة</h2>';
+            var ch = '<div class="card" style="border-color:#f0d9ae;background:#fdf6e3"><div class="row between" style="align-items:center"><h2 style="color:#92400e;margin:0">المراجعة المتأخرة</h2>' +
+                (od.length ? '<button class="btn btn-small" data-catchzero="1" style="border-color:#e8c88a;color:#92400e">تصفير</button>' : '') + '</div>';
             if (!od.length) {
                 ch += '<div>لا مراجعات متأخرة الآن ✓</div>';
             } else {
@@ -1258,11 +1318,14 @@ function rangePageBounds(cat) {
             if (skipToday) {
                 ch += '<div class="muted">استدراك النهارده متخطّى — اليوم للمراجعة العادية.</div>';
             }
-            if (settings.catchDays && settings.catchDays.length) {
-                var names = settings.catchDays.slice().sort(function (a, b) { return a - b; }).map(function (i) { return DAY_NAMES[i]; }).join('، ');
-                ch += '<div class="muted">أيام الاستدراك: ' + names + '.</div>';
+            var catchBits = [];
+            if (settings.catchEvery) catchBits.push(settings.catchEvery === 2 ? 'كل يومين' : 'كل ' + settings.catchEvery + ' أيام');
+            if (settings.catchDays && settings.catchDays.length) catchBits.push(settings.catchDays.slice().sort(function (a, b) { return a - b; }).map(function (i) { return DAY_NAMES[i]; }).join('، '));
+            if (catchBits.length) {
+                var nxt = nextCatchDay();
+                ch += '<div class="muted">الاستدراك: ' + catchBits.join(' + ') + (nxt ? ' • الجاي ' + nxt : '') + '.</div>';
             } else {
-                ch += '<div class="muted">أيام الاستدراك من «إعدادات المراجعة».</div>';
+                ch += '<div class="muted">مفيش أيام استدراك محددة — من «إعدادات المراجعة».</div>';
             }
             cbx.innerHTML = ch + '</div>';
         }
@@ -1361,7 +1424,7 @@ function rangePageBounds(cat) {
         var box = el('catchAsk');
         if (!box) return;
         var wd = new Date().getDay();
-        var isCatch = (settings.catchDays || []).indexOf(wd) >= 0;
+        var isCatch = isCatchDay();
         var od = overduePages();
         if (!isCatch || !od.length) { box.innerHTML = ''; box.style.display = 'none'; return; }
         var t = todayStr();
@@ -1395,7 +1458,7 @@ function rangePageBounds(cat) {
         var word = n === 1 ? 'مراجعة واحدة' : (n === 2 ? 'مراجعتان' : (n <= 10 ? n + ' مراجعات' : n + ' مراجعة'));
         line.textContent = word + ' النهارده';
         var t2 = todayStr();
-        if ((settings.catchDays || []).indexOf(new Date().getDay()) >= 0) {
+        if (isCatchDay()) {
             line.textContent += settings.catchSkip === t2 ? ' • استدراك النهارده متخطّى' : ' • النهارده يوم استدراك';
         }
     }
@@ -1515,6 +1578,20 @@ function rangePageBounds(cat) {
         step();
     }
 
+    el('btnRefresh').addEventListener('click', function () {
+        try { var pp = JSON.parse(localStorage.getItem(PAGES_KEY) || '{}'); if (pp) pages = pp; } catch (e) {}
+        try { var ss = JSON.parse(localStorage.getItem(SETTINGS_KEY) || 'null'); if (ss) { for (var k in ss) settings[k] = ss[k]; } } catch (e) {}
+        var fixed = 0;
+        Object.keys(pages).forEach(function (k) {
+            var r = pages[k];
+            if (r && (r.st || 0) >= 0 && !r.due) { r.due = todayStr(); fixed++; }
+        });
+        if (fixed) savePages();
+        applyTypography();
+        render();
+        var info = el('refreshInfo');
+        if (info) info.textContent = fixed ? ('تم التحديث ✓ — اتظبط ' + fixed + ' صفحة كانت من غير موعد مراجعة.') : 'تم التحديث ✓ — مفيش حاجة معلقة.';
+    });
     document.querySelectorAll('.navbar button').forEach(function (b) {
         b.addEventListener('click', function () { view = b.getAttribute('data-view'); render(); });
     });
@@ -1597,6 +1674,17 @@ function rangePageBounds(cat) {
             var rq = rangeRegCount(regCat);
             if (!rq.total) return;
             recordRange(rq.pS, rq.pE, regCat);
+            var j1 = juzOf(rq.pS), j2 = juzOf(rq.pE);
+            if (regCat === 'n') {
+                settings.juzNewFrom = Math.min(settings.juzNewFrom || j1, j1);
+                settings.juzNewTo = Math.max(settings.juzNewTo || j2, j2);
+                if (!settings.cycNew) settings.cycNew = sumGaps(settings.gapsNew) || 60;
+            } else {
+                settings.juzOldFrom = Math.min(settings.juzOldFrom || j1, j1);
+                settings.juzOldTo = Math.max(settings.juzOldTo || j2, j2);
+                if (!settings.cycOld) settings.cycOld = sumGaps(settings.gapsOld) || 120;
+            }
+            saveSettings();
             spreadCycle(regCat);
             render();
             return;
@@ -1687,6 +1775,14 @@ function rangePageBounds(cat) {
             salah.weekDone = 0;
             salah.lastLog = null;
             saveSalah();
+            render();
+            return;
+        }
+        if (t.getAttribute('data-catchzero')) {
+            var odz = overduePages();
+            if (!odz.length) return;
+            var Dz = Math.max(settings.cycOld || 0, settings.cycNew || 0) || 30;
+            catchup(Dz);
             render();
             return;
         }
