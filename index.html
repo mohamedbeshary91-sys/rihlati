@@ -84,8 +84,11 @@ h2.c-rev { color: #92400e; }
 .stat b.c-h { color: #0e7a44; }
 .segnav { display:flex; gap:6px; position:sticky; top:6px; z-index:5; }
 .segnav button { flex:1; padding:12px 2px; font-size:15px; font-weight:800; border-radius:12px; border:2px solid #ddd3bd; background:#fffdf8; color:#6b6252; font-family:inherit; cursor:pointer; }
+.segnav button.seg-today { color:#0e7a44; border-color:#c6e2d2; }
+.segnav button.seg-rev { color:#92400e; border-color:#ecd0b0; }
+.segnav button.seg-goal { color:#4338ca; border-color:#cfccf4; }
 .segnav button.on.seg-today { background:#0e7a44; border-color:#0e7a44; color:#fff; }
-.segnav button.on.seg-goal { background:#0f766e; border-color:#0f766e; color:#fff; }
+.segnav button.on.seg-goal { background:#4338ca; border-color:#4338ca; color:#fff; }
 .segnav button.on.seg-rev { background:#92400e; border-color:#92400e; color:#fff; }
 #salahCard summary { display:flex; flex-direction:row; align-items:center; gap:8px; cursor:pointer; }
 #salahCard summary .sumwrap { display:flex; flex-direction:column; gap:2px; }
@@ -503,7 +506,7 @@ h2.c-salah { color: #6d28d9; }
 (function () {
     'use strict';
     var KH_TOTAL = 604;
-    var APP_VERSION = '20.24';
+    var APP_VERSION = '20.25';
     var PAGE_CACHE = 'mo3tani-pages-v1';
     var KH_IMG = 'https://cdn.jsdelivr.net/gh/tarekeldeeb/madina_images@w1024/w1024_page';
     var KH_SURAHS = [[1, "الفاتحة", 1], [2, "البقرة", 2], [3, "آل عمران", 50], [4, "النساء", 77], [5, "المائدة", 106], [6, "الأنعام", 128], [7, "الأعراف", 151], [8, "الأنفال", 177], [9, "التوبة", 187], [10, "يونس", 208], [11, "هود", 221], [12, "يوسف", 235], [13, "الرعد", 249], [14, "ابراهيم", 255], [15, "الحجر", 262], [16, "النحل", 267], [17, "الإسراء", 282], [18, "الكهف", 293], [19, "مريم", 305], [20, "طه", 312], [21, "الأنبياء", 322], [22, "الحج", 332], [23, "المؤمنون", 342], [24, "النور", 350], [25, "الفرقان", 359], [26, "الشعراء", 367], [27, "النمل", 377], [28, "القصص", 385], [29, "العنكبوت", 396], [30, "الروم", 404], [31, "لقمان", 411], [32, "السجدة", 415], [33, "الأحزاب", 418], [34, "سبإ", 428], [35, "فاطر", 434], [36, "يس", 440], [37, "الصافات", 446], [38, "ص", 453], [39, "الزمر", 458], [40, "غافر", 467], [41, "فصلت", 477], [42, "الشورى", 483], [43, "الزخرف", 489], [44, "الدخان", 496], [45, "الجاثية", 499], [46, "الأحقاف", 502], [47, "محمد", 507], [48, "الفتح", 511], [49, "الحجرات", 515], [50, "ق", 518], [51, "الذاريات", 520], [52, "الطور", 523], [53, "النجم", 526], [54, "القمر", 528], [55, "الرحمن", 531], [56, "الواقعة", 534], [57, "الحديد", 537], [58, "المجادلة", 542], [59, "الحشر", 545], [60, "الممتحنة", 549], [61, "الصف", 551], [62, "الجمعة", 553], [63, "المنافقون", 554], [64, "التغابن", 556], [65, "الطلاق", 558], [66, "التحريم", 560], [67, "الملك", 562], [68, "القلم", 564], [69, "الحاقة", 566], [70, "المعارج", 568], [71, "نوح", 570], [72, "الجن", 572], [73, "المزمل", 574], [74, "المدثر", 575], [75, "القيامة", 577], [76, "الانسان", 578], [77, "المرسلات", 580], [78, "النبإ", 582], [79, "النازعات", 583], [80, "عبس", 585], [81, "التكوير", 586], [82, "الإنفطار", 587], [83, "المطففين", 587], [84, "الإنشقاق", 589], [85, "البروج", 590], [86, "الطارق", 591], [87, "الأعلى", 591], [88, "الغاشية", 592], [89, "الفجر", 593], [90, "البلد", 594], [91, "الشمس", 595], [92, "الليل", 595], [93, "الضحى", 596], [94, "الشرح", 596], [95, "التين", 597], [96, "العلق", 597], [97, "القدر", 598], [98, "البينة", 598], [99, "الزلزلة", 599], [100, "العاديات", 599], [101, "القارعة", 600], [102, "التكاثر", 600], [103, "العصر", 601], [104, "الهمزة", 601], [105, "الفيل", 601], [106, "قريش", 602], [107, "الماعون", 602], [108, "الكوثر", 602], [109, "الكافرون", 603], [110, "النصر", 603], [111, "المسد", 603], [112, "الإخلاص", 604], [113, "الفلق", 604], [114, "الناس", 604]];
@@ -1068,7 +1071,8 @@ function rangePageBounds(cat) {
         if (e0 < s0) { s0 = 1; e0 = full; }
         return { s: s0, e: e0, full: full };
     }
-    function salahTargetPages() { return Math.max(1, Math.round((salah.paceVal || 1) * (salah.paceUnit === 'juz' ? 20 : 1))); }
+    function salahUnitPages(u) { return u === 'juz' ? 20 : u === 'hizb' ? 10 : u === 'rub3' ? 2.5 : 1; }
+    function salahTargetPages() { return Math.max(1, Math.round((salah.paceVal || 1) * salahUnitPages(salah.paceUnit || 'page'))); }
     function logSalah(n) {
         var rg = salahRange();
         var end = rg.e;
@@ -1078,6 +1082,7 @@ function rangePageBounds(cat) {
         if (salah.weekStart !== ws) { salah.weekStart = ws; salah.weekDone = 0; }
         if (!salah.pos || salah.pos < rg.s || salah.pos > end) salah.pos = rg.s;
         salah.lastLog = { n: n, prevPos: salah.pos, prevWeekDone: salah.weekDone, prevRounds: salah.rounds };
+        pushUndoSalah(n + ' في ختمة الصلاة', { pos: salah.pos, weekDone: salah.weekDone, rounds: salah.rounds, weekStart: salah.weekStart });
         var finished = false;
         for (var i = 0; i < n; i++) {
             salah.pos++;
@@ -1116,12 +1121,19 @@ function rangePageBounds(cat) {
         }).join('') + '</div>';
         html += '<div class="row"><input type="number" id="salahN" min="1" max="100" value="1" style="width:70px" aria-label="عدد الصفحات">' +
             '<button class="btn btn-primary btn-small" data-salahlog="1">سجّل</button></div>';
+        var pu = salah.paceUnit || 'page';
+        var puLbl = pu === 'juz' ? 'جزء' : pu === 'hizb' ? 'حزب' : pu === 'rub3' ? 'ربع' : 'صفحة';
+        var quick = pu === 'juz' ? [1, 2, 3, 4] : pu === 'hizb' ? [1, 2, 4, 6] : pu === 'rub3' ? [4, 8, 16, 24] : [10, 20, 40, 60];
         html += '<div class="muted" style="font-weight:700">هدف الأسبوع</div>';
-        html += '<div class="chiprow">' + [10, 20, 40, 60].map(function (n) {
-            return '<button type="button" class="chip' + (target === n ? ' on' : '') + '" data-salahgoal="' + n + '">' + n + ' صفحة</button>';
+        html += '<div class="chiprow">' + [['page', 'صفحات'], ['rub3', 'أرباع'], ['hizb', 'أحزاب'], ['juz', 'أجزاء']].map(function (u) {
+            return '<button type="button" class="chip' + (pu === u[0] ? ' on' : '') + '" data-salahunit="' + u[0] + '">' + u[1] + '</button>';
         }).join('') + '</div>';
-        html += '<div class="row"><input type="number" id="salahGoalN" min="1" max="300" value="' + target + '" style="width:70px" aria-label="هدف مخصص">' +
-            '<button class="btn btn-small" data-salahgoalcustom="1">هدف مخصص</button></div>';
+        html += '<div class="chiprow">' + quick.map(function (n) {
+            return '<button type="button" class="chip' + ((salah.paceVal || 1) === n ? ' on' : '') + '" data-salahgoal="' + n + '">' + n + ' ' + puLbl + '</button>';
+        }).join('') + '</div>';
+        html += '<div class="row"><input type="number" id="salahGoalN" min="1" max="400" value="' + (salah.paceVal || 1) + '" style="width:70px" aria-label="هدف مخصص">' +
+            '<button class="btn btn-small" data-salahgoalcustom="1">تم</button></div>';
+        html += '<div class="muted">يعني ' + target + ' صفحة في الأسبوع</div>';
         html += '<div class="muted" style="font-weight:700">نطاق الختمة</div>';
         html += '<div class="row"><input type="number" id="salahFrom" min="1" max="' + full + '" value="' + rg.s + '" style="width:70px" aria-label="من صفحة">' +
             '<span>إلى</span><input type="number" id="salahTo" min="1" max="' + full + '" value="' + rg.e + '" style="width:70px" aria-label="إلى صفحة">' +
@@ -1682,6 +1694,11 @@ function rangePageBounds(cat) {
         a.unshift({ id: 'u' + Date.now() + Math.floor(Math.random() * 1000), lbl: lbl, at: todayStr(), kind: kind || 'mark', snap: snap });
         undoSave(a);
     }
+    function pushUndoSalah(lbl, snap) {
+        var a = undoLoad();
+        a.unshift({ id: 'u' + Date.now() + Math.floor(Math.random() * 1000), lbl: lbl, at: todayStr(), kind: 'salah', snap: snap });
+        undoSave(a);
+    }
     function parkDeleted(lbl, a0, b0, snap) {
         settings.lastDeleted = { lbl: lbl, a: a0, b: b0, at: todayStr(), snap: snap };
         saveSettings();
@@ -1696,6 +1713,11 @@ function rangePageBounds(cat) {
         var keep = [];
         undoLoad().forEach(function (u) {
             if (u.id !== id) { keep.push(u); return; }
+            if (u.kind === 'salah') {
+                salah.pos = u.snap.pos; salah.weekDone = u.snap.weekDone; salah.rounds = u.snap.rounds; salah.weekStart = u.snap.weekStart;
+                salah.lastLog = null; saveSalah();
+                return;
+            }
             Object.keys(u.snap).forEach(function (k) {
                 if (u.snap[k]) pages[k] = u.snap[k]; else delete pages[k];
             });
@@ -1707,7 +1729,7 @@ function rangePageBounds(cat) {
         var tdy = todayStr();
         var a = undoLoad().filter(function (u) { return u.at === tdy; }).slice(0, 3);
         var html = a.map(function (u) {
-            var msg = (u.kind === 'del') ? ('اتحذف ' + u.lbl + ' — رجّعه؟') : ('علّمت ' + u.lbl + ' — تحب ترجّعها؟');
+            var msg = (u.kind === 'del') ? ('اتحذف ' + u.lbl + ' — رجّعه؟') : (u.kind === 'salah') ? ('سجّلت ' + u.lbl + ' — تحب ترجّعها؟') : ('علّمت ' + u.lbl + ' — تحب ترجّعها؟');
             return '<div class="undorow"><span>' + msg + '</span><button class="btn btn-small" data-undo="' + u.id + '">رجّعه</button></div>';
         }).join('');
         ['undoBox', 'undoBox2'].forEach(function (id) {
@@ -1952,16 +1974,20 @@ function rangePageBounds(cat) {
             document.querySelectorAll('#salahCard [data-salahn]').forEach(function (b) { b.classList.toggle('on', b === t); });
             return;
         }
+        if (t.getAttribute('data-salahunit')) {
+            salah.paceUnit = t.getAttribute('data-salahunit');
+            if (!salah.paceVal) salah.paceVal = 1;
+            saveSalah(); render();
+            return;
+        }
         if (t.getAttribute('data-salahgoal')) {
-            salah.paceUnit = 'page';
             salah.paceVal = parseInt(t.getAttribute('data-salahgoal'), 10) || 1;
             saveSalah(); render();
             return;
         }
         if (t.getAttribute('data-salahgoalcustom')) {
             var gv = parseInt(el('salahGoalN').value, 10) || 1;
-            if (gv < 1) gv = 1; if (gv > 300) gv = 300;
-            salah.paceUnit = 'page';
+            if (gv < 1) gv = 1; if (gv > 400) gv = 400;
             salah.paceVal = gv;
             saveSalah(); render();
             return;
@@ -2464,4 +2490,4 @@ function rangePageBounds(cat) {
 })();
 </script>
 </body>
-                </html>
+    </html>
