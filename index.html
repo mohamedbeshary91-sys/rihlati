@@ -213,8 +213,12 @@ h2.c-salah { color: #6d28d9; }
             <div class="chiprow" id="catchDaysChips"></div>
             <div class="muted">لو مش عايز أيام استدراك، سيب الأيام كلها مطفية.</div>
             <div class="row between">
-                <span>فترات الماضي الجديد (أيام)</span>
-                <span><input type="text" id="gapsNewText" dir="ltr" style="width:130px"> <button class="btn btn-small" id="gapsNewSave">حفظ</button></span>
+                <span>أجزاء الماضي الجديد</span>
+                <select id="setJuzNew"></select>
+            </div>
+            <div class="row between">
+                <span>دورة الماضي الجديد (بالأيام)</span>
+                <input type="number" id="cycNew" min="1" max="400" style="width:84px">
             </div>
             <div class="muted" id="gapsNewCalc"></div>
             <div class="row between">
@@ -232,8 +236,12 @@ h2.c-salah { color: #6d28d9; }
             </div>
             <div class="muted" id="startNewInfo"></div>
             <div class="row between">
-                <span>فترات الماضي القديم (أيام)</span>
-                <span><input type="text" id="gapsOldText" dir="ltr" style="width:130px"> <button class="btn btn-small" id="gapsOldSave">حفظ</button></span>
+                <span>أجزاء الماضي القديم</span>
+                <select id="setJuzOld"></select>
+            </div>
+            <div class="row between">
+                <span>دورة الماضي القديم (بالأيام)</span>
+                <input type="number" id="cycOld" min="1" max="400" style="width:84px">
             </div>
             <div class="muted" id="gapsOldCalc"></div>
             <div class="row between">
@@ -424,13 +432,36 @@ h2.c-salah { color: #6d28d9; }
 (function () {
     'use strict';
     var KH_TOTAL = 604;
-    var APP_VERSION = '20.9';
+    var APP_VERSION = '20.10';
     var PAGE_CACHE = 'mo3tani-pages-v1';
     var KH_IMG = 'https://cdn.jsdelivr.net/gh/tarekeldeeb/madina_images@w1024/w1024_page';
     var KH_SURAHS = [[1, "الفاتحة", 1], [2, "البقرة", 2], [3, "آل عمران", 50], [4, "النساء", 77], [5, "المائدة", 106], [6, "الأنعام", 128], [7, "الأعراف", 151], [8, "الأنفال", 177], [9, "التوبة", 187], [10, "يونس", 208], [11, "هود", 221], [12, "يوسف", 235], [13, "الرعد", 249], [14, "ابراهيم", 255], [15, "الحجر", 262], [16, "النحل", 267], [17, "الإسراء", 282], [18, "الكهف", 293], [19, "مريم", 305], [20, "طه", 312], [21, "الأنبياء", 322], [22, "الحج", 332], [23, "المؤمنون", 342], [24, "النور", 350], [25, "الفرقان", 359], [26, "الشعراء", 367], [27, "النمل", 377], [28, "القصص", 385], [29, "العنكبوت", 396], [30, "الروم", 404], [31, "لقمان", 411], [32, "السجدة", 415], [33, "الأحزاب", 418], [34, "سبإ", 428], [35, "فاطر", 434], [36, "يس", 440], [37, "الصافات", 446], [38, "ص", 453], [39, "الزمر", 458], [40, "غافر", 467], [41, "فصلت", 477], [42, "الشورى", 483], [43, "الزخرف", 489], [44, "الدخان", 496], [45, "الجاثية", 499], [46, "الأحقاف", 502], [47, "محمد", 507], [48, "الفتح", 511], [49, "الحجرات", 515], [50, "ق", 518], [51, "الذاريات", 520], [52, "الطور", 523], [53, "النجم", 526], [54, "القمر", 528], [55, "الرحمن", 531], [56, "الواقعة", 534], [57, "الحديد", 537], [58, "المجادلة", 542], [59, "الحشر", 545], [60, "الممتحنة", 549], [61, "الصف", 551], [62, "الجمعة", 553], [63, "المنافقون", 554], [64, "التغابن", 556], [65, "الطلاق", 558], [66, "التحريم", 560], [67, "الملك", 562], [68, "القلم", 564], [69, "الحاقة", 566], [70, "المعارج", 568], [71, "نوح", 570], [72, "الجن", 572], [73, "المزمل", 574], [74, "المدثر", 575], [75, "القيامة", 577], [76, "الانسان", 578], [77, "المرسلات", 580], [78, "النبإ", 582], [79, "النازعات", 583], [80, "عبس", 585], [81, "التكوير", 586], [82, "الإنفطار", 587], [83, "المطففين", 587], [84, "الإنشقاق", 589], [85, "البروج", 590], [86, "الطارق", 591], [87, "الأعلى", 591], [88, "الغاشية", 592], [89, "الفجر", 593], [90, "البلد", 594], [91, "الشمس", 595], [92, "الليل", 595], [93, "الضحى", 596], [94, "الشرح", 596], [95, "التين", 597], [96, "العلق", 597], [97, "القدر", 598], [98, "البينة", 598], [99, "الزلزلة", 599], [100, "العاديات", 599], [101, "القارعة", 600], [102, "التكاثر", 600], [103, "العصر", 601], [104, "الهمزة", 601], [105, "الفيل", 601], [106, "قريش", 602], [107, "الماعون", 602], [108, "الكوثر", 602], [109, "الكافرون", 603], [110, "النصر", 603], [111, "المسد", 603], [112, "الإخلاص", 604], [113, "الفلق", 604], [114, "الناس", 604]];
     var KH_JUZZ = [1, 22, 42, 62, 82, 102, 121, 142, 162, 182, 201, 222, 242, 262, 282, 302, 322, 342, 362, 382, 402, 422, 442, 462, 482, 502, 522, 542, 562, 582];
     var GAP = [1, 3, 7, 14, 30, 60];
-    function gapsFor(cat) { var g = cat === 'o' ? settings.gapsOld : settings.gapsNew; return (g && g.length) ? g : [1, 3, 7, 14, 30, 60]; }
+function gapsFor(cat) {
+        var cyc = cat === 'o' ? (settings.cycOld || 0) : (settings.cycNew || 0);
+        if (cyc > 0) return [cyc];
+        var g = cat === 'o' ? settings.gapsOld : settings.gapsNew;
+        return (g && g.length) ? g : [1, 3, 7, 14, 30, 60];
+    }
+    function juzLimit(cat) { var v = cat === 'o' ? (settings.juzOld || 0) : (settings.juzNew || 0); return v > 0 ? v * 20 : 0; }
+    function catOrder(cat) {
+        var arr = [];
+        Object.keys(pages).forEach(function (k) { var r = pages[k]; if (r && (r.st || 0) >= 0 && (r.cat || 'n') === cat) arr.push(+k); });
+        return arr.sort(function (a, b) { return a - b; });
+    }
+    function cycleExcluded() {
+        var ex = null;
+        ['o', 'n'].forEach(function (cat) {
+            var lim = juzLimit(cat);
+            if (!lim) return;
+            var drop = catOrder(cat).slice(lim);
+            if (!drop.length) return;
+            if (!ex) ex = {};
+            drop.forEach(function (p) { ex[p] = 1; });
+        });
+        return ex;
+    }
     function maxStage(cat) { return gapsFor(cat).length; }
     function parseGaps(str) {
         if (!str) return null;
@@ -511,19 +542,22 @@ h2.c-salah { color: #6d28d9; }
         Object.keys(pages).forEach(function (k) { var r = pages[k]; if (r && r.st !== undefined && (r.st || 0) >= 0 && (r.cat || 'n') === cat) c++; });
         return c;
     }
-    function gapCalcText(cat) {
+function gapCalcText(cat) {
         var g = gapsFor(cat);
         var cyc = 0; g.forEach(function (x) { cyc += x; });
         var name = cat === 'o' ? 'الماضي القديم' : 'الماضي الجديد';
-        var cnt = catPagesCount(cat);
-        if (!cnt) return 'لسه مفيش صفحات مسجَّلة في ' + name + ' — أول ما تسجّل، هحسبلك هنا ورد المراجعة اليومي.';
+        var all = catPagesCount(cat);
+        if (!all) return 'لسه مفيش صفحات مسجَّلة في ' + name + ' — أول ما تسجّل، هحسبلك هنا ورد المراجعة اليومي.';
+        var lim = juzLimit(cat);
+        var cnt = lim ? Math.min(all, lim) : all;
         var rub3 = cnt / 2.5;
-        var juzN = Math.round(cnt / 20);
+        var juzN = Math.round(cnt / 20 * 10) / 10;
         var perDay = rub3 * g.length / cyc;
-        var juzTxt = juzN >= 1 ? ' (' + arCount(juzN, 'جزء واحد', 'جزأين', 'أجزاء', 'جزءًا') + ')' : '';
+        var perDayPages = Math.round(cnt * g.length / cyc * 10) / 10;
+        var juzTxt = juzN >= 1 ? (fmtHalf(juzN) + ' جزء') : '';
         var cntTxt = arCount(cnt, 'صفحة واحدة', 'صفحتين', 'صفحات', 'صفحة');
         var perDayTxt = (perDay > 0 && perDay < 0.5) ? 'أقل من نص ربع' : ('حوالي ' + fmtHalf(perDay) + ' ربع');
-        return name + ': ' + cntTxt + juzTxt + ' ≈ ' + fmtHalf(rub3) + ' ربع. بفتراتك دي بتتقسّم على دورة ' + cyc + ' يوم فيها ' + arCount(g.length, 'مراجعة واحدة', 'مراجتين', 'مراجعات', 'مراجعة') + ' — يعني ورد مراجعة ' + perDayTxt + ' كل يوم.';
+        return name + ': ' + (juzTxt ? juzTxt + ' (' + cntTxt + ')' : cntTxt) + ' ≈ ' + fmtHalf(rub3) + ' ربع — دورة ' + cyc + ' يوم — ورد المراجعة ' + perDayTxt + ' (≈ ' + fmtHalf(perDayPages) + ' صفحة) كل يوم.';
     }
     function renderGapCalcs() {
         var en = el('gapsNewCalc'); if (en) en.textContent = gapCalcText('n');
@@ -540,7 +574,7 @@ h2.c-salah { color: #6d28d9; }
     }
 
     var pages = {};
-    var settings = { start: 1, dailyNew: 1, unit: 'page', review: 'spaced', revUnit: 'rub3', reveal: 'gradual', gapsNew: [1, 3, 7, 14, 30, 60], gapsOld: [7, 30, 90], fontSize: 'm', fontW: 'reg', ringUnit: 'juz', catchDay: '', catchDays: [], startNew: '', startOld: '' };
+    var settings = { start: 1, dailyNew: 1, unit: 'page', review: 'spaced', revUnit: 'rub3', reveal: 'gradual', gapsNew: [1, 3, 7, 14, 30, 60], gapsOld: [7, 30, 90], fontSize: 'm', fontW: 'reg', ringUnit: 'juz', catchDay: '', catchDays: [], startNew: '', startOld: '', cycNew: 0, cycOld: 0, juzNew: 0, juzOld: 0 };
     var FONT_SIZES = { s: '15px', m: '17px', l: '20px', xl: '23px' };
     function syncNavPad() {
         var nav = document.querySelector('.navbar');
@@ -658,16 +692,19 @@ h2.c-salah { color: #6d28d9; }
     function duePages(day) {
         var t = day || todayStr();
         var out = [];
+        var ex = cycleExcluded();
         if (settings.review === 'weekly') {
             var weekAgo = addDays(t, -7);
             Object.keys(pages).forEach(function (k) {
                 var r = pages[k];
+                if (ex && ex[+k]) return;
                 if (r && (r.st || 0) >= 0 && (r.st || 0) < maxStage(r.cat || 'n') && r.memAt && r.memAt >= weekAgo) out.push({ p: +k, due: t, st: r.st || 0, near: true });
             });
             out.sort(function (a, b) { return a.p - b.p; });
             var oldest = null;
             Object.keys(pages).forEach(function (k) {
                 var r = pages[k];
+                if (ex && ex[+k]) return;
                 if (r && (r.st || 0) >= 0 && (r.st || 0) < maxStage(r.cat || 'n') && (!r.memAt || r.memAt < weekAgo)) {
                     if (!oldest || +k < oldest.p) oldest = { p: +k, due: r.memAt || '', st: r.st || 0, near: false };
                 }
@@ -677,6 +714,7 @@ h2.c-salah { color: #6d28d9; }
         }
         Object.keys(pages).forEach(function (k) {
             var r = pages[k];
+            if (ex && ex[+k]) return;
             if (r && r.due && r.due <= t && (r.st || 0) >= 0 && (r.st || 0) < maxStage(r.cat || 'n')) out.push({ p: +k, due: r.due, st: r.st || 0, near: true });
         });
         out.sort(function (a, b) { return a.due < b.due ? -1 : a.due > b.due ? 1 : a.p - b.p; });
@@ -930,8 +968,10 @@ h2.c-salah { color: #6d28d9; }
         el('setReveal').value = settings.reveal;
         el('customRow').style.display = settings.dailyNew === 'custom' ? 'flex' : 'none';
         el('setDailyN').value = String(settings.dailyNewN || 3);
-        el('gapsNewText').value = (settings.gapsNew || []).join(',');
-        el('gapsOldText').value = (settings.gapsOld || []).join(',');
+        fillJuzSelect('setJuzNew', settings.juzNew || 0, catPagesCount('n'));
+        fillJuzSelect('setJuzOld', settings.juzOld || 0, catPagesCount('o'));
+        el('cycNew').value = settings.cycNew || sumGaps(settings.gapsNew) || 60;
+        el('cycOld').value = settings.cycOld || sumGaps(settings.gapsOld) || 120;
         renderCatchChips();
         renderGapCalcs();
         el('startNew').value = settings.startNew || '';
@@ -950,16 +990,19 @@ h2.c-salah { color: #6d28d9; }
     function overduePages() {
         var t = todayStr();
         var out = [];
+        var ex = cycleExcluded();
         if (settings.review === 'weekly') {
             var weekAgo = addDays(t, -7);
             Object.keys(pages).forEach(function (k) {
                 var r = pages[k];
+                if (ex && ex[+k]) return;
                 if (r && (r.st || 0) >= 0 && (r.st || 0) < maxStage(r.cat || 'n') && (!r.memAt || r.memAt < weekAgo)) out.push(+k);
             });
             return out.sort(function (a, b) { return a - b; });
         }
         Object.keys(pages).forEach(function (k) {
             var r = pages[k];
+            if (ex && ex[+k]) return;
             if (r && r.due && r.due <= t && (r.st || 0) >= 0 && (r.st || 0) < maxStage(r.cat || 'n')) out.push(+k);
         });
         return out.sort(function (a, b) { var da = pages[String(a)].due, db = pages[String(b)].due; return da < db ? -1 : da > db ? 1 : a - b; });
@@ -1030,14 +1073,14 @@ h2.c-salah { color: #6d28d9; }
         var pct = totMem * 100 / KH_TOTAL;
         var pctTxt = pct >= 10 ? String(Math.round(pct)) : (pct > 0 ? String(Math.round(pct * 10) / 10) : '0');
         var juzTxt = fmtHalf(totMem / 20.1);
-        var svg = '<svg viewBox="0 0 100 100" width="118" height="118" role="img" aria-label="نسبة المحفوظ من القرآن">' +
+        var svg = '<svg viewBox="0 0 100 100" width="128" height="128" role="img" aria-label="نسبة المحفوظ من القرآن">' +
             '<circle cx="50" cy="50" r="' + r + '" fill="none" stroke="#ece5d0" stroke-width="' + sw + '"/>' +
             (part ? '<path d="' + part + '" fill="none" stroke="#e0a92e" stroke-width="' + sw + '"/>' : '') +
             (full ? '<path d="' + full + '" fill="none" stroke="#0e7a44" stroke-width="' + sw + '"/>' : '') +
             (mast ? '<path d="' + mast + '" fill="none" stroke="#0f766e" stroke-width="' + sw + '"/>' : '') +
-            '<text x="50" y="49" text-anchor="middle" font-size="14" font-weight="700" fill="#17255c">' + pctTxt + '٪</text>' +
-            '<text x="50" y="60" text-anchor="middle" font-size="6.4" fill="#7a7355">من القرآن</text>' +
-            '<text x="50" y="69" text-anchor="middle" font-size="6" fill="#7a7355">≈ ' + juzTxt + ' جزء</text>' +
+            '<text x="50" y="49" text-anchor="middle" font-size="20" font-weight="700" fill="#17255c">' + pctTxt + '٪</text>' +
+            '<text x="50" y="60" text-anchor="middle" font-size="7.4" fill="#7a7355">من القرآن</text>' +
+            '<text x="50" y="69" text-anchor="middle" font-size="6.8" fill="#7a7355">≈ ' + juzTxt + ' جزء</text>' +
             '</svg>';
         box.innerHTML = '<div style="display:flex;justify-content:center">' + svg + '</div>';
     }
@@ -1508,8 +1551,30 @@ h2.c-salah { color: #6d28d9; }
             setTimeout(function () { el(btnId).textContent = 'حفظ'; }, 1500);
         });
     }
-    bindGapText('gapsNewText', 'gapsNewSave', 'gapsNew');
-    bindGapText('gapsOldText', 'gapsOldSave', 'gapsOld');
+    function sumGaps(g) { var t = 0; (g || []).forEach(function (x) { t += x; }); return t; }
+    function fillJuzSelect(id, cur, cnt) {
+        var sel = el(id);
+        if (!sel) return;
+        var maxJ = Math.max(1, Math.round(cnt / 20));
+        var h = '<option value="0">كل الأجزاء (' + maxJ + ')</option>';
+        for (var j = 1; j <= maxJ; j++) h += '<option value="' + j + '">' + j + ' أجزاء</option>';
+        sel.innerHTML = h;
+        sel.value = String(cur > maxJ ? maxJ : cur);
+    }
+    function bindCycle(selId, cycId, juzKey, cycKey) {
+        el(selId).addEventListener('change', function () {
+            settings[juzKey] = parseInt(el(selId).value, 10) || 0;
+            saveSettings(); render();
+        });
+        el(cycId).addEventListener('change', function () {
+            var v = parseInt(el(cycId).value, 10);
+            if (!(v >= 1)) { el(cycId).value = settings[cycKey] || 30; return; }
+            settings[cycKey] = Math.min(v, 400);
+            saveSettings(); render();
+        });
+    }
+    bindCycle('setJuzNew', 'cycNew', 'juzNew', 'cycNew');
+    bindCycle('setJuzOld', 'cycOld', 'juzOld', 'cycOld');
     document.querySelectorAll('#segNav button').forEach(function (b) {
         b.addEventListener('click', function () { settings.seg = b.getAttribute('data-seg'); saveSettings(); applySeg(); });
     });
