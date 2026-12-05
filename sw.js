@@ -1,6 +1,6 @@
-var SHELL_CACHE = 'rihlati-shell-v20zs';
+var SHELL_CACHE = 'rihlati-shell-v20zt';
 var PAGE_CACHE = 'mo3tani-pages-v1';
-var SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg'];
+var SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'icon-512-maskable.png'];
 
 self.addEventListener('install', function (e) {
     e.waitUntil(caches.open(SHELL_CACHE).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));
