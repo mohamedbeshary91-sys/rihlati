@@ -1597,23 +1597,11 @@ function rangePageBounds(cat) {
             var r = pages[k];
             if (r && (r.st || 0) >= 0 && !r.due) { r.due = todayStr(); fixed++; }
         });
-        var t0 = todayStr();
-        ['o', 'n'].forEach(function (cat) {
-            var D = cat === 'o' ? (settings.cycOld || 0) : (settings.cycNew || 0);
-            if (!D) D = sumGaps(gapsFor(cat)) || 0;
-            if (!D) return;
-            var list = cycleList(cat).filter(function (pp) { var rr = pages[String(pp)]; return rr && (rr.st || 0) === 0; });
-            if (!list.length) return;
-            var start = (cat === 'o' ? settings.startOld : settings.startNew) || t0;
-            if (start < t0) start = t0;
-            list.forEach(function (pp, i) { pages[String(pp)].due = addDays(start, Math.floor(i * D / list.length)); });
-            fixed += list.length;
-        });
         if (fixed) savePages();
         applyTypography();
         render();
         var info = el('refreshInfo');
-        if (info) info.textContent = fixed ? ('تم التحديث ✓ — اتظبط ' + fixed + ' صفحة كانت من غير موعد مراجعة.') : 'تم التحديث ✓ — مفيش حاجة معلقة.';
+        if (info) info.textContent = fixed ? ('تم التحديث ✓ — اتظبط ' + fixed + ' صفحة كانت من غير موعد مراجعة.') : 'تم التحديث ✓ — البيانات محدثة بالفعل.';
     });
     document.querySelectorAll('.navbar button').forEach(function (b) {
         b.addEventListener('click', function () { view = b.getAttribute('data-view'); render(); });
@@ -2109,6 +2097,36 @@ function rangePageBounds(cat) {
         settings.mig2016 = true;
         saveSettings();
     })();
+    (function () {
+        if (settings.mig2017) return;
+        var changed = false;
+        ['o', 'n'].forEach(function (cat) {
+            var mn = 99, mx = 0;
+            Object.keys(pages).forEach(function (k) {
+                var r = pages[k];
+                if (!r || (r.st || 0) < 0 || (r.cat || 'n') !== cat) return;
+                var j = juzOf(+k);
+                if (j < mn) mn = j;
+                if (j > mx) mx = j;
+            });
+            if (!mx) return;
+            var f = cat === 'o' ? settings.juzOldFrom : settings.juzNewFrom;
+            var t = cat === 'o' ? settings.juzOldTo : settings.juzNewTo;
+            if (!f || f > mn || !t || t < mx) {
+                if (cat === 'o') {
+                    settings.juzOldFrom = Math.min(f || mn, mn);
+                    settings.juzOldTo = Math.max(t || mx, mx);
+                } else {
+                    settings.juzNewFrom = Math.min(f || mn, mn);
+                    settings.juzNewTo = Math.max(t || mx, mx);
+                }
+                changed = true;
+            }
+        });
+        if (changed) saveSettings();
+        settings.mig2017 = true;
+        saveSettings();
+    })();
     render();
     document.documentElement.setAttribute('data-ver', APP_VERSION);
     if (el('appVer')) el('appVer').textContent = '';
@@ -2136,4 +2154,4 @@ function rangePageBounds(cat) {
 })();
 </script>
 </body>
-        </html>
+            </html>
