@@ -1,4 +1,4 @@
-var SHELL_CACHE = 'rihlati-shell-v20zv';
+var SHELL_CACHE = 'rihlati-shell-v20zw';
 var PAGE_CACHE = 'mo3tani-pages-v1';
 var SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'icon-512-maskable.png'];
 
@@ -30,7 +30,7 @@ self.addEventListener('fetch', function (e) {
     var isNav = e.request.mode === 'navigate';
     var isManifest = url.indexOf('manifest.webmanifest') > -1;
     if (isNav || isManifest) {
-        e.respondWith(fetch(e.request).then(function (resp) {
+        e.respondWith(fetch(e.request, { cache: 'reload' }).then(function (resp) {
             if (resp && resp.ok) {
                 var cl2 = resp.clone();
                 caches.open(SHELL_CACHE).then(function (c) { c.put(e.request, cl2); });
