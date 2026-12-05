@@ -170,6 +170,13 @@ h2.c-salah { color: #6d28d9; }
 .revmore > summary::after { content: " \25BE"; font-size: 0.8em; color: #8a7f66; }
 .revmore[open] > summary::after { content: " \25B4"; }
 .revdone { width: 100%; }
+.gridwrap { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 8px; }
+.gcell { border: 1px solid #e3dcc4; background: #faf7ef; color: #6b6252; border-radius: 10px; padding: 9px 0; font-size: 0.85rem; font-weight: 800; text-align: center; cursor: pointer; }
+.gcell.r { background: #fde8e4; border-color: #f3b8ab; color: #a5321f; }
+.gcell.d { background: #e4f5e9; border-color: #a9d9ba; color: #0a5c33; }
+.glegend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 0.8rem; color: #6b6252; margin-top: 8px; }
+.gdot { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-inline-end: 4px; vertical-align: middle; }
+.undorow { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #fff8e6; border: 1px solid #ecdcae; border-radius: 10px; padding: 6px 10px; font-size: 0.88rem; color: #6b6252; margin-bottom: 6px; }
 </style>
 </head>
 <body>
@@ -220,6 +227,7 @@ h2.c-salah { color: #6d28d9; }
                 <button class="btn" id="btnDelRange" style="border-color:#e8c88a;color:#92400e">احذف النطاق</button>
             </details>
         </div>
+        <div class="card" data-seg="goal" id="gridCard"></div>
         <div class="card" data-seg="today">
             <h2 style="color:#17255c">قرآنك محفوظك — نسبة المحفوظ</h2>
             <div id="ringBox"></div>
@@ -242,6 +250,7 @@ h2.c-salah { color: #6d28d9; }
             <div id="planNew"></div>
         </div>
         <div id="catchAsk" data-seg="review"></div>
+        <div id="undoBox" data-seg="review"></div>
         <div class="card" data-seg="review">
             <h2 class="c-rev">مراجعة اليوم</h2>
             <div id="planRev"></div>
@@ -314,24 +323,6 @@ h2.c-salah { color: #6d28d9; }
                         <option value="weekly">حلقة أسبوعية</option>
                     </select>
                 </div>
-                <div class="row between">
-                    <span>وحدة مراجعة القديم</span>
-                    <select id="setRevUnitOld">
-                        <option value="juz">بالأجزاء (جزء = 20 صفحة)</option>
-                        <option value="hizb">بالأحزاب (حزب = 10 صفحات)</option>
-                        <option value="rub3">بالأرباع (ربع الحزب = 2.5 صفحة)</option>
-                        <option value="page">بالصفحات</option>
-                    </select>
-                </div>
-                <div class="row between">
-                    <span>وحدة مراجعة الجديد</span>
-                    <select id="setRevUnitNew">
-                        <option value="hizb">بالأحزاب (حزب = 10 صفحات)</option>
-                        <option value="juz">بالأجزاء (جزء = 20 صفحة)</option>
-                        <option value="rub3">بالأرباع (ربع الحزب = 2.5 صفحة)</option>
-                        <option value="page">بالصفحات</option>
-                    </select>
-                </div>
                 <div class="row" style="margin-top:6px">
                     <button class="btn btn-small" id="btnResetReview" style="border-color:#e8c88a;color:#92400e">تصفير المراجعات</button>
                 </div>
@@ -363,7 +354,9 @@ h2.c-salah { color: #6d28d9; }
                 <button class="btn btn-soft" id="btnMastered">متقنة</button>
                 <button class="btn btn-soft" id="btnWeak">☆ علّم كموضع ضعف</button>
                 <button class="btn btn-soft" id="btnResetPage">إعادة ضبط</button>
-                <button class="btn btn-soft" id="btnTestThis">اختبر نفسك</button>
+            </div>
+            <div class="row" style="margin-top:6px">
+                <button class="btn btn-soft" id="btnTestThis" style="width:100%">اختبر نفسك</button>
             </div>
         </div>
     </section>
@@ -510,7 +503,7 @@ h2.c-salah { color: #6d28d9; }
 (function () {
     'use strict';
     var KH_TOTAL = 604;
-    var APP_VERSION = '20.21';
+    var APP_VERSION = '20.22';
     var PAGE_CACHE = 'mo3tani-pages-v1';
     var KH_IMG = 'https://cdn.jsdelivr.net/gh/tarekeldeeb/madina_images@w1024/w1024_page';
     var KH_SURAHS = [[1, "الفاتحة", 1], [2, "البقرة", 2], [3, "آل عمران", 50], [4, "النساء", 77], [5, "المائدة", 106], [6, "الأنعام", 128], [7, "الأعراف", 151], [8, "الأنفال", 177], [9, "التوبة", 187], [10, "يونس", 208], [11, "هود", 221], [12, "يوسف", 235], [13, "الرعد", 249], [14, "ابراهيم", 255], [15, "الحجر", 262], [16, "النحل", 267], [17, "الإسراء", 282], [18, "الكهف", 293], [19, "مريم", 305], [20, "طه", 312], [21, "الأنبياء", 322], [22, "الحج", 332], [23, "المؤمنون", 342], [24, "النور", 350], [25, "الفرقان", 359], [26, "الشعراء", 367], [27, "النمل", 377], [28, "القصص", 385], [29, "العنكبوت", 396], [30, "الروم", 404], [31, "لقمان", 411], [32, "السجدة", 415], [33, "الأحزاب", 418], [34, "سبإ", 428], [35, "فاطر", 434], [36, "يس", 440], [37, "الصافات", 446], [38, "ص", 453], [39, "الزمر", 458], [40, "غافر", 467], [41, "فصلت", 477], [42, "الشورى", 483], [43, "الزخرف", 489], [44, "الدخان", 496], [45, "الجاثية", 499], [46, "الأحقاف", 502], [47, "محمد", 507], [48, "الفتح", 511], [49, "الحجرات", 515], [50, "ق", 518], [51, "الذاريات", 520], [52, "الطور", 523], [53, "النجم", 526], [54, "القمر", 528], [55, "الرحمن", 531], [56, "الواقعة", 534], [57, "الحديد", 537], [58, "المجادلة", 542], [59, "الحشر", 545], [60, "الممتحنة", 549], [61, "الصف", 551], [62, "الجمعة", 553], [63, "المنافقون", 554], [64, "التغابن", 556], [65, "الطلاق", 558], [66, "التحريم", 560], [67, "الملك", 562], [68, "القلم", 564], [69, "الحاقة", 566], [70, "المعارج", 568], [71, "نوح", 570], [72, "الجن", 572], [73, "المزمل", 574], [74, "المدثر", 575], [75, "القيامة", 577], [76, "الانسان", 578], [77, "المرسلات", 580], [78, "النبإ", 582], [79, "النازعات", 583], [80, "عبس", 585], [81, "التكوير", 586], [82, "الإنفطار", 587], [83, "المطففين", 587], [84, "الإنشقاق", 589], [85, "البروج", 590], [86, "الطارق", 591], [87, "الأعلى", 591], [88, "الغاشية", 592], [89, "الفجر", 593], [90, "البلد", 594], [91, "الشمس", 595], [92, "الليل", 595], [93, "الضحى", 596], [94, "الشرح", 596], [95, "التين", 597], [96, "العلق", 597], [97, "القدر", 598], [98, "البينة", 598], [99, "الزلزلة", 599], [100, "العاديات", 599], [101, "القارعة", 600], [102, "التكاثر", 600], [103, "العصر", 601], [104, "الهمزة", 601], [105, "الفيل", 601], [106, "قريش", 602], [107, "الماعون", 602], [108, "الكوثر", 602], [109, "الكافرون", 603], [110, "النصر", 603], [111, "المسد", 603], [112, "الإخلاص", 604], [113, "الفلق", 604], [114, "الناس", 604]];
@@ -791,7 +784,7 @@ function rangePageBounds(cat) {
     }
 
     var pages = {};
-    var settings = { start: 1, dailyNew: 1, unit: 'page', review: 'spaced', revUnit: 'juz', revUnitOld: 'juz', revUnitNew: 'hizb', reveal: 'gradual', gapsNew: [1, 3, 7, 14, 30, 60], gapsOld: [7, 30, 90], fontSize: 'm', fontW: 'reg', ringUnit: 'juz', catchDay: '', catchDays: [], catchSkip: '', catchYes: '', catchEvery: 0, catchAnchor: '', startNew: '', startOld: '', cycNew: 0, cycOld: 0, juzNewFrom: 0, juzNewTo: 0, juzOldFrom: 0, juzOldTo: 0 };
+    var settings = { start: 1, dailyNew: 1, unit: 'page', review: 'spaced', revUnit: 'juz', revUnitOld: 'juz', revUnitNew: 'hizb', reveal: 'gradual', gapsNew: [1, 3, 7, 14, 30, 60], gapsOld: [7, 30, 90], fontSize: 'm', fontW: 'reg', ringUnit: 'juz', catchDay: '', catchDays: [], catchSkip: '', catchYes: '', catchEvery: 0, catchAnchor: '', startNew: '', startOld: '', goalGridUnit: 'juz', cycNew: 0, cycOld: 0, juzNewFrom: 0, juzNewTo: 0, juzOldFrom: 0, juzOldTo: 0 };
     var FONT_SIZES = { s: '15px', m: '17px', l: '20px', xl: '23px' };
     function syncNavPad() {
         var nav = document.querySelector('.navbar');
@@ -1226,8 +1219,6 @@ function rangePageBounds(cat) {
         el('setDaily').value = String(settings.dailyNew);
         el('setUnit').value = settings.unit;
         el('setReview').value = settings.review;
-        el('setRevUnitOld').value = settings.revUnitOld || 'juz';
-        el('setRevUnitNew').value = settings.revUnitNew || 'hizb';
         el('setReveal').value = settings.reveal;
         el('customRow').style.display = settings.dailyNew === 'custom' ? 'flex' : 'none';
         el('setDailyN').value = String(settings.dailyNewN || 3);
@@ -1460,7 +1451,7 @@ function rangePageBounds(cat) {
                 if (o.late) sub += ' • فيها متأخر';
                 var wb = o.weak ? ' <span class="badge b-r">ضعف</span>' : '';
                 return '<div class="planitem ' + (catOld ? 'old' : 'rev') + '"><div><div class="pi-name">جزء ' + o.j + wb + '</div><div class="pi-sub">' + sub + '</div></div>' +
-                    '<button class="btn btn-primary btn-small" data-revd="' + o.list.join(',') + '">✓ تم</button></div>';
+                    '<button class="btn btn-primary btn-small" data-revd="' + o.list.join(',') + '" data-revlbl="جزء ' + o.j + '">✓ تم</button></div>';
             }
             function hizbItem(o, catOld) {
                 var hb = hizbBounds((o.list[0] || 1));
@@ -1470,7 +1461,7 @@ function rangePageBounds(cat) {
                 if (o.late) sub += ' • فيها متأخر';
                 var wb = o.weak ? ' <span class="badge b-r">ضعف</span>' : '';
                 return '<div class="planitem ' + (catOld ? 'old' : 'rev') + '"><div><div class="pi-name">حزب ' + o.h + wb + '</div><div class="pi-sub">' + sub + '</div></div>' +
-                    '<button class="btn btn-primary btn-small" data-revd="' + o.list.join(',') + '">✓ تم</button></div>';
+                    '<button class="btn btn-primary btn-small" data-revd="' + o.list.join(',') + '" data-revlbl="حزب ' + o.h + '">✓ تم</button></div>';
             }
             function revItemPage(d) {
                 var late;
@@ -1478,13 +1469,13 @@ function rangePageBounds(cat) {
                 else late = d.due < todayStr() ? '<div class="due-late">مستحقة منذ ' + d.due + '</div>' : '<div class="pi-sub">مستحقة اليوم</div>';
                 var weakB = weakP(d.p) ? ' <span class="badge b-r">ضعف</span>' : '';
                 return '<div class="planitem ' + (isOldP(d.p) ? 'old' : 'rev') + '"><div><div class="pi-name">' + fmtPage(d.p) + weakB + '</div>' + late + '</div>' +
-                    '<button class="btn btn-primary btn-small" data-revd="' + d.p + '">✓ تم</button></div>';
+                    '<button class="btn btn-primary btn-small" data-revd="' + d.p + '" data-revlbl="صفحة ' + d.p + '">✓ تم</button></div>';
             }
             function buildSection(catOld) {
                 var title = catOld ? 'مراجعة الماضي القديم' : 'مراجعة الماضي الجديد';
                 var part = due.filter(function (d) { return isOldP(d.p) === !!catOld; });
                 var body = '', count = 0;
-                var unit = catOld ? (settings.revUnitOld || 'juz') : (settings.revUnitNew || 'hizb');
+                var unit = 'hizb';
                 if (!part.length) {
                     if (catOld) {
                         body = '<div class="muted" style="padding:6px 2px">مفيش مراجعة مستحقة النهارده.</div>';
@@ -1553,7 +1544,7 @@ function rangePageBounds(cat) {
                         if (q.late) sub += ' • فيها متأخر';
                         var wb = q.weak ? ' <span class="badge b-r">ضعف</span>' : '';
                         return '<div class="planitem ' + (catOld ? 'old' : 'rev') + '"><div><div class="pi-name">' + q.b.label + wb + '</div><div class="pi-sub">' + sub + '</div></div>' +
-                            '<button class="btn btn-primary btn-small" data-revd="' + q.list.join(',') + '">✓ تم</button></div>';
+                            '<button class="btn btn-primary btn-small" data-revd="' + q.list.join(',') + '" data-revlbl="' + q.b.label + '">✓ تم</button></div>';
                     }).join('');
                 } else {
                     count = part.length;
@@ -1678,6 +1669,78 @@ function rangePageBounds(cat) {
         el('btnTestNext').disabled = testIdx >= testQueue.length - 1;
     }
 
+    var UNDO_KEY = 'hifz.undo.v1';
+    function undoLoad() { try { return JSON.parse(localStorage.getItem(UNDO_KEY) || '[]') || []; } catch (e) { return []; } }
+    function undoSave(a) { try { localStorage.setItem(UNDO_KEY, JSON.stringify(a.slice(0, 8))); } catch (e) { } }
+    function snapshotPages(list) {
+        var s = {};
+        list.forEach(function (p) { s[String(p)] = pages[String(p)] ? JSON.parse(JSON.stringify(pages[String(p)])) : null; });
+        return s;
+    }
+    function pushUndo(lbl, snap) {
+        var a = undoLoad();
+        a.unshift({ id: 'u' + Date.now() + Math.floor(Math.random() * 1000), lbl: lbl, at: todayStr(), snap: snap });
+        undoSave(a);
+    }
+    function undoOne(id) {
+        var keep = [];
+        undoLoad().forEach(function (u) {
+            if (u.id !== id) { keep.push(u); return; }
+            Object.keys(u.snap).forEach(function (k) {
+                if (u.snap[k]) pages[k] = u.snap[k]; else delete pages[k];
+            });
+        });
+        undoSave(keep);
+        savePages(); render();
+    }
+    function renderUndo() {
+        var box = el('undoBox'); if (!box) return;
+        var tdy = todayStr();
+        var a = undoLoad().filter(function (u) { return u.at === tdy; }).slice(0, 3);
+        if (!a.length) { box.innerHTML = ''; return; }
+        box.innerHTML = a.map(function (u) {
+            return '<div class="undorow"><span>علّمت ' + u.lbl + ' — تحب ترجّعها؟</span><button class="btn btn-small" data-undo="' + u.id + '">رجّعها</button></div>';
+        }).join('');
+    }
+    function gridUnitBounds(u) {
+        if ((settings.goalGridUnit || 'juz') === 'hizb') {
+            var first = 1;
+            for (var p = 1; p <= KH_TOTAL; p++) { if (hizbOf(p) === u) { first = p; break; } }
+            var hb = hizbBounds(first);
+            return { start: hb.start, end: hb.end, lbl: 'حزب ' + u };
+        }
+        return { start: KH_JUZZ[u - 1], end: juzEndPage(u), lbl: 'جزء ' + u };
+    }
+    function gridState(u) {
+        var b = gridUnitBounds(u), reg = 0, done = 0, tot = b.end - b.start + 1;
+        for (var p = b.start; p <= b.end; p++) {
+            var r = pages[String(p)];
+            if (!r || r.st === undefined) continue;
+            reg++;
+            if ((r.st || 0) >= maxStage(r.cat || 'n')) done++;
+        }
+        return { b: b, reg: reg, done: done, tot: tot };
+    }
+    function renderGrid() {
+        var box = el('gridCard'); if (!box) return;
+        var gu = settings.goalGridUnit || 'juz';
+        var n = gu === 'hizb' ? 60 : 30;
+        var cells = '';
+        for (var u = 1; u <= n; u++) {
+            var st = gridState(u);
+            var cls = st.reg === 0 ? '' : (st.done === st.tot ? ' d' : ' r');
+            cells += '<button type="button" class="gcell' + cls + '" data-gcell="' + u + '">' + u + '</button>';
+        }
+        box.innerHTML = '<h2>الإحصائية</h2>' +
+            '<div class="row between"><span class="muted">اعرضها</span><select id="gridUnit">' +
+            '<option value="juz"' + (gu === 'juz' ? ' selected' : '') + '>بالأجزاء (30 مربع)</option>' +
+            '<option value="hizb"' + (gu === 'hizb' ? ' selected' : '') + '>بالأحزاب (60 مربع)</option></select></div>' +
+            '<div class="gridwrap">' + cells + '</div>' +
+            '<div class="glegend"><span><i class="gdot" style="background:#faf7ef;border:1px solid #e3dcc4"></i>لسه مش مسجّل</span>' +
+            '<span><i class="gdot" style="background:#fde8e4;border:1px solid #f3b8ab"></i>علّمته محفوظ</span>' +
+            '<span><i class="gdot" style="background:#e4f5e9;border:1px solid #a9d9ba"></i>خلص</span></div>' +
+            '<div class="muted" style="font-size:12px;margin-top:6px">دوس على المربع يعلّمه محفوظ (وبيتسجل في المحفوظ والمراجعة مع بعض)، ودوس تاني تشيل التعليم.</div>';
+    }
     function render() {
         ['home', 'mushaf', 'test', 'progress'].forEach(function (v) {
             el('view-' + v).style.display = v === view ? 'flex' : 'none';
@@ -1688,6 +1751,8 @@ function rangePageBounds(cat) {
         });
         renderSummary();
         renderGoal();
+        renderGrid();
+        renderUndo();
         renderSalah();
         renderRing();
         applySeg();
@@ -1731,6 +1796,10 @@ function rangePageBounds(cat) {
         step();
     }
 
+    document.addEventListener('change', function (ev) {
+        var t = ev.target;
+        if (t && t.id === 'gridUnit') { settings.goalGridUnit = t.value; saveSettings(); render(); }
+    });
     el('btnRefresh').addEventListener('click', function () {
         try { var pp = JSON.parse(localStorage.getItem(PAGES_KEY) || '{}'); if (pp) pages = pp; } catch (e) {}
         try { var ss = JSON.parse(localStorage.getItem(SETTINGS_KEY) || 'null'); if (ss) { for (var k in ss) settings[k] = ss[k]; } } catch (e) {}
@@ -1994,7 +2063,24 @@ function rangePageBounds(cat) {
             var allDue = duePages();
             if (!allDue.length) return;
             if (!confirm('تأكيد: خلّصت كل مراجعات النهارده (' + allDue.length + ' صفحة)؟')) return;
+            pushUndo('كل مراجعة اليوم (' + allDue.length + ' صفحة)', snapshotPages(allDue.map(function (d) { return d.p; })));
             allDue.forEach(function (d) { grade(d.p, true); });
+            render();
+            return;
+        }
+        var uid = t.getAttribute('data-undo');
+        if (uid) { undoOne(uid); return; }
+        var gcl = t.getAttribute('data-gcell');
+        if (gcl) {
+            var gu = parseInt(gcl, 10), gs = gridState(gu);
+            if (gs.reg === 0) {
+                recordRange(gs.b.start, gs.b.end, 'o');
+                syncRangesAndSchedule();
+            } else {
+                if (!confirm('أشيل تعليم ' + gs.b.lbl + '؟ هيتشال تسجيل صفحاته ومراجعتها.')) return;
+                for (var gp = gs.b.start; gp <= gs.b.end; gp++) delete pages[String(gp)];
+                savePages();
+            }
             render();
             return;
         }
@@ -2009,7 +2095,9 @@ function rangePageBounds(cat) {
         }
         var rd = t.getAttribute('data-revd');
         if (rd) {
-            rd.split(',').forEach(function (x) { var p = parseInt(x, 10); if (p >= 1 && p <= KH_TOTAL) grade(p, true); });
+            var plist = rd.split(',').map(function (x) { return parseInt(x, 10); }).filter(function (x) { return x >= 1 && x <= KH_TOTAL; });
+            pushUndo(t.getAttribute('data-revlbl') || (plist.length + ' صفحة'), snapshotPages(plist));
+            plist.forEach(function (p) { grade(p, true); });
             render();
             return;
         }
@@ -2171,8 +2259,6 @@ function rangePageBounds(cat) {
         saveSettings(); render();
     });
     el('setUnit').addEventListener('change', function () { settings.unit = el('setUnit').value; saveSettings(); render(); });
-    el('setRevUnitOld').addEventListener('change', function () { settings.revUnitOld = el('setRevUnitOld').value; saveSettings(); render(); });
-    el('setRevUnitNew').addEventListener('change', function () { settings.revUnitNew = el('setRevUnitNew').value; saveSettings(); render(); });
     el('btnResetReview').addEventListener('click', function () {
         var n = 0;
         Object.keys(pages).forEach(function (k) { if (pages[k] && pages[k].st !== undefined) n++; });
