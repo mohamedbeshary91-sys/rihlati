@@ -528,6 +528,15 @@ h2.c-salah { color: #6d28d9; }
         if (t < f) t = f;
         return { from: f, to: t, mn: b.mn, mx: b.mx };
     }
+    function lateOnly() {
+        var t = todayStr();
+        return overduePages().filter(function (p) {
+            var r = pages[String(p)];
+            if (!r) return false;
+            if (settings.review === 'weekly') return true;
+            return !!r.due && r.due < t;
+        });
+    }
     function cycleExcluded() {
         var ex = null;
         ['o', 'n'].forEach(function (cat) {
@@ -1300,7 +1309,7 @@ function rangePageBounds(cat) {
             var od = overduePages();
             var skipToday = (settings.catchSkip === todayStr());
             var ch = '<div class="card" style="border-color:#f0d9ae;background:#fdf6e3"><div class="row between" style="align-items:center"><h2 style="color:#92400e;margin:0">المراجعة المتأخرة</h2>' +
-                (od.length ? '<button class="btn btn-small" data-catchzero="1" style="border-color:#e8c88a;color:#92400e">تصفير</button>' : '') + '</div>';
+                (lateOnly().length ? '<button class="btn btn-small" data-catchzero="1" style="border-color:#e8c88a;color:#92400e">تصفير</button>' : '') + '</div>';
             if (!od.length) {
                 ch += '<div>لا مراجعات متأخرة الآن ✓</div>';
             } else {
@@ -1793,10 +1802,17 @@ function rangePageBounds(cat) {
             return;
         }
         if (t.getAttribute('data-catchzero')) {
-            var odz = overduePages();
+            var odz = lateOnly();
             if (!odz.length) return;
             var Dz = Math.max(settings.cycOld || 0, settings.cycNew || 0) || 30;
-            catchup(Dz);
+            var tz = todayStr();
+            odz.forEach(function (pp, i) {
+                var rr = pages[String(pp)];
+                if (!rr) return;
+                if (settings.review === 'weekly') rr.memAt = addDays(tz, -(Dz - 1 - Math.floor(i * Dz / odz.length)));
+                rr.due = addDays(tz, Math.floor(i * Dz / odz.length));
+            });
+            savePages();
             render();
             return;
         }
@@ -2120,4 +2136,4 @@ function rangePageBounds(cat) {
 })();
 </script>
 </body>
-    </html>
+        </html>
