@@ -114,6 +114,28 @@ h2.c-salah { color: #6d28d9; }
 .revset .muted { font-size: 0.9rem; line-height: 1.9; color: #6f684f; }
 .revset .chip { font-size: 0.92rem; font-weight: 700; }
 .revset input, .revset select, .revset button { font-size: 0.98rem; }
+
+/* v20.11 — إعدادات المراجعة: كروت هادية */
+.revset { gap: 12px; }
+.revcard { border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 9px; }
+.rev-old { background: #f4f0fb; border: 1px solid #ded2f2; }
+.rev-new { background: #eef7f5; border: 1px solid #cfe6e1; }
+.rev-days { background: #fdf7ea; border: 1px solid #f0dfbe; }
+.revhead { font-weight: 800; font-size: 1.02rem; }
+.rev-old .revhead { color: #5b3f8f; }
+.rev-new .revhead { color: #0f766e; }
+.rev-days .revhead { color: #92400e; }
+.revrow { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.revlbl { color: #6b6252; font-size: 0.95rem; }
+.revval { display: flex; align-items: center; gap: 6px; }
+.revval select, .revval input { font-size: 0.98rem; padding: 6px 8px; }
+.revval input[type=number] { width: 72px; text-align: center; }
+.revval input[type=date] { max-width: 150px; }
+.revunit, .revdash { color: #7a7355; font-size: 0.9rem; }
+.revline { font-size: 0.86rem; color: #6f684f; line-height: 1.6; min-height: 0; }
+.revmore { border-top: 1px dashed #e3dcc4; padding-top: 8px; }
+.revmore > summary { cursor: pointer; color: #6b6252; font-size: 0.95rem; font-weight: 700; list-style: none; }
+.revdone { width: 100%; }
 </style>
 </head>
 <body>
@@ -192,77 +214,70 @@ h2.c-salah { color: #6d28d9; }
         <div id="catchupBox" data-seg="review"></div>
         <details class="card revset" data-seg="review" id="revSettings">
             <summary>إعدادات المراجعة 🔁</summary>
-            <div class="row between">
-                <span>نظام المراجعة</span>
-                <select id="setReview">
-                    <option value="spaced">تكرار متباعد (يوم، 3 أيام، أسبوع...)</option>
-                    <option value="weekly">حلقة أسبوعية (آخر 7 أيام يوميًا)</option>
-                </select>
+
+            <div class="revcard rev-old">
+                <div class="revhead">الماضي القديم</div>
+                <div class="revrow">
+                    <span class="revlbl">الأجزاء</span>
+                    <span class="revval"><select id="juzOldFrom"></select><span class="revdash">–</span><select id="juzOldTo"></select></span>
+                </div>
+                <div class="revrow">
+                    <span class="revlbl">الدورة</span>
+                    <span class="revval"><input type="number" id="cycOld" min="1" max="400"><span class="revunit">يوم</span></span>
+                </div>
+                <div class="revline" id="gapsOldCalc"></div>
+                <div class="revrow">
+                    <span class="revlbl">البداية</span>
+                    <span class="revval"><input type="date" id="startOld"><button class="btn btn-small sd-btn" data-sd="o" data-off="-1">امسح</button></span>
+                </div>
+                <div class="revline" id="startOldInfo"></div>
             </div>
-            <div class="row between">
-                <span>وحدة المراجعة</span>
-                <select id="setRevUnit">
-                    <option value="rub3">بالأرباع (ربع الحزب)</option>
-                    <option value="page">بالصفحات</option>
-                </select>
+
+            <div class="revcard rev-new">
+                <div class="revhead">الماضي الجديد</div>
+                <div class="revrow">
+                    <span class="revlbl">الأجزاء</span>
+                    <span class="revval"><select id="juzNewFrom"></select><span class="revdash">–</span><select id="juzNewTo"></select></span>
+                </div>
+                <div class="revrow">
+                    <span class="revlbl">الدورة</span>
+                    <span class="revval"><input type="number" id="cycNew" min="1" max="400"><span class="revunit">يوم</span></span>
+                </div>
+                <div class="revline" id="gapsNewCalc"></div>
+                <div class="revrow">
+                    <span class="revlbl">البداية</span>
+                    <span class="revval"><input type="date" id="startNew"><button class="btn btn-small sd-btn" data-sd="n" data-off="-1">امسح</button></span>
+                </div>
+                <div class="revline" id="startNewInfo"></div>
             </div>
-            <div class="row between">
-                <span>أيام الاستدراك</span>
-                <span class="muted">يوم أو أكتر في الأسبوع للمراجعات المتأخرة</span>
+
+            <div class="revcard rev-days">
+                <div class="revhead">أيام الاستدراك</div>
+                <div class="chiprow" id="catchDaysChips"></div>
             </div>
-            <div class="chiprow" id="catchDaysChips"></div>
-            <div class="muted">لو مش عايز أيام استدراك، سيب الأيام كلها مطفية.</div>
-            <div class="row between">
-                <span>أجزاء الماضي الجديد</span>
-                <span><select id="juzNewFrom" style="width:auto"></select> <span class="muted">إلى</span> <select id="juzNewTo" style="width:auto"></select></span>
-            </div>
-            <div class="row between">
-                <span>دورة الماضي الجديد (بالأيام)</span>
-                <input type="number" id="cycNew" min="1" max="400" style="width:84px">
-            </div>
-            <div class="muted" id="gapsNewCalc"></div>
-            <div class="row between">
-                <span>بداية مراجعة الماضي الجديد</span>
-                <span>
-                    <button class="btn btn-small sd-btn" data-sd="n" data-off="0">النهارده</button>
-                    <button class="btn btn-small sd-btn" data-sd="n" data-off="1">بكره</button>
-                    <button class="btn btn-small sd-btn" data-sd="n" data-off="2">بعد بكره</button>
-                    <button class="btn btn-small sd-btn" data-sd="n" data-off="-1">امسح</button>
-                </span>
-            </div>
-            <div class="row between">
-                <span class="muted">أو اختر تاريخًا</span>
-                <input type="date" id="startNew">
-            </div>
-            <div class="muted" id="startNewInfo"></div>
-            <div class="row between">
-                <span>أجزاء الماضي القديم</span>
-                <span><select id="juzOldFrom" style="width:auto"></select> <span class="muted">إلى</span> <select id="juzOldTo" style="width:auto"></select></span>
-            </div>
-            <div class="row between">
-                <span>دورة الماضي القديم (بالأيام)</span>
-                <input type="number" id="cycOld" min="1" max="400" style="width:84px">
-            </div>
-            <div class="muted" id="gapsOldCalc"></div>
-            <div class="row between">
-                <span>بداية مراجعة الماضي القديم</span>
-                <span>
-                    <button class="btn btn-small sd-btn" data-sd="o" data-off="0">النهارده</button>
-                    <button class="btn btn-small sd-btn" data-sd="o" data-off="1">بكره</button>
-                    <button class="btn btn-small sd-btn" data-sd="o" data-off="2">بعد بكره</button>
-                    <button class="btn btn-small sd-btn" data-sd="o" data-off="-1">امسح</button>
-                </span>
-            </div>
-            <div class="row between">
-                <span class="muted">أو اختر تاريخًا</span>
-                <input type="date" id="startOld">
-            </div>
-            <div class="muted" id="startOldInfo"></div>
-            <div class="muted">اكتب الفترات مفصولة بفواصل مثل: 1,3,7,14. تاريخ البداية يُطبَّق على التسجيلات الجديدة.</div>
-            <div class="row" style="margin-top:4px">
-                <button class="btn btn-small" id="btnResetReview" style="border-color:#e8c88a;color:#92400e">تصفير المراجعات</button>
-            </div>
-            <div class="muted">بيرجّع كل صفحاتك لأول مرحلة مراجعة وتبدأ من بكره. المحفوظ نفسه يفضل مسجَّل زي ما هو.</div>
+
+            <details class="revmore">
+                <summary>خيارات إضافية</summary>
+                <div class="row between">
+                    <span>نظام المراجعة</span>
+                    <select id="setReview">
+                        <option value="spaced">تكرار متباعد</option>
+                        <option value="weekly">حلقة أسبوعية</option>
+                    </select>
+                </div>
+                <div class="row between">
+                    <span>وحدة المراجعة</span>
+                    <select id="setRevUnit">
+                        <option value="rub3">بالأرباع (ربع الحزب)</option>
+                        <option value="page">بالصفحات</option>
+                    </select>
+                </div>
+                <div class="row" style="margin-top:6px">
+                    <button class="btn btn-small" id="btnResetReview" style="border-color:#e8c88a;color:#92400e">تصفير المراجعات</button>
+                </div>
+            </details>
+
+            <button class="btn btn-primary revdone" id="revSetDone">تم</button>
         </details>
         <details class="card" id="salahCard" data-seg="review" style="border-color:#ddd0f5;background:#f9f5fe;margin-top:6px"></details>
     </section>
@@ -432,7 +447,7 @@ h2.c-salah { color: #6d28d9; }
 (function () {
     'use strict';
     var KH_TOTAL = 604;
-    var APP_VERSION = '20.10';
+    var APP_VERSION = '20.11';
     var PAGE_CACHE = 'mo3tani-pages-v1';
     var KH_IMG = 'https://cdn.jsdelivr.net/gh/tarekeldeeb/madina_images@w1024/w1024_page';
     var KH_SURAHS = [[1, "الفاتحة", 1], [2, "البقرة", 2], [3, "آل عمران", 50], [4, "النساء", 77], [5, "المائدة", 106], [6, "الأنعام", 128], [7, "الأعراف", 151], [8, "الأنفال", 177], [9, "التوبة", 187], [10, "يونس", 208], [11, "هود", 221], [12, "يوسف", 235], [13, "الرعد", 249], [14, "ابراهيم", 255], [15, "الحجر", 262], [16, "النحل", 267], [17, "الإسراء", 282], [18, "الكهف", 293], [19, "مريم", 305], [20, "طه", 312], [21, "الأنبياء", 322], [22, "الحج", 332], [23, "المؤمنون", 342], [24, "النور", 350], [25, "الفرقان", 359], [26, "الشعراء", 367], [27, "النمل", 377], [28, "القصص", 385], [29, "العنكبوت", 396], [30, "الروم", 404], [31, "لقمان", 411], [32, "السجدة", 415], [33, "الأحزاب", 418], [34, "سبإ", 428], [35, "فاطر", 434], [36, "يس", 440], [37, "الصافات", 446], [38, "ص", 453], [39, "الزمر", 458], [40, "غافر", 467], [41, "فصلت", 477], [42, "الشورى", 483], [43, "الزخرف", 489], [44, "الدخان", 496], [45, "الجاثية", 499], [46, "الأحقاف", 502], [47, "محمد", 507], [48, "الفتح", 511], [49, "الحجرات", 515], [50, "ق", 518], [51, "الذاريات", 520], [52, "الطور", 523], [53, "النجم", 526], [54, "القمر", 528], [55, "الرحمن", 531], [56, "الواقعة", 534], [57, "الحديد", 537], [58, "المجادلة", 542], [59, "الحشر", 545], [60, "الممتحنة", 549], [61, "الصف", 551], [62, "الجمعة", 553], [63, "المنافقون", 554], [64, "التغابن", 556], [65, "الطلاق", 558], [66, "التحريم", 560], [67, "الملك", 562], [68, "القلم", 564], [69, "الحاقة", 566], [70, "المعارج", 568], [71, "نوح", 570], [72, "الجن", 572], [73, "المزمل", 574], [74, "المدثر", 575], [75, "القيامة", 577], [76, "الانسان", 578], [77, "المرسلات", 580], [78, "النبإ", 582], [79, "النازعات", 583], [80, "عبس", 585], [81, "التكوير", 586], [82, "الإنفطار", 587], [83, "المطففين", 587], [84, "الإنشقاق", 589], [85, "البروج", 590], [86, "الطارق", 591], [87, "الأعلى", 591], [88, "الغاشية", 592], [89, "الفجر", 593], [90, "البلد", 594], [91, "الشمس", 595], [92, "الليل", 595], [93, "الضحى", 596], [94, "الشرح", 596], [95, "التين", 597], [96, "العلق", 597], [97, "القدر", 598], [98, "البينة", 598], [99, "الزلزلة", 599], [100, "العاديات", 599], [101, "القارعة", 600], [102, "التكاثر", 600], [103, "العصر", 601], [104, "الهمزة", 601], [105, "الفيل", 601], [106, "قريش", 602], [107, "الماعون", 602], [108, "الكوثر", 602], [109, "الكافرون", 603], [110, "النصر", 603], [111, "المسد", 603], [112, "الإخلاص", 604], [113, "الفلق", 604], [114, "الناس", 604]];
@@ -1623,6 +1638,12 @@ function gapCalcText(cat) {
     }
     bindCyc('cycNew', 'cycNew', 'n');
     bindCyc('cycOld', 'cycOld', 'o');
+    el('revSetDone').addEventListener('click', function () {
+        var d = el('revSettings');
+        if (d) d.open = false;
+        var c = document.querySelector('#view-review .card h2');
+        if (c) c.scrollIntoView({ block: 'start' });
+    });
     document.querySelectorAll('#segNav button').forEach(function (b) {
         b.addEventListener('click', function () { settings.seg = b.getAttribute('data-seg'); saveSettings(); applySeg(); });
     });
