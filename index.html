@@ -135,6 +135,8 @@ h2.c-salah { color: #6d28d9; }
 .revline { font-size: 0.86rem; color: #6f684f; line-height: 1.6; min-height: 0; }
 .revmore { border-top: 1px dashed #e3dcc4; padding-top: 8px; }
 .revmore > summary { cursor: pointer; color: #6b6252; font-size: 0.95rem; font-weight: 700; list-style: none; }
+.revmore > summary::after { content: " \25BE"; font-size: 0.8em; color: #8a7f66; }
+.revmore[open] > summary::after { content: " \25B4"; }
 .revdone { width: 100%; }
 </style>
 </head>
