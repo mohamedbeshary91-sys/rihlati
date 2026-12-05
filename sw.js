@@ -1,4 +1,4 @@
-var SHELL_CACHE = 'rihlati-shell-v20n';
+var SHELL_CACHE = 'rihlati-shell-v20o';
 var PAGE_CACHE = 'mo3tani-pages-v1';
 var SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg'];
 
