@@ -1028,13 +1028,15 @@ function rangePageBounds(cat) {
             '<option value="full"' + (gt === 'full' ? ' selected' : '') + '>ختمة كاملة</option>' +
             '<option value="juz"' + (gt === 'juz' ? ' selected' : '') + '>عدد أجزاء</option>' +
             '<option value="pages"' + (gt === 'pages' ? ' selected' : '') + '>عدد صفحات</option></select>' +
-            '<input type="number" id="goalN" min="1" max="604" value="' + (parseInt(settings.goalN, 10) || 5) + '" style="width:70px;' + (gt === 'full' ? 'display:none' : '') + '"></div>' +
+            '<input type="number" id="goalN" min="1" max="604" value="' + (parseInt(settings.goalN, 10) || 5) + '" style="width:70px;' + (gt === 'full' ? 'display:none' : '') + '">' +
+            '<button class="btn btn-primary btn-small" data-goalsave="1">تم</button></div>' +
             '<div class="row"><span>الموعد:</span><select id="goalDl">' +
             '<option value="none"' + (gdl === 'none' ? ' selected' : '') + '>بدون موعد — على راحتي</option>' +
             '<option value="ramadan"' + (gdl === 'ramadan' ? ' selected' : '') + '>أول رمضان 1448</option>' +
             '<option value="date"' + (gdl === 'date' ? ' selected' : '') + '>تاريخ أحدده</option></select>' +
             '<input type="date" id="goalDate" value="' + (settings.goalDate || RAMADAN_1448) + '" style="' + (gdl === 'date' ? '' : 'display:none') + '"></div>' +
-            '<div class="muted" style="font-size:12px">عدد الأجزاء أو الصفحات يُحسب من بداية المصحف. أول رمضان 1448 تقديريًا (أم القرى)، والرسمي بالرؤية.</div>';
+            '<div class="muted" style="font-size:12px">عدد الأجزاء أو الصفحات يُحسب من بداية المصحف. أول رمضان 1448 تقديريًا (أم القرى)، والرسمي بالرؤية.</div>' +
+            (settings.goalSavedAt ? '<div style="color:#0a5c33;font-weight:700;font-size:12px">هدفك محفوظ ✓ (آخر تعديل ' + settings.goalSavedAt + ')</div>' : '<div class="muted" style="font-size:12px">اكتب هدفك واضغط «تم» عشان يتحفظ، وتقدر تغيّره في أي وقت.</div>');
         box.innerHTML = html;
     }
     function applySeg() {
@@ -1942,6 +1944,20 @@ function rangePageBounds(cat) {
             render();
             return;
         }
+        if (t.getAttribute('data-goalsave')) {
+            var gT = el('goalType') ? el('goalType').value : 'full';
+            var gN = el('goalN') ? (parseInt(el('goalN').value, 10) || 5) : 5;
+            var gD = el('goalDl') ? el('goalDl').value : 'ramadan';
+            var gDate = el('goalDate') ? el('goalDate').value : '';
+            settings.goalType = gT;
+            settings.goalN = gN;
+            settings.goalDeadline = gD;
+            if (gDate) settings.goalDate = gDate;
+            settings.goalSavedAt = todayStr();
+            saveSettings();
+            render();
+            return;
+        }
         if (t.getAttribute('data-goaljuz')) {
             var jn = parseInt(el('goalJuz').value, 10) || 0;
             var jp = parseInt(el('goalJuzPage').value, 10) || 0;
@@ -2490,4 +2506,4 @@ function rangePageBounds(cat) {
 })();
 </script>
 </body>
-    </html>
+            </html>
