@@ -1,4 +1,4 @@
-var SHELL_CACHE = 'rihlati-shell-v20t';
+var SHELL_CACHE = 'rihlati-shell-v20u';
 var PAGE_CACHE = 'mo3tani-pages-v1';
 var SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg'];
 
@@ -20,7 +20,7 @@ self.addEventListener('fetch', function (e) {
             return c.match(e.request).then(function (hit) {
                 if (hit) return hit;
                 return fetch(e.request).then(function (resp) {
-                    if (resp.ok) c.put(e.request, resp.clone());
+                    if (resp.ok || resp.type === 'opaque') c.put(e.request, resp.clone());
                     return resp;
                 });
             });
