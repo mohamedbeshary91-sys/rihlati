@@ -2091,6 +2091,7 @@ function rangePageBounds(cat) {
                     var nf0 = settings.juzNewFrom || 0, nt0 = settings.juzNewTo || 0;
                     var catG = (nf0 && nt0 && jA >= nf0 && jB <= nt0) ? 'n' : 'o';
                     recordRange(gs.b.start, gs.b.end, catG);
+                    spreadCycle(catG);
                 }
             } else {
                 var list0 = [];
@@ -2463,4 +2464,4 @@ function rangePageBounds(cat) {
 })();
 </script>
 </body>
-            </html>
+                </html>
