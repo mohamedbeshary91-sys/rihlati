@@ -136,6 +136,22 @@ h2.c-salah { color: #6d28d9; }
 .revgo { border: 0; border-radius: 999px; background: #0f766e; color: #fff; font-size: 0.8rem; font-weight: 700; padding: 5px 12px; cursor: pointer; font-family: inherit; line-height: 1.4; }
 .revgo.ok { background: #15803d; }
 .revline.flash { animation: revflash 1.4s ease; }
+.revtiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0 8px; }
+.revtile { border-radius: 14px; padding: 8px 10px 9px; background: #fff; border: 1px solid rgba(0,0,0,.06); box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+.revtile.t-parts { grid-column: 1 / -1; }
+.rt-lbl { font-size: 0.7rem; color: #6b6252; font-weight: 700; margin-bottom: 5px; letter-spacing: .2px; }
+.rt-body { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.rt-num { font-size: 1.3rem; font-weight: 800; line-height: 1.1; }
+.rt-unit { font-size: 0.72rem; color: #6b6252; }
+.revtile select, .revtile input { font-size: 0.95rem; padding: 5px 7px; }
+.revtile input[type=number] { width: 62px; text-align: center; }
+.rev-old .revtile { background: #fbf8ff; border-color: #e6dcf4; }
+.rev-old .rt-num { color: #5b3f8f; }
+.rev-old .revtile.t-ward { background: #f4f0fb; }
+.rev-new .revtile { background: #f5fbfa; border-color: #d3e8e4; }
+.rev-new .rt-num { color: #0f766e; }
+.rev-new .revtile.t-ward { background: #eef7f5; }
+.rt-num.flash { animation: revflash 1.4s ease; border-radius: 6px; padding: 0 3px; }
 @keyframes revflash { 0% { background: #fff3bf; } 60% { background: #fff3bf; } 100% { background: transparent; } }
 .revmore { border-top: 1px dashed #e3dcc4; padding-top: 8px; }
 .revmore > summary { cursor: pointer; color: #6b6252; font-size: 0.95rem; font-weight: 700; list-style: none; }
@@ -223,15 +239,20 @@ h2.c-salah { color: #6d28d9; }
 
             <div class="revcard rev-old">
                 <div class="revhead">الماضي القديم</div>
-                <div class="revrow">
-                    <span class="revlbl">الأجزاء</span>
-                    <span class="revval"><select id="juzOldFrom"></select><span class="revdash">–</span><select id="juzOldTo"></select></span>
+                <div class="revtiles">
+                    <div class="revtile t-parts">
+                        <div class="rt-lbl">الأجزاء</div>
+                        <div class="rt-body"><select id="juzOldFrom"></select><span class="revdash">–</span><select id="juzOldTo"></select></div>
+                    </div>
+                    <div class="revtile t-days">
+                        <div class="rt-lbl">الأيام</div>
+                        <div class="rt-body"><input type="number" id="cycOld" min="1" max="400"><button class="revgo" type="button" data-go="cycOld">تم</button></div>
+                    </div>
+                    <div class="revtile t-ward">
+                        <div class="rt-lbl">الورد اليومي</div>
+                        <div class="rt-body"><span class="rt-num" id="gapsOldCalc">—</span><span class="rt-unit">صفحة</span></div>
+                    </div>
                 </div>
-                <div class="revrow">
-                    <span class="revlbl">الدورة</span>
-                    <span class="revval"><input type="number" id="cycOld" min="1" max="400"><span class="revunit">يوم</span><button class="revgo" type="button" data-go="cycOld">تم</button></span>
-                </div>
-                <div class="revline" id="gapsOldCalc"></div>
                 <div class="revline" id="oldRegBox"></div>
                 <div class="revrow">
                     <span class="revlbl">البداية</span>
@@ -242,15 +263,20 @@ h2.c-salah { color: #6d28d9; }
 
             <div class="revcard rev-new">
                 <div class="revhead">الماضي الجديد</div>
-                <div class="revrow">
-                    <span class="revlbl">الأجزاء</span>
-                    <span class="revval"><select id="juzNewFrom"></select><span class="revdash">–</span><select id="juzNewTo"></select></span>
+                <div class="revtiles">
+                    <div class="revtile t-parts">
+                        <div class="rt-lbl">الأجزاء</div>
+                        <div class="rt-body"><select id="juzNewFrom"></select><span class="revdash">–</span><select id="juzNewTo"></select></div>
+                    </div>
+                    <div class="revtile t-days">
+                        <div class="rt-lbl">الأيام</div>
+                        <div class="rt-body"><input type="number" id="cycNew" min="1" max="400"><button class="revgo" type="button" data-go="cycNew">تم</button></div>
+                    </div>
+                    <div class="revtile t-ward">
+                        <div class="rt-lbl">الورد اليومي</div>
+                        <div class="rt-body"><span class="rt-num" id="gapsNewCalc">—</span><span class="rt-unit">صفحة</span></div>
+                    </div>
                 </div>
-                <div class="revrow">
-                    <span class="revlbl">الدورة</span>
-                    <span class="revval"><input type="number" id="cycNew" min="1" max="400"><span class="revunit">يوم</span><button class="revgo" type="button" data-go="cycNew">تم</button></span>
-                </div>
-                <div class="revline" id="gapsNewCalc"></div>
                 <div class="revrow">
                     <span class="revlbl">البداية</span>
                     <span class="revval"><input type="date" id="startNew"><button class="btn btn-small sd-btn" data-sd="n" data-off="-1">امسح</button></span>
@@ -454,7 +480,7 @@ h2.c-salah { color: #6d28d9; }
 (function () {
     'use strict';
     var KH_TOTAL = 604;
-    var APP_VERSION = '20.13';
+    var APP_VERSION = '20.14';
     var PAGE_CACHE = 'mo3tani-pages-v1';
     var KH_IMG = 'https://cdn.jsdelivr.net/gh/tarekeldeeb/madina_images@w1024/w1024_page';
     var KH_SURAHS = [[1, "الفاتحة", 1], [2, "البقرة", 2], [3, "آل عمران", 50], [4, "النساء", 77], [5, "المائدة", 106], [6, "الأنعام", 128], [7, "الأعراف", 151], [8, "الأنفال", 177], [9, "التوبة", 187], [10, "يونس", 208], [11, "هود", 221], [12, "يوسف", 235], [13, "الرعد", 249], [14, "ابراهيم", 255], [15, "الحجر", 262], [16, "النحل", 267], [17, "الإسراء", 282], [18, "الكهف", 293], [19, "مريم", 305], [20, "طه", 312], [21, "الأنبياء", 322], [22, "الحج", 332], [23, "المؤمنون", 342], [24, "النور", 350], [25, "الفرقان", 359], [26, "الشعراء", 367], [27, "النمل", 377], [28, "القصص", 385], [29, "العنكبوت", 396], [30, "الروم", 404], [31, "لقمان", 411], [32, "السجدة", 415], [33, "الأحزاب", 418], [34, "سبإ", 428], [35, "فاطر", 434], [36, "يس", 440], [37, "الصافات", 446], [38, "ص", 453], [39, "الزمر", 458], [40, "غافر", 467], [41, "فصلت", 477], [42, "الشورى", 483], [43, "الزخرف", 489], [44, "الدخان", 496], [45, "الجاثية", 499], [46, "الأحقاف", 502], [47, "محمد", 507], [48, "الفتح", 511], [49, "الحجرات", 515], [50, "ق", 518], [51, "الذاريات", 520], [52, "الطور", 523], [53, "النجم", 526], [54, "القمر", 528], [55, "الرحمن", 531], [56, "الواقعة", 534], [57, "الحديد", 537], [58, "المجادلة", 542], [59, "الحشر", 545], [60, "الممتحنة", 549], [61, "الصف", 551], [62, "الجمعة", 553], [63, "المنافقون", 554], [64, "التغابن", 556], [65, "الطلاق", 558], [66, "التحريم", 560], [67, "الملك", 562], [68, "القلم", 564], [69, "الحاقة", 566], [70, "المعارج", 568], [71, "نوح", 570], [72, "الجن", 572], [73, "المزمل", 574], [74, "المدثر", 575], [75, "القيامة", 577], [76, "الانسان", 578], [77, "المرسلات", 580], [78, "النبإ", 582], [79, "النازعات", 583], [80, "عبس", 585], [81, "التكوير", 586], [82, "الإنفطار", 587], [83, "المطففين", 587], [84, "الإنشقاق", 589], [85, "البروج", 590], [86, "الطارق", 591], [87, "الأعلى", 591], [88, "الغاشية", 592], [89, "الفجر", 593], [90, "البلد", 594], [91, "الشمس", 595], [92, "الليل", 595], [93, "الضحى", 596], [94, "الشرح", 596], [95, "التين", 597], [96, "العلق", 597], [97, "القدر", 598], [98, "البينة", 598], [99, "الزلزلة", 599], [100, "العاديات", 599], [101, "القارعة", 600], [102, "التكاثر", 600], [103, "العصر", 601], [104, "الهمزة", 601], [105, "الفيل", 601], [106, "قريش", 602], [107, "الماعون", 602], [108, "الكوثر", 602], [109, "الكافرون", 603], [110, "النصر", 603], [111, "المسد", 603], [112, "الإخلاص", 604], [113, "الفلق", 604], [114, "الناس", 604]];
@@ -620,10 +646,10 @@ function rangePageBounds(cat) {
         var q = rangePageBounds(cat);
         var D = cat === 'o' ? (settings.cycOld || 0) : (settings.cycNew || 0);
         var Dd = D > 0 ? D : cyc;
-        if (!q.total || !Dd) return 'اختار الأجزاء وأيام الدورة.';
+        if (!q.total || !Dd) return '—';
         var perDayPages = q.total / Dd;
         var wv = perDayPages < 1 ? (Math.round(perDayPages * 10) / 10) : fmtHalf(Math.round(perDayPages * 10) / 10);
-        return 'وردك ≈ ' + wv + ' صفحة في اليوم';
+        return String(wv);
     }
     function renderRegBox(cat) {
         var box = el('oldRegBox');
@@ -1044,6 +1070,16 @@ function rangePageBounds(cat) {
         el('setDailyN').value = String(settings.dailyNewN || 3);
         fillJuzRange('juzNewFrom', 'juzNewTo', 'n', settings.juzNewFrom || 0, settings.juzNewTo || 0);
         fillJuzRange('juzOldFrom', 'juzOldTo', 'o', settings.juzOldFrom || 0, settings.juzOldTo || 0);
+        if (!settings.juzOldFrom || !settings.juzOldTo) {
+            settings.juzOldFrom = parseInt(el('juzOldFrom').value, 10) || 1;
+            settings.juzOldTo = parseInt(el('juzOldTo').value, 10) || 1;
+            saveSettings();
+        }
+        if (!settings.juzNewFrom || !settings.juzNewTo) {
+            settings.juzNewFrom = parseInt(el('juzNewFrom').value, 10) || 1;
+            settings.juzNewTo = parseInt(el('juzNewTo').value, 10) || 1;
+            saveSettings();
+        }
         el('cycNew').value = settings.cycNew || sumGaps(settings.gapsNew) || 60;
         el('cycOld').value = settings.cycOld || sumGaps(settings.gapsOld) || 120;
         renderCatchChips();
@@ -1217,6 +1253,7 @@ function rangePageBounds(cat) {
         }
         var rb = el('planRev');
         var due = duePages();
+        due.sort(function (a, b) { return a.p - b.p; });
         if (!due.length) {
             var tdy = todayStr();
             var nextD = null;
@@ -1858,4 +1895,4 @@ function rangePageBounds(cat) {
 })();
 </script>
 </body>
-            </html>
+    </html>
