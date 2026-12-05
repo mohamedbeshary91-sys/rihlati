@@ -194,6 +194,7 @@ h2.c-salah { color: #6d28d9; }
             <button type="button" data-seg="goal" class="seg-goal">الهدف</button>
         </div>
         <div class="card" data-seg="goal" id="gridCard"></div>
+        <div id="undoBox2" data-seg="goal"></div>
         <div class="card" id="goalCard" data-seg="goal" style="border-color:#bfe6cf;background:#eef8f1"></div>
         <div class="card" data-seg="goal">
             <details>
@@ -1676,10 +1677,20 @@ function rangePageBounds(cat) {
         list.forEach(function (p) { s[String(p)] = pages[String(p)] ? JSON.parse(JSON.stringify(pages[String(p)])) : null; });
         return s;
     }
-    function pushUndo(lbl, snap) {
+    function pushUndo(lbl, snap, kind) {
         var a = undoLoad();
-        a.unshift({ id: 'u' + Date.now() + Math.floor(Math.random() * 1000), lbl: lbl, at: todayStr(), snap: snap });
+        a.unshift({ id: 'u' + Date.now() + Math.floor(Math.random() * 1000), lbl: lbl, at: todayStr(), kind: kind || 'mark', snap: snap });
         undoSave(a);
+    }
+    function parkDeleted(lbl, a0, b0, snap) {
+        settings.lastDeleted = { lbl: lbl, a: a0, b: b0, at: todayStr(), snap: snap };
+        saveSettings();
+    }
+    function takeParked(a0, b0) {
+        var d = settings.lastDeleted;
+        if (!d || d.a !== a0 || d.b !== b0 || d.at !== todayStr()) return null;
+        settings.lastDeleted = null; saveSettings();
+        return d.snap;
     }
     function undoOne(id) {
         var keep = [];
@@ -1693,13 +1704,15 @@ function rangePageBounds(cat) {
         savePages(); render();
     }
     function renderUndo() {
-        var box = el('undoBox'); if (!box) return;
         var tdy = todayStr();
         var a = undoLoad().filter(function (u) { return u.at === tdy; }).slice(0, 3);
-        if (!a.length) { box.innerHTML = ''; return; }
-        box.innerHTML = a.map(function (u) {
-            return '<div class="undorow"><span>علّمت ' + u.lbl + ' — تحب ترجّعها؟</span><button class="btn btn-small" data-undo="' + u.id + '">رجّعها</button></div>';
+        var html = a.map(function (u) {
+            var msg = (u.kind === 'del') ? ('اتحذف ' + u.lbl + ' — رجّعه؟') : ('علّمت ' + u.lbl + ' — تحب ترجّعها؟');
+            return '<div class="undorow"><span>' + msg + '</span><button class="btn btn-small" data-undo="' + u.id + '">رجّعه</button></div>';
         }).join('');
+        ['undoBox', 'undoBox2'].forEach(function (id) {
+            var box = el(id); if (box) box.innerHTML = html;
+        });
     }
     function gridUnitBounds(u) {
         if ((settings.goalGridUnit || 'juz') === 'hizb') {
@@ -2069,12 +2082,23 @@ function rangePageBounds(cat) {
         if (gcl) {
             var gu = parseInt(gcl, 10), gs = gridState(gu);
             if (gs.reg === 0) {
-                var jA = juzOf(gs.b.start), jB = juzOf(gs.b.end);
-                var nf0 = settings.juzNewFrom || 0, nt0 = settings.juzNewTo || 0;
-                var catG = (nf0 && nt0 && jA >= nf0 && jB <= nt0) ? 'n' : 'o';
-                recordRange(gs.b.start, gs.b.end, catG);
+                var parked = takeParked(gs.b.start, gs.b.end);
+                if (parked) {
+                    Object.keys(parked).forEach(function (k) { if (parked[k]) pages[k] = parked[k]; });
+                    savePages();
+                } else {
+                    var jA = juzOf(gs.b.start), jB = juzOf(gs.b.end);
+                    var nf0 = settings.juzNewFrom || 0, nt0 = settings.juzNewTo || 0;
+                    var catG = (nf0 && nt0 && jA >= nf0 && jB <= nt0) ? 'n' : 'o';
+                    recordRange(gs.b.start, gs.b.end, catG);
+                }
             } else {
-                for (var gp = gs.b.start; gp <= gs.b.end; gp++) delete pages[String(gp)];
+                var list0 = [];
+                for (var gp = gs.b.start; gp <= gs.b.end; gp++) list0.push(gp);
+                var snap0 = snapshotPages(list0);
+                parkDeleted(gs.b.lbl, gs.b.start, gs.b.end, snap0);
+                pushUndo(gs.b.lbl, snap0, 'del');
+                for (var gp2 = gs.b.start; gp2 <= gs.b.end; gp2++) delete pages[String(gp2)];
                 savePages();
             }
             render();
@@ -2228,10 +2252,15 @@ function rangePageBounds(cat) {
         var cnt = 0;
         for (var p = a; p <= b; p++) if (pages[String(p)]) cnt++;
         if (!cnt) { el('delInfo').textContent = 'لا يوجد محفوظ مسجَّل في هذا النطاق.'; return; }
-        if (!confirm('حذف ' + cnt + ' صفحة من محفوظك (من صفحة ' + a + ' إلى ' + b + ')؟ بيتمسحوا من المحفوظ والمراجعة ولا رجوع بعد الحذف.')) return;
+        if (!confirm('حذف ' + cnt + ' صفحة من محفوظك (من صفحة ' + a + ' إلى ' + b + ')؟ تقدر ترجّعها من شريط التراجع في تبويب المراجعة.')) return;
+        var dl = [];
+        for (var p3 = a; p3 <= b; p3++) dl.push(p3);
+        var dsnap = snapshotPages(dl);
+        parkDeleted('صفحات ' + a + '–' + b, a, b, dsnap);
+        pushUndo('صفحات ' + a + '–' + b, dsnap, 'del');
         for (var p2 = a; p2 <= b; p2++) delete pages[String(p2)];
         savePages();
-        el('delInfo').textContent = 'تم حذف ' + cnt + ' صفحة ✓';
+        el('delInfo').textContent = 'تم حذف ' + cnt + ' صفحة ✓ (في شريط تراجع في تبويب المراجعة)';
         render();
     });
     el('btnResetAll').addEventListener('click', function () {
@@ -2434,4 +2463,4 @@ function rangePageBounds(cat) {
 })();
 </script>
 </body>
-           </html>
+            </html>
