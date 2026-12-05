@@ -1,0 +1,26 @@
+name: icons2
+on:
+  push:
+    paths:
+      - '.github/workflows/icons.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build PNG icons from base64 source
+        run: |
+          base64 -d icon-src.b64 > /tmp/src.jpg
+          convert /tmp/src.jpg -resize 512x512! -depth 8 -strip icon-512.png
+          convert /tmp/src.jpg -resize 192x192! -depth 8 -strip icon-192.png
+          convert /tmp/src.jpg -resize 512x512! -blur 0x35 -modulate 92 /tmp/bg.png
+          convert /tmp/bg.png \( /tmp/src.jpg -resize 410x410 \) -gravity center -composite -depth 8 -strip icon-512-maskable.png
+      - name: Commit PNGs
+        run: |
+          git config user.name "rihlati-icons"
+          git config user.email "actions@users.noreply.github.com"
+          git add icon-192.png icon-512.png icon-512-maskable.png
+          git commit -m "20.29: new app icon (photo, 192/512/maskable)"
+          git push
