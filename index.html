@@ -1442,6 +1442,11 @@ function rangePageBounds(cat) {
         var skipped = settings.catchSkip === t;
         var done = settings.catchYes === t;
         var n = od.length;
+        var lateN = lateOnly().length;
+        var askLine;
+        if (lateN && lateN < n) askLine = 'عندك ' + lateN + ' صفحة متأخرة، وإجمالي المستحق النهارده ' + n + ' صفحة.';
+        else if (lateN) askLine = 'عندك ' + n + ' صفحة متأخرة.';
+        else askLine = 'عندك ' + n + ' صفحة مستحقة النهارده.';
         var h = '<div class="card catchask' + (skipped ? ' off' : '') + '">';
         h += '<h2>يوم استدراك — ' + DAY_NAMES[wd] + '</h2>';
         if (skipped) {
@@ -1451,7 +1456,7 @@ function rangePageBounds(cat) {
             h += '<div>تمام، بنستدرك اللي فات النهارده ✓ — التفاصيل في «المراجعة المتأخرة» تحت.</div>';
             h += '<div class="row"><button class="btn btn-small" data-catchask="no">كمّل عادي بدل كده</button></div>';
         } else {
-            h += '<div>عندك ' + n + ' صفحة متأخرة. تحب تستدرك اللي فات النهارده، ولا نكمّل عادي ونستغل اليوم في المراجعة؟</div>';
+            h += '<div>' + askLine + ' تحب تستدرك اللي فات النهارده، ولا نكمّل عادي ونستغل اليوم في المراجعة؟</div>';
             h += '<div class="row"><button class="btn btn-primary btn-small" data-catchask="yes">استدرك اللي فات</button><button class="btn btn-small" data-catchask="no">كمّل عادي</button></div>';
         }
         h += '</div>';
