@@ -702,10 +702,17 @@ h2.c-salah { color: #6d28d9; }
         for (var c = 0; c < 8; c++) { if (p >= edges[c] && p <= edges[c + 1] - 1) { idx = c; break; } if (p >= edges[c + 1]) idx = Math.min(7, c + 1); }
         return { start: edges[idx], end: edges[idx + 1] - 1, label: 'ربع الحزب ' + (idx + 1) + ' من 8 - الجزء ' + j };
     }
-    function hizbOf(p) { return Math.floor((p - 1) / 10) + 1; }
+    function hizbOf(p) {
+        var j = juzOf(p), js = KH_JUZZ[j - 1], je = juzEndPage(j);
+        var half = Math.ceil((je - js + 1) / 2);
+        return (p < js + half) ? (2 * j - 1) : (2 * j);
+    }
     function hizbBounds(p) {
-        var h = hizbOf(p);
-        var a = (h - 1) * 10 + 1, b = Math.min(h * 10, KH_TOTAL);
+        var h = hizbOf(p), j = Math.ceil(h / 2);
+        var js = KH_JUZZ[j - 1], je = juzEndPage(j);
+        var half = Math.ceil((je - js + 1) / 2);
+        var a = (h % 2 === 1) ? js : js + half;
+        var b = (h % 2 === 1) ? (js + half - 1) : je;
         return { h: h, start: a, end: b, label: 'حزب ' + h };
     }
     function rub3Bounds(p) {
@@ -1456,7 +1463,8 @@ function rangePageBounds(cat) {
                     '<button class="btn btn-primary btn-small" data-revd="' + o.list.join(',') + '">✓ تم</button></div>';
             }
             function hizbItem(o, catOld) {
-                var s0 = (o.h - 1) * 10 + 1, e0 = Math.min(o.h * 10, KH_TOTAL);
+                var hb = hizbBounds((o.list[0] || 1));
+                var s0 = hb.start, e0 = hb.end;
                 var sub = 'صفحات ' + s0 + '–' + e0;
                 if (o.list.length < (e0 - s0 + 1)) sub += ' • مستحق منها ' + o.list.length;
                 if (o.late) sub += ' • فيها متأخر';
