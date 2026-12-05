@@ -158,6 +158,11 @@ h2.c-salah { color: #6d28d9; }
 .revsec > summary::-webkit-details-marker { display: none; }
 .revsec > summary::after { content: " \25BE"; font-size: 0.8em; color: #8a7f66; }
 .revsec[open] > summary::after { content: " \25B4"; }
+.catchask { border-color: #f3d08a; background: #fffaef; }
+.catchask h2 { color: #92400e; margin-bottom: 4px; }
+.catchask.off { border-color: #e6e0cf; background: #fbf9f2; }
+.catchask.off h2 { color: #6b6250; }
+.catchask .row { margin-top: 8px; flex-wrap: wrap; gap: 6px; }
 .revcnt { display: inline-block; min-width: 22px; text-align: center; background: #f0e7d2; color: #6b6252; border-radius: 999px; font-size: 0.75rem; padding: 1px 7px; margin-inline-start: 4px; }
 @keyframes revflash { 0% { background: #fff3bf; } 60% { background: #fff3bf; } 100% { background: transparent; } }
 .revmore { border-top: 1px dashed #e3dcc4; padding-top: 8px; }
@@ -236,6 +241,7 @@ h2.c-salah { color: #6d28d9; }
             </div>
             <div id="planNew"></div>
         </div>
+        <div id="catchAsk" data-seg="review"></div>
         <div class="card" data-seg="review">
             <h2 class="c-rev">مراجعة اليوم</h2>
             <div id="planRev"></div>
@@ -678,7 +684,7 @@ function rangePageBounds(cat) {
     }
 
     var pages = {};
-    var settings = { start: 1, dailyNew: 1, unit: 'page', review: 'spaced', revUnit: 'juz', reveal: 'gradual', gapsNew: [1, 3, 7, 14, 30, 60], gapsOld: [7, 30, 90], fontSize: 'm', fontW: 'reg', ringUnit: 'juz', catchDay: '', catchDays: [], startNew: '', startOld: '', cycNew: 0, cycOld: 0, juzNewFrom: 0, juzNewTo: 0, juzOldFrom: 0, juzOldTo: 0 };
+    var settings = { start: 1, dailyNew: 1, unit: 'page', review: 'spaced', revUnit: 'juz', reveal: 'gradual', gapsNew: [1, 3, 7, 14, 30, 60], gapsOld: [7, 30, 90], fontSize: 'm', fontW: 'reg', ringUnit: 'juz', catchDay: '', catchDays: [], catchSkip: '', catchYes: '', startNew: '', startOld: '', cycNew: 0, cycOld: 0, juzNewFrom: 0, juzNewTo: 0, juzOldFrom: 0, juzOldTo: 0 };
     var FONT_SIZES = { s: '15px', m: '17px', l: '20px', xl: '23px' };
     function syncNavPad() {
         var nav = document.querySelector('.navbar');
@@ -816,10 +822,11 @@ function rangePageBounds(cat) {
             if (oldest) out.push(oldest);
             return out;
         }
+        var skipLate = (settings.catchSkip === t);
         Object.keys(pages).forEach(function (k) {
             var r = pages[k];
             if (ex && ex[+k]) return;
-            if (r && r.due && r.due <= t && (r.st || 0) >= 0 && (r.st || 0) < maxStage(r.cat || 'n')) out.push({ p: +k, due: r.due, st: r.st || 0, near: true });
+            if (r && r.due && r.due <= t && (r.st || 0) >= 0 && (r.st || 0) < maxStage(r.cat || 'n') && (!skipLate || r.due === t)) out.push({ p: +k, due: r.due, st: r.st || 0, near: true });
         });
         out.sort(function (a, b) { return a.due < b.due ? -1 : a.due > b.due ? 1 : a.p - b.p; });
         return out;
@@ -1230,6 +1237,7 @@ function rangePageBounds(cat) {
         var cbx = el('catchupBox');
         if (cbx) {
             var od = overduePages();
+            var skipToday = (settings.catchSkip === todayStr());
             var ch = '<div class="card" style="border-color:#f0d9ae;background:#fdf6e3"><h2 style="color:#92400e">المراجعة المتأخرة</h2>';
             if (!od.length) {
                 ch += '<div>لا مراجعات متأخرة الآن ✓</div>';
@@ -1237,7 +1245,7 @@ function rangePageBounds(cat) {
                 var lateN = od.filter(function (p) { var r = pages[String(p)]; return r.due && r.due < todayStr(); }).length;
                 var what = lateN > 0 ? (od.length + ' متراكمة · ' + lateN + ' متأخرة') : (od.length + ' مستحقة النهارده');
                 ch += '<div>' + what + '.</div>';
-                if (od.length >= 2) {
+                if (od.length >= 2 && !skipToday) {
                     ch +=
                         '<div class="row">' +
                         '<button class="btn btn-small" data-catchup="1">كلها اليوم</button>' +
@@ -1246,6 +1254,9 @@ function rangePageBounds(cat) {
                         '<button class="btn btn-small" data-catchup="7">على أسبوع</button>' +
                         '</div>';
                 }
+            }
+            if (skipToday) {
+                ch += '<div class="muted">استدراك النهارده متخطّى — اليوم للمراجعة العادية.</div>';
             }
             if (settings.catchDays && settings.catchDays.length) {
                 var names = settings.catchDays.slice().sort(function (a, b) { return a - b; }).map(function (i) { return DAY_NAMES[i]; }).join('، ');
@@ -1343,6 +1354,35 @@ function rangePageBounds(cat) {
             rb.innerHTML = out;
         }
         renderTodayRevLine();
+        renderCatchAsk();
+    }
+
+    function renderCatchAsk() {
+        var box = el('catchAsk');
+        if (!box) return;
+        var wd = new Date().getDay();
+        var isCatch = (settings.catchDays || []).indexOf(wd) >= 0;
+        var od = overduePages();
+        if (!isCatch || !od.length) { box.innerHTML = ''; box.style.display = 'none'; return; }
+        var t = todayStr();
+        var skipped = settings.catchSkip === t;
+        var done = settings.catchYes === t;
+        var n = od.length;
+        var h = '<div class="card catchask' + (skipped ? ' off' : '') + '">';
+        h += '<h2>يوم استدراك — ' + DAY_NAMES[wd] + '</h2>';
+        if (skipped) {
+            h += '<div>تمام، مفيش استدراك النهارده. اليوم للمراجعة العادية، والمتأخر (' + n + ' صفحة) مستني يوم استدراك تاني.</div>';
+            h += '<div class="row"><button class="btn btn-small" data-catchask="yes">رجّع الاستدراك النهارده</button></div>';
+        } else if (done) {
+            h += '<div>تمام، بنستدرك اللي فات النهارده ✓ — التفاصيل في «المراجعة المتأخرة» تحت.</div>';
+            h += '<div class="row"><button class="btn btn-small" data-catchask="no">كمّل عادي بدل كده</button></div>';
+        } else {
+            h += '<div>عندك ' + n + ' صفحة متأخرة. تحب تستدرك اللي فات النهارده، ولا نكمّل عادي ونستغل اليوم في المراجعة؟</div>';
+            h += '<div class="row"><button class="btn btn-primary btn-small" data-catchask="yes">استدرك اللي فات</button><button class="btn btn-small" data-catchask="no">كمّل عادي</button></div>';
+        }
+        h += '</div>';
+        box.innerHTML = h;
+        box.style.display = '';
     }
 
     function renderTodayRevLine() {
@@ -1354,6 +1394,10 @@ function rangePageBounds(cat) {
         if (!n) { line.textContent = 'لا مراجعة مستحقة اليوم ✓'; return; }
         var word = n === 1 ? 'مراجعة واحدة' : (n === 2 ? 'مراجعتان' : (n <= 10 ? n + ' مراجعات' : n + ' مراجعة'));
         line.textContent = word + ' النهارده';
+        var t2 = todayStr();
+        if ((settings.catchDays || []).indexOf(new Date().getDay()) >= 0) {
+            line.textContent += settings.catchSkip === t2 ? ' • استدراك النهارده متخطّى' : ' • النهارده يوم استدراك';
+        }
     }
 
     function renderMushaf() {
@@ -1644,6 +1688,13 @@ function rangePageBounds(cat) {
             salah.lastLog = null;
             saveSalah();
             render();
+            return;
+        }
+        var ca = t.getAttribute('data-catchask');
+        if (ca) {
+            if (ca === 'yes') { settings.catchYes = todayStr(); settings.catchSkip = ''; }
+            else { settings.catchSkip = todayStr(); settings.catchYes = ''; }
+            saveSettings(); render();
             return;
         }
         var cu = t.getAttribute('data-catchup');
