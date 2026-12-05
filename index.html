@@ -622,7 +622,8 @@ function rangePageBounds(cat) {
         var Dd = D > 0 ? D : cyc;
         if (!q.total || !Dd) return 'اختار الأجزاء وأيام الدورة.';
         var perDayPages = q.total / Dd;
-        return 'وردك ≈ ' + fmtHalf(Math.round(perDayPages * 10) / 10) + ' صفحة في اليوم';
+        var wv = perDayPages < 1 ? (Math.round(perDayPages * 10) / 10) : fmtHalf(Math.round(perDayPages * 10) / 10);
+        return 'وردك ≈ ' + wv + ' صفحة في اليوم';
     }
     function renderRegBox(cat) {
         var box = el('oldRegBox');
@@ -1857,4 +1858,4 @@ function rangePageBounds(cat) {
 })();
 </script>
 </body>
-</html>
+            </html>
