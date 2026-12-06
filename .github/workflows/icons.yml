@@ -1,0 +1,36 @@
+name: icons
+on: [push]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: counter site code and bump
+        run: |
+          set -e
+          cat > patch.py <<'PYEOF'
+          import io
+          def rd(p): return io.open(p, encoding='utf-8').read()
+          def wr(p, s): io.open(p, 'w', encoding='utf-8').write(s)
+          s = rd('index.html')
+          assert s.count('rihlati.goatcounter.com') == 1
+          s = s.replace('rihlati.goatcounter.com', 'rihlati-quran.goatcounter.com')
+          assert "var APP_VERSION = '20.38'" in s
+          s = s.replace("var APP_VERSION = '20.38'", "var APP_VERSION = '20.39'", 1)
+          wr('index.html', s)
+          w = rd('sw.js')
+          assert 'rihlati-shell-v2038' in w
+          wr('sw.js', w.replace('rihlati-shell-v2038', 'rihlati-shell-v2039'))
+          print('patched')
+          PYEOF
+          python3 patch.py
+          rm patch.py
+          grep -o 'data-goatcounter="[^"]*"' index.html
+          git rm -q --ignore-unmatch .github/workflows/icons.yml
+          git config user.name "rihlati-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A
+          git commit -m "20.39: counter site code rihlati-quran"
+          git push origin HEAD:main
