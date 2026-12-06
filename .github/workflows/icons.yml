@@ -1,0 +1,38 @@
+name: icons
+on: [push]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: goatcounter and bump
+        run: |
+          set -e
+          cat > patch.py <<'PYEOF'
+          import io
+          def rd(p): return io.open(p, encoding='utf-8').read()
+          def wr(p, s): io.open(p, 'w', encoding='utf-8').write(s)
+          s = rd('index.html')
+          tag = '<script data-goatcounter="https://rihlati.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>\n'
+          assert s.count('</body>') == 1
+          assert 'goatcounter' not in s
+          s = s.replace('</body>', tag + '</body>', 1)
+          assert "var APP_VERSION = '20.37'" in s
+          s = s.replace("var APP_VERSION = '20.37'", "var APP_VERSION = '20.38'", 1)
+          wr('index.html', s)
+          w = rd('sw.js')
+          assert 'rihlati-shell-v2037' in w
+          wr('sw.js', w.replace('rihlati-shell-v2037', 'rihlati-shell-v2038'))
+          print('patched')
+          PYEOF
+          python3 patch.py
+          rm patch.py
+          grep -c goatcounter index.html
+          git rm -q --ignore-unmatch .github/workflows/icons.yml
+          git config user.name "rihlati-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A
+          git commit -m "20.38: privacy-friendly visit counter"
+          git push origin HEAD:main
