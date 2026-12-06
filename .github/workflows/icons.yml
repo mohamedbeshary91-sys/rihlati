@@ -1,0 +1,24 @@
+name: icons
+on: [push]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: restore short_name and bump
+        run: |
+          set -e
+          sed -i 's/"short_name": "رحلتي"/"short_name": "رحلتي مع القرآن"/' manifest.webmanifest
+          sed -i "s/var APP_VERSION = '20.33'/var APP_VERSION = '20.34'/" index.html
+          sed -i "s/rihlati-shell-v2033/rihlati-shell-v2034/" sw.js
+          grep short_name manifest.webmanifest
+          grep -c "20.34" index.html
+          grep -c "v2034" sw.js
+          git rm -q --ignore-unmatch .github/workflows/icons.yml
+          git config user.name "rihlati-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A
+          git commit -m "20.34: short_name back to full name"
+          git push origin HEAD:main
