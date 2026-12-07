@@ -1,0 +1,112 @@
+name: icons
+on: [push]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: review scroll fix and bump
+        run: |
+          set -e
+          cat > patch.py <<'PYEOF'
+          import io
+          def rd(p): return io.open(p, encoding='utf-8').read()
+          def wr(p, s): io.open(p, 'w', encoding='utf-8').write(s)
+
+          s = rd('index.html')
+
+          HELPER = '''    var revOpen = { old: false, new: false };
+              function withStableScroll(fn) {
+                  var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+                  var anchor = null, aTop = 0;
+                  var cands = document.querySelectorAll('#planRev .planitem, #planRev details.revsec');
+                  for (var i = 0; i < cands.length; i++) {
+                      var r0 = cands[i].getBoundingClientRect();
+                      if (r0.bottom > 8) { anchor = cands[i]; aTop = r0.top; break; }
+                  }
+                  fn();
+                  var maxY = Math.max(0, (document.documentElement.scrollHeight || 0) - window.innerHeight);
+                  var target = y;
+                  if (anchor && document.contains(anchor)) target = y + (anchor.getBoundingClientRect().top - aTop);
+                  target = Math.max(0, Math.min(target, maxY));
+                  if (Math.abs(target - y) > 0.5) window.scrollTo(0, target);
+              }
+          '''
+          anchor_line = '    function renderPlan() {'
+          assert s.count(anchor_line) == 1
+          s = s.replace(anchor_line, HELPER + anchor_line, 1)
+
+          old_details = """return '<details class="revsec ' + (catOld ? 'sec-old' : 'sec-new') + '"><summary>'"""
+          new_details = """return '<details class="revsec ' + (catOld ? 'sec-old' : 'sec-new') + '"' + (revOpen[catOld ? 'old' : 'new'] ? ' open' : '') + '><summary>'"""
+          assert s.count(old_details) == 1
+          s = s.replace(old_details, new_details, 1)
+
+          old_bind = """            out += buildSection(true) + buildSection(false);
+                      rb.innerHTML = out;"""
+          new_bind = """            out += buildSection(true) + buildSection(false);
+                      rb.innerHTML = out;
+                      Array.prototype.forEach.call(rb.querySelectorAll('details.revsec'), function (dd) {
+                          dd.addEventListener('toggle', function () { revOpen[dd.classList.contains('sec-old') ? 'old' : 'new'] = !!dd.open; });
+                      });"""
+          assert s.count(old_bind) == 1
+          s = s.replace(old_bind, new_bind, 1)
+
+          old_revd = """            plist.forEach(function (p) { grade(p, true); });
+                      playChime('mark');
+                      render();
+                      return;"""
+          new_revd = """            withStableScroll(function () {
+                          plist.forEach(function (p) { grade(p, true); });
+                          playChime('mark');
+                          render();
+                      });
+                      return;"""
+          assert s.count(old_revd) == 1
+          s = s.replace(old_revd, new_revd, 1)
+
+          old_done = """            allDue.forEach(function (d) { grade(d.p, true); });
+                      playChime('mark');
+                      render();
+                      return;"""
+          new_done = """            withStableScroll(function () {
+                          allDue.forEach(function (d) { grade(d.p, true); });
+                          playChime('mark');
+                          render();
+                      });
+                      return;"""
+          assert s.count(old_done) == 1
+          s = s.replace(old_done, new_done, 1)
+
+          old_reset = """            dueR.forEach(function (d) { var r = pages[String(d.p)]; if (r) { r.st = 0; r.due = todayStr(); } });
+                      savePages();
+                      render();
+                      return;"""
+          new_reset = """            withStableScroll(function () {
+                          dueR.forEach(function (d) { var r = pages[String(d.p)]; if (r) { r.st = 0; r.due = todayStr(); } });
+                          savePages();
+                          render();
+                      });
+                      return;"""
+          assert s.count(old_reset) == 1
+          s = s.replace(old_reset, new_reset, 1)
+
+          assert "var APP_VERSION = '20.41'" in s
+          s = s.replace("var APP_VERSION = '20.41'", "var APP_VERSION = '20.42'", 1)
+          wr('index.html', s)
+
+          w = rd('sw.js')
+          assert 'rihlati-shell-v2041' in w
+          wr('sw.js', w.replace('rihlati-shell-v2041', 'rihlati-shell-v2042'))
+          print('patched ok')
+          PYEOF
+          python3 patch.py
+          rm patch.py
+          grep -c withStableScroll index.html
+          git rm -q --ignore-unmatch .github/workflows/icons.yml
+          git config user.name "rihlati-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A
+          git commit -m "20.42: review list keeps scroll and open sections after done"
+          git push origin HEAD:main
