@@ -1,0 +1,36 @@
+name: patch59
+on: [push]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch 20.57
+        run: |
+          set -e
+          : > b64.txt
+          echo 'aW1wb3J0IGlvCmRlZiByZChwKTogcmV0dXJuIGlvLm9wZW4ocCwgZW5jb2Rpbmc9J3V0Zi04JykucmVhZCgpCmRlZiB3cihwLCBzKTogaW8ub3BlbihwLCAndycsIGVuY29kaW5nPSd1dGYtOCcpLndyaXRlKHMpCnMgPSByZCgnaW5kZXguaHRtbCcpCgojIDEpIGZ1bmN0aW9uCmFuY2hvciA9ICIgICAgZnVuY3Rpb24gcmVidWlsZFJldmlld1NjaGVkdWxlKGNhdCkgeyIKYXNzZXJ0IHMuY291bnQoYW5jaG9yKSA9PSAxCmZuID0gIiIiICAgIGZ1bmN0aW9uIHN0YXJ0UmV2aWV3VG9kYXkoY2F0KSB7CiAgICAgICAgdmFyIGRtID0g' >> b64.txt
+          echo 'Y3ljbGVKdXpEYXlzKGNhdCk7CiAgICAgICAgdmFyIHQgPSB0b2RheVN0cigpOwogICAgICAgIHZhciBsaXN0ID0gY3ljbGVMaXN0KGNhdCk7CiAgICAgICAgdmFyIHNuYXAgPSB7fTsKICAgICAgICB2YXIgbiA9IDA7CiAgICAgICAgbGlzdC5mb3JFYWNoKGZ1bmN0aW9uIChwKSB7CiAgICAgICAgICAgIHZhciByID0gcGFnZXNbU3RyaW5nKHApXTsKICAgICAgICAgICAgaWYgKCFyIHx8IChyLnN0IHx8IDApICE9PSAwIHx8ICFyLmR1ZSkgcmV0dXJuOwogICAgICAgICAgICBzbmFwW1N0cmluZyhwKV0gPSBKU09OLnBhcnNlKEpT' >> b64.txt
+          echo 'T04uc3RyaW5naWZ5KHIpKTsKICAgICAgICAgICAgdmFyIGRkID0gZG0ubWFwW2p1ek9mKHApXTsKICAgICAgICAgICAgaWYgKGRkID09PSB1bmRlZmluZWQpIGRkID0gMDsKICAgICAgICAgICAgci5kdWUgPSBhZGREYXlzKHQsIGRkKTsKICAgICAgICAgICAgbisrOwogICAgICAgIH0pOwogICAgICAgIGlmICghbikgcmV0dXJuIDA7CiAgICAgICAgcHVzaFVuZG8oJ9in2KjYr9ijINin2YTZhdix2KfYrNi52Kkg2YXZhiDYp9mE2YbZh9in2LHYr9mHICgnICsgbiArICcg2LXZgdit2KkpJywgc25hcCk7CiAgICAgICAgc2F2ZVBh' >> b64.txt
+          echo 'Z2VzKCk7CiAgICAgICAgcmV0dXJuIG47CiAgICB9CiIiIiArIGFuY2hvcgpzID0gcy5yZXBsYWNlKGFuY2hvciwgZm4sIDEpCgojIDIpIGJ1dHRvbiBpbiByZXZpZXcgaGVhZGVyIHJvdyB3aGVuIHNvbWV0aGluZyBpcyBsYXRlCm9sZCA9ICIiIiAgICAgICAgICAgICAgICAnPGJ1dHRvbiBjbGFzcz0iYnRuIGJ0bi1zbWFsbCIgZGF0YS1yZXZyZXNldD0iMSIgc3R5bGU9ImRpc3BsYXk6bm9uZTtib3JkZXItY29sb3I6I2U4Yzg4YTtjb2xvcjojOTI0MDBlIj7Yqti12YHZitixPC9idXR0b24+PC9kaXY+JzsiIiIKYXNzZXJ0IHMu' >> b64.txt
+          echo 'Y291bnQob2xkKSA9PSAxCm5ldyA9ICIiIiAgICAgICAgICAgICAgICAnPGJ1dHRvbiBjbGFzcz0iYnRuIGJ0bi1zbWFsbCIgZGF0YS1yZXZyZXNldD0iMSIgc3R5bGU9ImRpc3BsYXk6bm9uZTtib3JkZXItY29sb3I6I2U4Yzg4YTtjb2xvcjojOTI0MDBlIj7Yqti12YHZitixPC9idXR0b24+JyArCiAgICAgICAgICAgICAgICAoZHVlLnNvbWUoZnVuY3Rpb24gKGQpIHsgcmV0dXJuIGQuZHVlIDwgdG9kYXlTdHIoKTsgfSkgPyAnPGJ1dHRvbiBjbGFzcz0iYnRuIGJ0bi1zbWFsbCIgZGF0YS1yZXZub3c9IjEiIHN0eWxlPSJib3Jk' >> b64.txt
+          echo 'ZXItY29sb3I6I2E1YjRmYztjb2xvcjojMzczMGEzIj7Yp9io2K/YoyDYp9mE2YXYsdin2KzYudipINmF2YYg2KfZhNmG2YfYp9ix2K/ZhzwvYnV0dG9uPicgOiAnJykgKwogICAgICAgICAgICAgICAgJzwvZGl2Pic7IiIiCnMgPSBzLnJlcGxhY2Uob2xkLCBuZXcsIDEpCgojIDMpIGhhbmRsZXIKYW5jaG9yMiA9ICIgICAgICAgIHZhciBkd3YgPSB0LmdldEF0dHJpYnV0ZSgnZGF0YS1kb25ld2FyZCcpOyIKYXNzZXJ0IHMuY291bnQoYW5jaG9yMikgPT0gMQpoID0gIiIiICAgICAgICBpZiAodC5nZXRBdHRyaWJ1dGUoJ2RhdGEt' >> b64.txt
+          echo 'cmV2bm93JykpIHsKICAgICAgICAgICAgdmFyIG5PbGQgPSBzdGFydFJldmlld1RvZGF5KCdvJyk7CiAgICAgICAgICAgIHZhciBuTmV3ID0gc3RhcnRSZXZpZXdUb2RheSgnbicpOwogICAgICAgICAgICBpZiAoIW5PbGQgJiYgIW5OZXcpIHJldHVybjsKICAgICAgICAgICAgcGxheUNoaW1lKCdtYXJrJyk7CiAgICAgICAgICAgIHJlbmRlcigpOwogICAgICAgICAgICByZXR1cm47CiAgICAgICAgfQoiIiIgKyBhbmNob3IyCnMgPSBzLnJlcGxhY2UoYW5jaG9yMiwgaCwgMSkKCmFzc2VydCAidmFyIEFQUF9WRVJTSU9OID0gJzIw' >> b64.txt
+          echo 'LjU2JyIgaW4gcwpzID0gcy5yZXBsYWNlKCJ2YXIgQVBQX1ZFUlNJT04gPSAnMjAuNTYnIiwgInZhciBBUFBfVkVSU0lPTiA9ICcyMC41NyciLCAxKQp3cignaW5kZXguaHRtbCcsIHMpCncgPSByZCgnc3cuanMnKQphc3NlcnQgJ3JpaGxhdGktc2hlbGwtdjIwNTYnIGluIHcKd3IoJ3N3LmpzJywgdy5yZXBsYWNlKCdyaWhsYXRpLXNoZWxsLXYyMDU2JywgJ3JpaGxhdGktc2hlbGwtdjIwNTcnKSkKcHJpbnQoJ3BhdGNoZWQgb2snKQo=' >> b64.txt
+          base64 -d b64.txt > patch57.py
+          rm b64.txt
+          test "$(wc -c < patch57.py)" -eq 2345
+          python3 patch57.py
+          grep -o "APP_VERSION = '[0-9.]*'" index.html
+          grep -o "shell-v[0-9]*" sw.js
+      - name: commit
+        run: |
+          set -e
+          git config user.name rihlati-bot
+          git config user.email rihlati-bot@users.noreply.github.com
+          git rm -q .github/workflows/patch59.yml
+          git add index.html sw.js
+          git commit -m "20.57: start review from today option"
+          git push
