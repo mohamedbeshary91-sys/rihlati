@@ -539,7 +539,7 @@ h2.c-salah { color: #6d28d9; }
 (function () {
     'use strict';
     var KH_TOTAL = 604;
-    var APP_VERSION = '20.44';
+    var APP_VERSION = '20.45';
     var PAGE_CACHE = 'mo3tani-pages-v1';
     var KH_IMG = 'https://cdn.jsdelivr.net/gh/tarekeldeeb/madina_images@w1024/w1024_page';
     var KH_SURAHS = [[1, "الفاتحة", 1], [2, "البقرة", 2], [3, "آل عمران", 50], [4, "النساء", 77], [5, "المائدة", 106], [6, "الأنعام", 128], [7, "الأعراف", 151], [8, "الأنفال", 177], [9, "التوبة", 187], [10, "يونس", 208], [11, "هود", 221], [12, "يوسف", 235], [13, "الرعد", 249], [14, "ابراهيم", 255], [15, "الحجر", 262], [16, "النحل", 267], [17, "الإسراء", 282], [18, "الكهف", 293], [19, "مريم", 305], [20, "طه", 312], [21, "الأنبياء", 322], [22, "الحج", 332], [23, "المؤمنون", 342], [24, "النور", 350], [25, "الفرقان", 359], [26, "الشعراء", 367], [27, "النمل", 377], [28, "القصص", 385], [29, "العنكبوت", 396], [30, "الروم", 404], [31, "لقمان", 411], [32, "السجدة", 415], [33, "الأحزاب", 418], [34, "سبإ", 428], [35, "فاطر", 434], [36, "يس", 440], [37, "الصافات", 446], [38, "ص", 453], [39, "الزمر", 458], [40, "غافر", 467], [41, "فصلت", 477], [42, "الشورى", 483], [43, "الزخرف", 489], [44, "الدخان", 496], [45, "الجاثية", 499], [46, "الأحقاف", 502], [47, "محمد", 507], [48, "الفتح", 511], [49, "الحجرات", 515], [50, "ق", 518], [51, "الذاريات", 520], [52, "الطور", 523], [53, "النجم", 526], [54, "القمر", 528], [55, "الرحمن", 531], [56, "الواقعة", 534], [57, "الحديد", 537], [58, "المجادلة", 542], [59, "الحشر", 545], [60, "الممتحنة", 549], [61, "الصف", 551], [62, "الجمعة", 553], [63, "المنافقون", 554], [64, "التغابن", 556], [65, "الطلاق", 558], [66, "التحريم", 560], [67, "الملك", 562], [68, "القلم", 564], [69, "الحاقة", 566], [70, "المعارج", 568], [71, "نوح", 570], [72, "الجن", 572], [73, "المزمل", 574], [74, "المدثر", 575], [75, "القيامة", 577], [76, "الانسان", 578], [77, "المرسلات", 580], [78, "النبإ", 582], [79, "النازعات", 583], [80, "عبس", 585], [81, "التكوير", 586], [82, "الإنفطار", 587], [83, "المطففين", 587], [84, "الإنشقاق", 589], [85, "البروج", 590], [86, "الطارق", 591], [87, "الأعلى", 591], [88, "الغاشية", 592], [89, "الفجر", 593], [90, "البلد", 594], [91, "الشمس", 595], [92, "الليل", 595], [93, "الضحى", 596], [94, "الشرح", 596], [95, "التين", 597], [96, "العلق", 597], [97, "القدر", 598], [98, "البينة", 598], [99, "الزلزلة", 599], [100, "العاديات", 599], [101, "القارعة", 600], [102, "التكاثر", 600], [103, "العصر", 601], [104, "الهمزة", 601], [105, "الفيل", 601], [106, "قريش", 602], [107, "الماعون", 602], [108, "الكوثر", 602], [109, "الكافرون", 603], [110, "النصر", 603], [111, "المسد", 603], [112, "الإخلاص", 604], [113, "الفلق", 604], [114, "الناس", 604]];
@@ -612,17 +612,17 @@ h2.c-salah { color: #6d28d9; }
         if (!a || a > b) return 0;
         var t0 = todayStr(), added = 0;
         for (var p = a; p <= b; p++) {
-            if (!pages[String(p)]) { pages[String(p)] = { st: 0, cat: cat, memAt: t0, due: t0 }; added++; }
+            if (!pages[String(p)]) { pages[String(p)] = { st: 0, cat: cat, memAt: t0, due: '' }; added++; }
         }
         if (added) savePages();
         return added;
     }
-    function syncRangesAndSchedule() {
+    function syncRangesAndSchedule(respread) {
         ensureRangeRegistered('o');
         ensureRangeRegistered('n');
         applyRangeCats();
-        spreadUnreviewed('o');
-        spreadUnreviewed('n');
+        if (respread) { spreadCycle('o'); spreadCycle('n'); }
+        else { spreadUnreviewed('o'); spreadUnreviewed('n'); }
     }
     function applyRangeCats() {
         var nf = settings.juzNewFrom || 0, nt = settings.juzNewTo || 0;
@@ -642,31 +642,75 @@ h2.c-salah { color: #6d28d9; }
         if (moved) savePages();
         return moved;
     }
-    function spreadUnreviewed(cat) {
-        var D = cat === 'o' ? (settings.cycOld || 0) : (settings.cycNew || 0);
+    function cycleAnchor(cat) {
+        var k = cat === 'o' ? 'anchorOld' : 'anchorNew';
+        var a = (cat === 'o' ? settings.startOld : settings.startNew) || '';
+        if (!a) a = settings[k] || '';
+        if (!a) { a = todayStr(); settings[k] = a; saveSettings(); }
+        return a;
+    }
+    function cycleJuzDays(cat) {
+        var r = juzRangeFor(cat);
+        var juzs = [];
+        for (var j = r.from; j <= r.to; j++) juzs.push(j);
+        var D = (cat === 'o' ? (settings.cycOld || 0) : (settings.cycNew || 0));
         if (!D) D = sumGaps(gapsFor(cat)) || 0;
-        if (!D) return 0;
+        if (!D) D = juzs.length || 1;
+        var map = {};
+        juzs.forEach(function (jz, i) { map[jz] = Math.floor(i * D / juzs.length); });
+        return { map: map, D: D, n: juzs.length };
+    }
+    function revDayNumber(catOld) {
+        var a = cycleAnchor(catOld ? 'o' : 'n'), t = todayStr();
+        var n = Math.round((new Date(t + 'T12:00:00') - new Date(a + 'T12:00:00')) / 86400000) + 1;
+        return (n >= 1 && n < 100000) ? n : 0;
+    }
+    function spreadUnreviewed(cat) {
+        var dm = cycleJuzDays(cat);
         var t = todayStr();
-        var start = (cat === 'o' ? settings.startOld : settings.startNew) || t;
-        if (start < t) start = t;
-        var list = cycleList(cat).filter(function (pp) { var r = pages[String(pp)]; return r && (r.st || 0) === 0; });
-        if (!list.length) return 0;
-        list.forEach(function (pp, i) { pages[String(pp)].due = addDays(start, Math.floor(i * D / list.length)); });
-        savePages();
-        return list.length;
+        var list = cycleList(cat);
+        var n = 0;
+        var firstDay = null;
+        list.forEach(function (p) {
+            var r = pages[String(p)];
+            if (r && !r.due) {
+                var dd = dm.map[juzOf(p)];
+                if (dd !== undefined && (firstDay === null || dd < firstDay)) firstDay = dd;
+            }
+        });
+        if (firstDay !== null) {
+            list.forEach(function (p) {
+                var r = pages[String(p)];
+                if (!r || r.due) return;
+                var dd = dm.map[juzOf(p)];
+                if (dd === undefined) return;
+                r.due = addDays(t, Math.max(0, dd - firstDay));
+                n++;
+            });
+        }
+        Object.keys(pages).forEach(function (k) {
+            var r = pages[String(k)];
+            if (!r || r.due || (r.st || 0) < 0 || (r.cat || 'n') !== cat) return;
+            r.due = t;
+            n++;
+        });
+        if (n) savePages();
+        return n;
     }
     function spreadCycle(cat) {
-        var D = cat === 'o' ? (settings.cycOld || 0) : (settings.cycNew || 0);
-        if (!D) D = sumGaps(gapsFor(cat)) || 0;
-        if (!D) return 0;
-        var list = cycleList(cat);
-        if (!list.length) return 0;
+        var dm = cycleJuzDays(cat);
+        var anchor = cycleAnchor(cat);
         var t = todayStr();
-        var start = (cat === 'o' ? settings.startOld : settings.startNew) || t;
-        if (start < t) start = t;
-        list.forEach(function (p, i) {
-            var rr = pages[String(p)];
-            rr.due = addDays(start, Math.floor(i * D / list.length));
+        var list = cycleList(cat);
+        list.forEach(function (p) {
+            var r = pages[String(p)];
+            if (!r) return;
+            if (r.due && r.due < t) return;
+            var dd = dm.map[juzOf(p)];
+            if (dd === undefined) return;
+            var nd = addDays(anchor, dd);
+            if (nd < t) nd = t;
+            r.due = nd;
         });
         savePages();
         return list.length;
@@ -1563,7 +1607,7 @@ function rangePageBounds(cat) {
             var weakP = function (p) { return pages[String(p)] && pages[String(p)].weak; };
             var isLate = function (d) { return settings.review === 'weekly' ? !d.near : d.due < todayStr(); };
             var out = '<div class="row">' +
-                '<button class="btn btn-primary btn-small" data-revdone="1">✓ تم — خلّصت مراجعة اليوم</button>' +
+                '<button class="btn btn-primary btn-small" data-revdone="1">تم — خلّصت مراجعة اليوم</button>' +
                 '<button class="btn btn-small" data-revreset="1" style="border-color:#e8c88a;color:#92400e">تصفير</button></div>';
             function juzItem(o, catOld) {
                 var s0 = KH_JUZZ[o.j - 1], e0 = juzEndPage(o.j);
@@ -1572,7 +1616,7 @@ function rangePageBounds(cat) {
                 if (o.late) sub += ' • فيها متأخر';
                 var wb = o.weak ? ' <span class="badge b-r">ضعف</span>' : '';
                 return '<div class="planitem ' + (catOld ? 'old' : 'rev') + '"><div><div class="pi-name">جزء ' + o.j + wb + '</div><div class="pi-sub">' + sub + '</div></div>' +
-                    '<button class="btn btn-primary btn-small" data-revd="' + o.list.join(',') + '" data-revlbl="جزء ' + o.j + '">✓ تم</button></div>';
+                    '<button class="btn btn-primary btn-small" data-revd="' + o.list.join(',') + '" data-revlbl="جزء ' + o.j + '">تم</button></div>';
             }
             function hizbItem(o, catOld) {
                 var hb = hizbBounds((o.list[0] || 1));
@@ -1582,7 +1626,7 @@ function rangePageBounds(cat) {
                 if (o.late) sub += ' • فيها متأخر';
                 var wb = o.weak ? ' <span class="badge b-r">ضعف</span>' : '';
                 return '<div class="planitem ' + (catOld ? 'old' : 'rev') + '"><div><div class="pi-name">حزب ' + o.h + wb + '</div><div class="pi-sub">' + sub + '</div></div>' +
-                    '<button class="btn btn-primary btn-small" data-revd="' + o.list.join(',') + '" data-revlbl="حزب ' + o.h + '">✓ تم</button></div>';
+                    '<button class="btn btn-primary btn-small" data-revd="' + o.list.join(',') + '" data-revlbl="حزب ' + o.h + '">تم</button></div>';
             }
             function revItemPage(d) {
                 var late;
@@ -1590,13 +1634,69 @@ function rangePageBounds(cat) {
                 else late = d.due < todayStr() ? '<div class="due-late">مستحقة منذ ' + d.due + '</div>' : '<div class="pi-sub">مستحقة اليوم</div>';
                 var weakB = weakP(d.p) ? ' <span class="badge b-r">ضعف</span>' : '';
                 return '<div class="planitem ' + (isOldP(d.p) ? 'old' : 'rev') + '"><div><div class="pi-name">' + fmtPage(d.p) + weakB + '</div>' + late + '</div>' +
-                    '<button class="btn btn-primary btn-small" data-revd="' + d.p + '" data-revlbl="صفحة ' + d.p + '">✓ تم</button></div>';
+                    '<button class="btn btn-primary btn-small" data-revd="' + d.p + '" data-revlbl="صفحة ' + d.p + '">تم</button></div>';
+            }
+            function renderList(lst, catOld) {
+                var body = '', count = 0;
+                var unit = 'hizb';
+                if (!lst.length) return { html: '', count: 0 };
+                if (unit === 'hizb') {
+                    var gh = {}, ordh = [];
+                    lst.forEach(function (d) {
+                        var h = hizbOf(d.p);
+                        if (!gh[h]) { gh[h] = { h: h, list: [], late: false, weak: false }; ordh.push(h); }
+                        var oh = gh[h];
+                        oh.list.push(d.p);
+                        if (isLate(d)) oh.late = true;
+                        if (weakP(d.p)) oh.weak = true;
+                    });
+                    ordh.sort(function (a, b) { return a - b; });
+                    count = ordh.length;
+                    body = ordh.map(function (h) { return hizbItem(gh[h], catOld); }).join('');
+                } else if (unit === 'juz') {
+                    var g = {}, ord = [];
+                    lst.forEach(function (d) {
+                        var jz = juzOf(d.p);
+                        if (!g[jz]) { g[jz] = { j: jz, list: [], late: false, weak: false }; ord.push(jz); }
+                        var o = g[jz];
+                        o.list.push(d.p);
+                        if (isLate(d)) o.late = true;
+                        if (weakP(d.p)) o.weak = true;
+                    });
+                    ord.sort(function (a, b) { return a - b; });
+                    count = ord.length;
+                    body = ord.map(function (jz) { return juzItem(g[jz], catOld); }).join('');
+                } else if (unit === 'rub3') {
+                    var gr = {}, ord2 = [];
+                    lst.forEach(function (d) {
+                        var b = rub3Bounds(d.p), k = b.start;
+                        if (!gr[k]) { gr[k] = { b: b, list: [], late: false, weak: false }; ord2.push(k); }
+                        var q = gr[k];
+                        q.list.push(d.p);
+                        if (isLate(d)) q.late = true;
+                        if (weakP(d.p)) q.weak = true;
+                    });
+                    ord2.sort(function (a, b) { return a - b; });
+                    count = ord2.length;
+                    body = ord2.map(function (k) {
+                        var q = gr[k];
+                        var sub = 'صفحات ' + q.b.start + '–' + q.b.end;
+                        if (q.list.length > 1) sub += ' • مستحق منها ' + q.list.length + ' صفحات';
+                        if (q.late) sub += ' • فيها متأخر';
+                        var wb = q.weak ? ' <span class="badge b-r">ضعف</span>' : '';
+                        return '<div class="planitem ' + (catOld ? 'old' : 'rev') + '"><div><div class="pi-name">' + q.b.label + wb + '</div><div class="pi-sub">' + sub + '</div></div>' +
+                            '<button class="btn btn-primary btn-small" data-revd="' + q.list.join(',') + '" data-revlbl="' + q.b.label + '">تم</button></div>';
+                    }).join('');
+                } else {
+                    count = lst.length;
+                    body = lst.map(revItemPage).join('');
+                }
+                return { html: body, count: count };
             }
             function buildSection(catOld) {
                 var title = catOld ? 'مراجعة الماضي القديم' : 'مراجعة الماضي الجديد';
                 var part = due.filter(function (d) { return isOldP(d.p) === !!catOld; });
                 var body = '', count = 0;
-                var unit = 'hizb';
                 if (!part.length) {
                     if (catOld) {
                         body = '<div class="muted" style="padding:6px 2px">مفيش مراجعة مستحقة النهارده.</div>';
@@ -1620,58 +1720,24 @@ function rangePageBounds(cat) {
                             body = '<div class="muted" style="padding:6px 2px">مفيش صفحات مسجّلة كماضٍ جديد. من «إعدادات المراجعة» تحت: اختار الأجزاء واضغط «تم».</div>';
                         }
                     }
-                } else if (unit === 'hizb') {
-                    var gh = {}, ordh = [];
-                    part.forEach(function (d) {
-                        var h = hizbOf(d.p);
-                        if (!gh[h]) { gh[h] = { h: h, list: [], late: false, weak: false }; ordh.push(h); }
-                        var oh = gh[h];
-                        oh.list.push(d.p);
-                        if (isLate(d)) oh.late = true;
-                        if (weakP(d.p)) oh.weak = true;
-                    });
-                    ordh.sort(function (a, b) { return a - b; });
-                    count = ordh.length;
-                    body = ordh.map(function (h) { return hizbItem(gh[h], catOld); }).join('');
-                } else if (unit === 'juz') {
-                    var g = {}, ord = [];
-                    part.forEach(function (d) {
-                        var j = juzOf(d.p);
-                        if (!g[j]) { g[j] = { j: j, list: [], late: false, weak: false }; ord.push(j); }
-                        var o = g[j];
-                        o.list.push(d.p);
-                        if (isLate(d)) o.late = true;
-                        if (weakP(d.p)) o.weak = true;
-                    });
-                    ord.sort(function (a, b) { return a - b; });
-                    count = ord.length;
-                    body = ord.map(function (j) { return juzItem(g[j], catOld); }).join('');
-                } else if (unit === 'rub3') {
-                    var gr = {}, ord2 = [];
-                    part.forEach(function (d) {
-                        var b = rub3Bounds(d.p), k = b.start;
-                        if (!gr[k]) { gr[k] = { b: b, list: [], late: false, weak: false }; ord2.push(k); }
-                        var q = gr[k];
-                        q.list.push(d.p);
-                        if (isLate(d)) q.late = true;
-                        if (weakP(d.p)) q.weak = true;
-                    });
-                    ord2.sort(function (a, b) { return a - b; });
-                    count = ord2.length;
-                    body = ord2.map(function (k) {
-                        var q = gr[k];
-                        var sub = 'صفحات ' + q.b.start + '–' + q.b.end;
-                        if (q.list.length > 1) sub += ' • مستحق منها ' + q.list.length + ' صفحات';
-                        if (q.late) sub += ' • فيها متأخر';
-                        var wb = q.weak ? ' <span class="badge b-r">ضعف</span>' : '';
-                        return '<div class="planitem ' + (catOld ? 'old' : 'rev') + '"><div><div class="pi-name">' + q.b.label + wb + '</div><div class="pi-sub">' + sub + '</div></div>' +
-                            '<button class="btn btn-primary btn-small" data-revd="' + q.list.join(',') + '" data-revlbl="' + q.b.label + '">✓ تم</button></div>';
-                    }).join('');
                 } else {
-                    count = part.length;
-                    body = part.map(revItemPage).join('');
+                    var t = todayStr();
+                    var splitOk = settings.review !== 'weekly';
+                    var lateL = splitOk ? part.filter(function (d) { return d.due < t; }) : [];
+                    var todayL = splitOk ? part.filter(function (d) { return d.due >= t; }) : part;
+                    if (lateL.length) {
+                        var gl = renderList(lateL, catOld);
+                        body += '<div class="muted" style="font-weight:700;color:#92400e">متأخر عليك (' + lateL.length + ' صفحة)</div>' + gl.html;
+                        count += gl.count;
+                    }
+                    if (todayL.length) {
+                        var gtd = renderList(todayL, catOld);
+                        body += '<div class="muted" style="font-weight:700;margin-top:8px">ورد النهارده (' + todayL.length + ' صفحة)</div>' + gtd.html;
+                        count += gtd.count;
+                    }
                 }
-                return '<details class="revsec ' + (catOld ? 'sec-old' : 'sec-new') + '"' + (revOpen[catOld ? 'old' : 'new'] ? ' open' : '') + '><summary>' + title + ' <span class="revcnt">' + count + '</span></summary>' + body + '</details>';
+                var dn = revDayNumber(catOld);
+                return '<details class="revsec ' + (catOld ? 'sec-old' : 'sec-new') + '"' + (revOpen[catOld ? 'old' : 'new'] ? ' open' : '') + '><summary>' + title + ' <span class="revcnt">' + count + '</span>' + (dn ? ' <span class="muted">• يوم ' + dn + '</span>' : '') + '</summary>' + body + '</details>';
             }
             out += buildSection(true) + buildSection(false);
             rb.innerHTML = out;
@@ -2038,7 +2104,7 @@ function rangePageBounds(cat) {
             if (r && (r.st || 0) >= 0 && !r.due) { r.due = todayStr(); fixed++; }
         });
         if (fixed) savePages();
-        syncRangesAndSchedule();
+        syncRangesAndSchedule(false);
         applyTypography();
         render();
         var info = el('refreshInfo');
@@ -2366,7 +2432,7 @@ function rangePageBounds(cat) {
             if (t < f) { t = f; el(toId).value = String(t); }
             settings[fromKey] = f; settings[toKey] = t;
             saveSettings();
-            syncRangesAndSchedule();
+            syncRangesAndSchedule(true);
             render();
         }
         el(fromId).addEventListener('change', apply);
@@ -2380,7 +2446,7 @@ function rangePageBounds(cat) {
             if (!(v >= 1)) { el(cycId).value = settings[cycKey] || 30; return; }
             settings[cycKey] = Math.min(v, 400);
             saveSettings();
-            syncRangesAndSchedule();
+            syncRangesAndSchedule(true);
             render();
         });
     }
@@ -2410,7 +2476,7 @@ function rangePageBounds(cat) {
         });
     });
     el('revSetDone').addEventListener('click', function () {
-        syncRangesAndSchedule();
+        syncRangesAndSchedule(false);
         render();
         var d = el('revSettings');
         if (d) d.open = false;
