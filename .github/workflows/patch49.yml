@@ -1,0 +1,30 @@
+name: patch49
+on: [push]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: bump 20.48
+        run: |
+          set -e
+          : > b64.txt
+          echo 'aW1wb3J0IGlvCmRlZiByZChwKTogcmV0dXJuIGlvLm9wZW4ocCwgZW5jb2Rpbmc9J3V0Zi04JykucmVhZCgpCmRlZiB3cihwLCBzKTogaW8ub3BlbihwLCAndycsIGVuY29kaW5nPSd1dGYtOCcpLndyaXRlKHMpCgpzID0gcmQoJ2luZGV4Lmh0bWwnKQphc3NlcnQgcy5jb3VudCgnZGF0YS1yZXZkb25lPSIxIj7YqtmFIOKAlCDYrtmE2ZHYtdiqINmF2LHYp9is2LnYqSDYp9mE2YrZiNmFPC9idXR0b24+JykgPT0gMQphc3NlcnQgcy5jb3VudCgnXHUyNzEzIFx1MDYyYVx1MDY0NScpID09IDAKYXNzZXJ0ICJ2YXIgQVBQX1ZFUlNJ' >> b64.txt
+          echo 'T04gPSAnMjAuNDcnIiBpbiBzCnMgPSBzLnJlcGxhY2UoInZhciBBUFBfVkVSU0lPTiA9ICcyMC40NyciLCAidmFyIEFQUF9WRVJTSU9OID0gJzIwLjQ4JyIsIDEpCndyKCdpbmRleC5odG1sJywgcykKCncgPSByZCgnc3cuanMnKQphc3NlcnQgJ3JpaGxhdGktc2hlbGwtdjIwNDcnIGluIHcKd3IoJ3N3LmpzJywgdy5yZXBsYWNlKCdyaWhsYXRpLXNoZWxsLXYyMDQ3JywgJ3JpaGxhdGktc2hlbGwtdjIwNDgnKSkKcHJpbnQoJ3BhdGNoZWQgb2snKQo=' >> b64.txt
+          base64 -d b64.txt > patch48.py
+          rm b64.txt
+          test "$(wc -c < patch48.py)" -eq 554
+          python3 patch48.py
+          grep -o "APP_VERSION = '[0-9.]*'" index.html
+          grep -o "shell-v[0-9]*" sw.js
+      - name: commit
+        run: |
+          set -e
+          git config user.name rihlati-bot
+          git config user.email rihlati-bot@users.noreply.github.com
+          git rm -q .github/workflows/patch49.yml
+          git add index.html sw.js
+          git commit -m "20.48: bump shell cache for the plain tam button"
+          git push
