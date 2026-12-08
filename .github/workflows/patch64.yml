@@ -1,0 +1,42 @@
+name: patch64
+on: [push]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch 20.61
+        run: |
+          set -e
+          : > b64.txt
+          echo 'aW1wb3J0IGlvCmRlZiByZChwKTogcmV0dXJuIGlvLm9wZW4ocCwgZW5jb2Rpbmc9J3V0Zi04JykucmVhZCgpCmRlZiB3cihwLCBzKTogaW8ub3BlbihwLCAndycsIGVuY29kaW5nPSd1dGYtOCcpLndyaXRlKHMpCnMgPSByZCgnaW5kZXguaHRtbCcpCgpvbGQgPSAiIiIgICAgZnVuY3Rpb24gcHVzaFVuZG8obGJsLCBzbmFwLCBraW5kKSB7CiAgICAgICAgdmFyIGEgPSB1bmRvTG9hZCgpOwogICAgICAgIGEudW5zaGlmdCh7IGlkOiAndScgKyBEYXRlLm5vdygpICsgTWF0aC5mbG9vcihNYXRoLnJhbmRvbSgpICogMTAwMCksIGxi' >> b64.txt
+          echo 'bDogbGJsLCBhdDogdG9kYXlTdHIoKSwga2luZDoga2luZCB8fCAnbWFyaycsIHNuYXA6IHNuYXAgfSk7CiAgICAgICAgdW5kb1NhdmUoYSk7CiAgICB9IiIiCmFzc2VydCBzLmNvdW50KG9sZCkgPT0gMQpuZXcgPSAiIiIgICAgZnVuY3Rpb24gcHVzaFVuZG8obGJsLCBzbmFwLCBraW5kLCBleHRyYSkgewogICAgICAgIHZhciBhID0gdW5kb0xvYWQoKTsKICAgICAgICBhLnVuc2hpZnQoeyBpZDogJ3UnICsgRGF0ZS5ub3coKSArIE1hdGguZmxvb3IoTWF0aC5yYW5kb20oKSAqIDEwMDApLCBsYmw6IGxibCwgYXQ6IHRvZGF5U3Ry' >> b64.txt
+          echo 'KCksIGtpbmQ6IGtpbmQgfHwgJ21hcmsnLCBzbmFwOiBzbmFwLCBleHRyYTogZXh0cmEgfHwgbnVsbCB9KTsKICAgICAgICB1bmRvU2F2ZShhKTsKICAgIH0iIiIKcyA9IHMucmVwbGFjZShvbGQsIG5ldywgMSkKCm9sZDIgPSAiIiIgICAgICAgICAgICBPYmplY3Qua2V5cyh1LnNuYXApLmZvckVhY2goZnVuY3Rpb24gKGspIHsKICAgICAgICAgICAgICAgIGlmICh1LnNuYXBba10pIHBhZ2VzW2tdID0gdS5zbmFwW2tdOyBlbHNlIGRlbGV0ZSBwYWdlc1trXTsKICAgICAgICAgICAgfSk7IiIiCmFzc2VydCBzLmNvdW50KG9sZDIp' >> b64.txt
+          echo 'ID09IDEKbmV3MiA9ICIiIiAgICAgICAgICAgIGlmICh1LmV4dHJhICYmIHUuZXh0cmEucGxhblN0YXJ0ICE9PSB1bmRlZmluZWQpIHsgc2V0dGluZ3MucGxhblN0YXJ0RGF0ZSA9IHUuZXh0cmEucGxhblN0YXJ0OyBzYXZlU2V0dGluZ3MoKTsgfQogICAgICAgICAgICBPYmplY3Qua2V5cyh1LnNuYXApLmZvckVhY2goZnVuY3Rpb24gKGspIHsKICAgICAgICAgICAgICAgIGlmICh1LnNuYXBba10pIHBhZ2VzW2tdID0gdS5zbmFwW2tdOyBlbHNlIGRlbGV0ZSBwYWdlc1trXTsKICAgICAgICAgICAgfSk7IiIiCnMgPSBzLnJlcGxh' >> b64.txt
+          echo 'Y2Uob2xkMiwgbmV3MiwgMSkKCm9sZDMgPSAnICAgICAgICAgICAgPGRpdiBjbGFzcz0iY2hpcHJvdyIgaWQ9InBsYW5TdGFydENoaXBzIj48L2Rpdj4nCmFzc2VydCBzLmNvdW50KG9sZDMpID09IDEKbmV3MyA9ICcnJyAgICAgICAgICAgIDxkaXYgY2xhc3M9ImNoaXByb3ciIGlkPSJwbGFuU3RhcnRDaGlwcyI+PC9kaXY+CiAgICAgICAgICAgIDxkaXYgY2xhc3M9InJvdyIgc3R5bGU9Im1hcmdpbi10b3A6OHB4Ij4KICAgICAgICAgICAgICAgIDxidXR0b24gY2xhc3M9ImJ0biBidG4tc29mdCBidG4tc21hbGwiIGlkPSJidG5S' >> b64.txt
+          echo 'ZWNvdmVyUGxhbiI+2LHYrNmR2Lkg2KrZiNiy2YrYuSDYp9mE2YXYsdin2KzYudipINiy2Yog2KfZhNij2YjZhDwvYnV0dG9uPgogICAgICAgICAgICA8L2Rpdj4KICAgICAgICAgICAgPGRpdiBjbGFzcz0ibXV0ZWQiIGlkPSJyZWNvdmVySW5mbyIgc3R5bGU9ImZvbnQtc2l6ZToxMnB4O21hcmdpbi10b3A6NnB4Ij48L2Rpdj4nJycKcyA9IHMucmVwbGFjZShvbGQzLCBuZXczLCAxKQoKYW5jaG9yID0gJyAgICBmdW5jdGlvbiBhcHBseVBsYW5TdGFydCh2KSB7Jwphc3NlcnQgcy5jb3VudChhbmNob3IpID09IDEKZm4gPSAiIiIg' >> b64.txt
+          echo 'ICAgZnVuY3Rpb24gcmVjb3ZlclBsYW4oKSB7CiAgICAgICAgdmFyIE0gPSAwOwogICAgICAgIE9iamVjdC5rZXlzKHBhZ2VzKS5mb3JFYWNoKGZ1bmN0aW9uIChrKSB7IHZhciByID0gcGFnZXNba107IGlmIChyICYmIChyLnN0IHx8IDApID49IDApIE0rKzsgfSk7CiAgICAgICAgaWYgKCFNKSByZXR1cm47CiAgICAgICAgdmFyIHBlciA9IHBhcnNlRmxvYXQoc2V0dGluZ3MuZGFpbHlOZXcpIHx8IDE7CiAgICAgICAgaWYgKHBlciA8PSAwKSBwZXIgPSAxOwogICAgICAgIHZhciBkYXlzID0gTWF0aC5tYXgoMSwgTWF0aC5jZWls' >> b64.txt
+          echo 'KE0gLyBwZXIpKTsKICAgICAgICB2YXIgdCA9IHRvZGF5U3RyKCk7CiAgICAgICAgdmFyIGExID0gc2V0dGluZ3Muc3RhcnRPbGQgfHwgJycsIGEyID0gc2V0dGluZ3Muc3RhcnROZXcgfHwgJyc7CiAgICAgICAgdmFyIG5ld1N0YXJ0ID0gJyc7CiAgICAgICAgaWYgKGExICYmIGEyKSBuZXdTdGFydCA9IGExIDwgYTIgPyBhMSA6IGEyOwogICAgICAgIGVsc2UgaWYgKGExIHx8IGEyKSBuZXdTdGFydCA9IGExIHx8IGEyOwogICAgICAgIGlmICghbmV3U3RhcnQpIG5ld1N0YXJ0ID0gYWRkRGF5cyh0LCAtKGRheXMgLSAxKSk7CiAg' >> b64.txt
+          echo 'ICAgICAgdmFyIG9sZFN0YXJ0ID0gc2V0dGluZ3MucGxhblN0YXJ0RGF0ZSB8fCAnJzsKICAgICAgICB2YXIgb2xkRGF5ID0gcGxhbkRheUluZGV4KCk7CiAgICAgICAgdmFyIGFsbCA9IE9iamVjdC5rZXlzKHBhZ2VzKS5tYXAoZnVuY3Rpb24gKGspIHsgcmV0dXJuIHBhcnNlSW50KGssIDEwKTsgfSk7CiAgICAgICAgdmFyIHNuYXAgPSBzbmFwc2hvdFBhZ2VzKGFsbCk7CiAgICAgICAgc2V0dGluZ3MucGxhblN0YXJ0RGF0ZSA9IG5ld1N0YXJ0OwogICAgICAgIHNhdmVTZXR0aW5ncygpOwogICAgICAgIHB1c2hVbmRvKCfYsdis' >> b64.txt
+          echo '2ZHYuSDYqtmI2LLZiti5INin2YTZhdix2KfYrNi52KkgKNin2YTYqNiv2KfZitipICcgKyBkbVNob3J0KG5ld1N0YXJ0KSArICcpJywgc25hcCwgJ21hcmsnLCB7IHBsYW5TdGFydDogb2xkU3RhcnQgfSk7CiAgICAgICAgWydvJywgJ24nXS5mb3JFYWNoKGZ1bmN0aW9uIChjYXQpIHsKICAgICAgICAgICAgdmFyIGEwID0gY2F0ID09PSAnbycgPyAoc2V0dGluZ3Muc3RhcnRPbGQgfHwgJycpIDogKHNldHRpbmdzLnN0YXJ0TmV3IHx8ICcnKTsKICAgICAgICAgICAgaWYgKGEwKSByZWJ1aWxkUmV2aWV3U2NoZWR1bGUoY2F0KTsK' >> b64.txt
+          echo 'ICAgICAgICB9KTsKICAgICAgICByZW5kZXIoKTsKICAgICAgICB2YXIgaW5mbyA9IGVsKCdyZWNvdmVySW5mbycpOwogICAgICAgIGlmIChpbmZvKSB7CiAgICAgICAgICAgIHZhciB3YiA9IHdhcmRCYWNrbG9nKG5leHROZXdJdGVtcygpKTsKICAgICAgICAgICAgaW5mby50ZXh0Q29udGVudCA9ICfZgtio2YQ6INmK2YjZhSAnICsgYXJOdW0ob2xkRGF5KSArIChvbGRTdGFydCA/ICcg4oCUINin2YTYqNiv2KfZitipICcgKyBkbVNob3J0KG9sZFN0YXJ0KSA6ICcg4oCUINmF2YHZiti0INiq2KfYsdmK2K4g2KjYr9in2YrYqScp' >> b64.txt
+          echo 'ICsKICAgICAgICAgICAgICAgICcuINio2LnYrzog2YrZiNmFICcgKyBhck51bShwbGFuRGF5SW5kZXgoKSkgKyAnIOKAlCDYp9mE2KjYr9in2YrYqSAnICsgZG1TaG9ydChuZXdTdGFydCkgKwogICAgICAgICAgICAgICAgJ9iMINmI2KfZhNmF2KrYo9iu2LEg2KjZgtmJICcgKyBhck51bSh3Yi5iZWhpbmQpICsgJyDYtdmB2K3YqS4nOwogICAgICAgIH0KICAgIH0KIiIiICsgYW5jaG9yCnMgPSBzLnJlcGxhY2UoYW5jaG9yLCBmbiwgMSkKCm9sZDUgPSAiICAgIGlmIChlbCgnc2V0V2FyZFVuaXQnKSkgZWwoJ3NldFdhcmRVbml0' >> b64.txt
+          echo 'JykuYWRkRXZlbnRMaXN0ZW5lcignY2hhbmdlJywiCmFzc2VydCBzLmNvdW50KG9sZDUpID09IDEKcyA9IHMucmVwbGFjZShvbGQ1LCAiIiIgICAgaWYgKGVsKCdidG5SZWNvdmVyUGxhbicpKSBlbCgnYnRuUmVjb3ZlclBsYW4nKS5hZGRFdmVudExpc3RlbmVyKCdjbGljaycsIGZ1bmN0aW9uICgpIHsgcmVjb3ZlclBsYW4oKTsgfSk7CiIiIiArIG9sZDUsIDEpCgphc3NlcnQgInZhciBBUFBfVkVSU0lPTiA9ICcyMC42MCciIGluIHMKcyA9IHMucmVwbGFjZSgidmFyIEFQUF9WRVJTSU9OID0gJzIwLjYwJyIsICJ2YXIgQVBQX1ZF' >> b64.txt
+          echo 'UlNJT04gPSAnMjAuNjEnIiwgMSkKd3IoJ2luZGV4Lmh0bWwnLCBzKQp3ID0gcmQoJ3N3LmpzJykKYXNzZXJ0ICdyaWhsYXRpLXNoZWxsLXYyMDYwJyBpbiB3CndyKCdzdy5qcycsIHcucmVwbGFjZSgncmlobGF0aS1zaGVsbC12MjA2MCcsICdyaWhsYXRpLXNoZWxsLXYyMDYxJykpCnByaW50KCdwYXRjaGVkIG9rJykK' >> b64.txt
+          base64 -d b64.txt > patch61.py
+          rm b64.txt
+          test "$(wc -c < patch61.py)" -eq 4080
+          python3 patch61.py
+          grep -o "APP_VERSION = '[0-9.]*'" index.html
+          grep -o "shell-v[0-9]*" sw.js
+      - name: commit
+        run: |
+          set -e
+          git config user.name rihlati-bot
+          git config user.email rihlati-bot@users.noreply.github.com
+          git rm -q .github/workflows/patch64.yml
+          git add index.html sw.js
+          git commit -m "20.61: one-tap recovery of the review spread"
+          git push
