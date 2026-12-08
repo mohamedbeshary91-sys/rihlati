@@ -1,0 +1,35 @@
+name: patch56
+on: [push]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch 20.54
+        run: |
+          set -e
+          : > b64.txt
+          echo 'aW1wb3J0IGlvCmRlZiByZChwKTogcmV0dXJuIGlvLm9wZW4ocCwgZW5jb2Rpbmc9J3V0Zi04JykucmVhZCgpCmRlZiB3cihwLCBzKTogaW8ub3BlbihwLCAndycsIGVuY29kaW5nPSd1dGYtOCcpLndyaXRlKHMpCnMgPSByZCgnaW5kZXguaHRtbCcpCgphbmNob3IgPSAiICAgICAgICB2YXIga2V5ID0gdC5nZXRBdHRyaWJ1dGUoJ2RhdGEtZ2FwLWtleScpO1xuICAgICAgICBpZiAoIWtleSkgcmV0dXJuOyIKYXNzZXJ0IHMuY291bnQoYW5jaG9yKSA9PSAxCmggPSAiIiIgICAgICAgIHZhciBkd3YgPSB0LmdldEF0dHJpYnV0ZSgn' >> b64.txt
+          echo 'ZGF0YS1kb25ld2FyZCcpOwogICAgICAgIGlmIChkd3YpIHsKICAgICAgICAgICAgdmFyIGRsaXN0ID0gZHd2LnNwbGl0KCcsJykubWFwKGZ1bmN0aW9uICh4KSB7IHJldHVybiBwYXJzZUludCh4LCAxMCk7IH0pLmZpbHRlcihmdW5jdGlvbiAoeCkgeyByZXR1cm4geCA+PSAxICYmIHggPD0gS0hfVE9UQUw7IH0pOwogICAgICAgICAgICB2YXIgZnJlc2ggPSBkbGlzdC5maWx0ZXIoZnVuY3Rpb24gKHApIHsgcmV0dXJuICFwYWdlc1tTdHJpbmcocCldIHx8IChwYWdlc1tTdHJpbmcocCldLnN0IHx8IDApIDwgMDsgfSk7CiAgICAg' >> b64.txt
+          echo 'ICAgICAgIGlmICghZnJlc2gubGVuZ3RoKSByZXR1cm47CiAgICAgICAgICAgIHB1c2hVbmRvKCfYrdmB2Lgg2YjYsdivICgnICsgZnJlc2gubGVuZ3RoICsgJyDYtdmB2K3YqSknLCBzbmFwc2hvdFBhZ2VzKGZyZXNoKSk7CiAgICAgICAgICAgIGZyZXNoLmZvckVhY2goZnVuY3Rpb24gKHApIHsgbWFya01lbW9yaXplZChwKTsgfSk7CiAgICAgICAgICAgIHBsYXlDaGltZSgnbWFyaycpOwogICAgICAgICAgICByZW5kZXIoKTsKICAgICAgICAgICAgcmV0dXJuOwogICAgICAgIH0KIiIiICsgYW5jaG9yCnMgPSBzLnJlcGxhY2Uo' >> b64.txt
+          echo 'YW5jaG9yLCBoLCAxKQoKc3RhcnQgPSBzLmluZGV4KCcgICAgZnVuY3Rpb24gcmVuZGVyUGxhbigpIHsnKQplbmQgPSBzLmluZGV4KCdcbiAgICB9XG4nLCBzdGFydCkKYmxvY2sgPSBzW3N0YXJ0OmVuZF0KYXNzZXJ0ICdib3guaW5uZXJIVE1MJyBpbiBibG9jawppbmplY3QgPSAiIiIKICAgICAgICAoZnVuY3Rpb24gKCkgewogICAgICAgICAgICB2YXIgaG9zdCA9IGJveC5xdWVyeVNlbGVjdG9yKCcucGxhbml0ZW0nKTsKICAgICAgICAgICAgaWYgKCFob3N0IHx8ICFublVzZS5sZW5ndGggfHwgaG9zdC5xdWVyeVNlbGVjdG9y' >> b64.txt
+          echo 'KCdbZGF0YS1kb25ld2FyZF0nKSkgcmV0dXJuOwogICAgICAgICAgICB2YXIgYiA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoJ2J1dHRvbicpOwogICAgICAgICAgICBiLmNsYXNzTmFtZSA9ICdidG4gYnRuLXNvZnQgYnRuLXNtYWxsJzsKICAgICAgICAgICAgYi5zZXRBdHRyaWJ1dGUoJ2RhdGEtZG9uZXdhcmQnLCBublVzZS5tYXAoZnVuY3Rpb24gKGl0KSB7IHJldHVybiBpdC5wOyB9KS5qb2luKCcsJykpOwogICAgICAgICAgICBiLnRleHRDb250ZW50ID0gJ9iq2YUg2KfZhNit2YHYuCc7CiAgICAgICAgICAgIGhvc3QuYXBw' >> b64.txt
+          echo 'ZW5kQ2hpbGQoYik7CiAgICAgICAgfSkoKTsKIiIiCnMgPSBzWzpzdGFydF0gKyBibG9jayArIGluamVjdCArIHNbZW5kOl0KCmFzc2VydCAidmFyIEFQUF9WRVJTSU9OID0gJzIwLjUzJyIgaW4gcwpzID0gcy5yZXBsYWNlKCJ2YXIgQVBQX1ZFUlNJT04gPSAnMjAuNTMnIiwgInZhciBBUFBfVkVSU0lPTiA9ICcyMC41NCciLCAxKQp3cignaW5kZXguaHRtbCcsIHMpCncgPSByZCgnc3cuanMnKQphc3NlcnQgJ3JpaGxhdGktc2hlbGwtdjIwNTMnIGluIHcKd3IoJ3N3LmpzJywgdy5yZXBsYWNlKCdyaWhsYXRpLXNoZWxsLXYyMDUz' >> b64.txt
+          echo 'JywgJ3JpaGxhdGktc2hlbGwtdjIwNTQnKSkKcHJpbnQoJ3BhdGNoZWQgb2snKQo=' >> b64.txt
+          base64 -d b64.txt > patch54.py
+          rm b64.txt
+          test "$(wc -c < patch54.py)" -eq 1847
+          python3 patch54.py
+          grep -o "APP_VERSION = '[0-9.]*'" index.html
+          grep -o "shell-v[0-9]*" sw.js
+      - name: commit
+        run: |
+          set -e
+          git config user.name rihlati-bot
+          git config user.email rihlati-bot@users.noreply.github.com
+          git rm -q .github/workflows/patch56.yml
+          git add index.html sw.js
+          git commit -m "20.54: done-memorising button on today ward"
+          git push
