@@ -305,7 +305,7 @@ h2.c-salah { color: #6d28d9; }
                     <span class="revval"><input type="date" id="startOld"><button class="btn btn-small sd-btn" data-sd="o" data-off="-1">امسح</button></span>
                 </div>
                 <div class="revline" id="startOldInfo"></div>
-                <div class="revline" id="revRangeOld" style="font-size:13px;font-weight:700;color:#17255c;line-height:1.8"></div>
+                <div class="revline" id="revRangeOld" style="font-size:16px;font-weight:800;color:#17255c;line-height:2;background:#eef2ff;border:1px solid #c7d2fe;border-radius:12px;padding:10px 14px;margin:8px 0;text-align:center"></div>
             </div>
 
             <div class="revcard rev-new">
@@ -329,7 +329,7 @@ h2.c-salah { color: #6d28d9; }
                     <span class="revval"><input type="date" id="startNew"><button class="btn btn-small sd-btn" data-sd="n" data-off="-1">امسح</button></span>
                 </div>
                 <div class="revline" id="startNewInfo"></div>
-                <div class="revline" id="revRangeNew" style="font-size:13px;font-weight:700;color:#17255c;line-height:1.8"></div>
+                <div class="revline" id="revRangeNew" style="font-size:16px;font-weight:800;color:#17255c;line-height:2;background:#eef2ff;border:1px solid #c7d2fe;border-radius:12px;padding:10px 14px;margin:8px 0;text-align:center"></div>
                 <div class="revline" id="newRegBox"></div>
                 <div class="revline"><button class="btn btn-small revrebuild" type="button" data-rebuild="n">أعد بناء جدول المراجعة من تاريخ البداية</button><span class="muted" id="rebuildInfoN" style="margin-right:6px"></span></div>
             </div>
@@ -577,7 +577,7 @@ h2.c-salah { color: #6d28d9; }
 (function () {
     'use strict';
     var KH_TOTAL = 604;
-    var APP_VERSION = '20.58';
+    var APP_VERSION = '20.59';
     var PAGE_CACHE = 'mo3tani-pages-v1';
     var KH_IMG = 'https://cdn.jsdelivr.net/gh/tarekeldeeb/madina_images@w1024/w1024_page';
     var KH_SURAHS = [[1, "الفاتحة", 1], [2, "البقرة", 2], [3, "آل عمران", 50], [4, "النساء", 77], [5, "المائدة", 106], [6, "الأنعام", 128], [7, "الأعراف", 151], [8, "الأنفال", 177], [9, "التوبة", 187], [10, "يونس", 208], [11, "هود", 221], [12, "يوسف", 235], [13, "الرعد", 249], [14, "ابراهيم", 255], [15, "الحجر", 262], [16, "النحل", 267], [17, "الإسراء", 282], [18, "الكهف", 293], [19, "مريم", 305], [20, "طه", 312], [21, "الأنبياء", 322], [22, "الحج", 332], [23, "المؤمنون", 342], [24, "النور", 350], [25, "الفرقان", 359], [26, "الشعراء", 367], [27, "النمل", 377], [28, "القصص", 385], [29, "العنكبوت", 396], [30, "الروم", 404], [31, "لقمان", 411], [32, "السجدة", 415], [33, "الأحزاب", 418], [34, "سبإ", 428], [35, "فاطر", 434], [36, "يس", 440], [37, "الصافات", 446], [38, "ص", 453], [39, "الزمر", 458], [40, "غافر", 467], [41, "فصلت", 477], [42, "الشورى", 483], [43, "الزخرف", 489], [44, "الدخان", 496], [45, "الجاثية", 499], [46, "الأحقاف", 502], [47, "محمد", 507], [48, "الفتح", 511], [49, "الحجرات", 515], [50, "ق", 518], [51, "الذاريات", 520], [52, "الطور", 523], [53, "النجم", 526], [54, "القمر", 528], [55, "الرحمن", 531], [56, "الواقعة", 534], [57, "الحديد", 537], [58, "المجادلة", 542], [59, "الحشر", 545], [60, "الممتحنة", 549], [61, "الصف", 551], [62, "الجمعة", 553], [63, "المنافقون", 554], [64, "التغابن", 556], [65, "الطلاق", 558], [66, "التحريم", 560], [67, "الملك", 562], [68, "القلم", 564], [69, "الحاقة", 566], [70, "المعارج", 568], [71, "نوح", 570], [72, "الجن", 572], [73, "المزمل", 574], [74, "المدثر", 575], [75, "القيامة", 577], [76, "الانسان", 578], [77, "المرسلات", 580], [78, "النبإ", 582], [79, "النازعات", 583], [80, "عبس", 585], [81, "التكوير", 586], [82, "الإنفطار", 587], [83, "المطففين", 587], [84, "الإنشقاق", 589], [85, "البروج", 590], [86, "الطارق", 591], [87, "الأعلى", 591], [88, "الغاشية", 592], [89, "الفجر", 593], [90, "البلد", 594], [91, "الشمس", 595], [92, "الليل", 595], [93, "الضحى", 596], [94, "الشرح", 596], [95, "التين", 597], [96, "العلق", 597], [97, "القدر", 598], [98, "البينة", 598], [99, "الزلزلة", 599], [100, "العاديات", 599], [101, "القارعة", 600], [102, "التكاثر", 600], [103, "العصر", 601], [104, "الهمزة", 601], [105, "الفيل", 601], [106, "قريش", 602], [107, "الماعون", 602], [108, "الكوثر", 602], [109, "الكافرون", 603], [110, "النصر", 603], [111, "المسد", 603], [112, "الإخلاص", 604], [113, "الفلق", 604], [114, "الناس", 604]];
@@ -759,9 +759,16 @@ h2.c-salah { color: #6d28d9; }
         var list = cycleList(cat);
         var snap = {};
         var n = 0;
+        var keepDate = null;
+        list.forEach(function (p) {
+            var r0 = pages[String(p)];
+            if (!r0 || (r0.st || 0) !== 0 || !r0.due) return;
+            if (r0.due < t && (keepDate === null || r0.due > keepDate)) keepDate = r0.due;
+        });
         list.forEach(function (p) {
             var r = pages[String(p)];
             if (!r || (r.st || 0) !== 0 || !r.due) return;
+            if (keepDate && r.due === keepDate) return;
             snap[String(p)] = JSON.parse(JSON.stringify(r));
             var dd = dm.map[juzOf(p)];
             if (dd === undefined) dd = 0;
@@ -3017,22 +3024,7 @@ function rangePageBounds(cat) {
             saveSettings();
         }
     })();
-    (function selfHealReview() {
-        if (settings.heal2053) return;
-        ['o', 'n'].forEach(function (cat) {
-            var a0 = cat === 'o' ? (settings.startOld || '') : (settings.startNew || '');
-            if (!a0) return;
-            var list = cycleList(cat), mn = null;
-            list.forEach(function (p) {
-                var r = pages[String(p)];
-                if (!r || (r.st || 0) !== 0 || !r.due) return;
-                if (mn === null || r.due < mn) mn = r.due;
-            });
-            if (mn !== null && mn > a0) rebuildReviewSchedule(cat);
-        });
-        settings.heal2053 = true;
-        saveSettings();
-    })();
+    // مفيش أي تعديل تلقائي لتوزيع المراجعة عند الفتح — إعادة البناء يدوية بس.
 
     render();
     document.documentElement.setAttribute('data-ver', APP_VERSION);
