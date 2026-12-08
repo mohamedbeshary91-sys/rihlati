@@ -539,7 +539,7 @@ h2.c-salah { color: #6d28d9; }
 (function () {
     'use strict';
     var KH_TOTAL = 604;
-    var APP_VERSION = '20.42';
+    var APP_VERSION = '20.43';
     var PAGE_CACHE = 'mo3tani-pages-v1';
     var KH_IMG = 'https://cdn.jsdelivr.net/gh/tarekeldeeb/madina_images@w1024/w1024_page';
     var KH_SURAHS = [[1, "الفاتحة", 1], [2, "البقرة", 2], [3, "آل عمران", 50], [4, "النساء", 77], [5, "المائدة", 106], [6, "الأنعام", 128], [7, "الأعراف", 151], [8, "الأنفال", 177], [9, "التوبة", 187], [10, "يونس", 208], [11, "هود", 221], [12, "يوسف", 235], [13, "الرعد", 249], [14, "ابراهيم", 255], [15, "الحجر", 262], [16, "النحل", 267], [17, "الإسراء", 282], [18, "الكهف", 293], [19, "مريم", 305], [20, "طه", 312], [21, "الأنبياء", 322], [22, "الحج", 332], [23, "المؤمنون", 342], [24, "النور", 350], [25, "الفرقان", 359], [26, "الشعراء", 367], [27, "النمل", 377], [28, "القصص", 385], [29, "العنكبوت", 396], [30, "الروم", 404], [31, "لقمان", 411], [32, "السجدة", 415], [33, "الأحزاب", 418], [34, "سبإ", 428], [35, "فاطر", 434], [36, "يس", 440], [37, "الصافات", 446], [38, "ص", 453], [39, "الزمر", 458], [40, "غافر", 467], [41, "فصلت", 477], [42, "الشورى", 483], [43, "الزخرف", 489], [44, "الدخان", 496], [45, "الجاثية", 499], [46, "الأحقاف", 502], [47, "محمد", 507], [48, "الفتح", 511], [49, "الحجرات", 515], [50, "ق", 518], [51, "الذاريات", 520], [52, "الطور", 523], [53, "النجم", 526], [54, "القمر", 528], [55, "الرحمن", 531], [56, "الواقعة", 534], [57, "الحديد", 537], [58, "المجادلة", 542], [59, "الحشر", 545], [60, "الممتحنة", 549], [61, "الصف", 551], [62, "الجمعة", 553], [63, "المنافقون", 554], [64, "التغابن", 556], [65, "الطلاق", 558], [66, "التحريم", 560], [67, "الملك", 562], [68, "القلم", 564], [69, "الحاقة", 566], [70, "المعارج", 568], [71, "نوح", 570], [72, "الجن", 572], [73, "المزمل", 574], [74, "المدثر", 575], [75, "القيامة", 577], [76, "الانسان", 578], [77, "المرسلات", 580], [78, "النبإ", 582], [79, "النازعات", 583], [80, "عبس", 585], [81, "التكوير", 586], [82, "الإنفطار", 587], [83, "المطففين", 587], [84, "الإنشقاق", 589], [85, "البروج", 590], [86, "الطارق", 591], [87, "الأعلى", 591], [88, "الغاشية", 592], [89, "الفجر", 593], [90, "البلد", 594], [91, "الشمس", 595], [92, "الليل", 595], [93, "الضحى", 596], [94, "الشرح", 596], [95, "التين", 597], [96, "العلق", 597], [97, "القدر", 598], [98, "البينة", 598], [99, "الزلزلة", 599], [100, "العاديات", 599], [101, "القارعة", 600], [102, "التكاثر", 600], [103, "العصر", 601], [104, "الهمزة", 601], [105, "الفيل", 601], [106, "قريش", 602], [107, "الماعون", 602], [108, "الكوثر", 602], [109, "الكافرون", 603], [110, "النصر", 603], [111, "المسد", 603], [112, "الإخلاص", 604], [113, "الفلق", 604], [114, "الناس", 604]];
@@ -836,6 +836,7 @@ function rangePageBounds(cat) {
     }
     try { pages = JSON.parse(localStorage.getItem(PAGES_KEY) || '{}'); } catch (e) { pages = {}; }
     try { var s2 = JSON.parse(localStorage.getItem(SETTINGS_KEY) || 'null'); if (s2) { for (var k in s2) settings[k] = s2[k]; } } catch (e) {}
+    if (!settings.planStartDate) { settings.planStartDate = todayStr(); saveSettings(); }
     if (settings.catchDays === undefined) {
         settings.catchDays = (settings.catchDay !== undefined && settings.catchDay !== '') ? [+settings.catchDay] : [];
     }
@@ -910,6 +911,42 @@ function rangePageBounds(cat) {
             r.due = addDays(t, 1);
         }
         savePages();
+    }
+    function planDayIndex() {
+        var t = todayStr();
+        var sd = settings.planStartDate || t;
+        var a = new Date(sd + 'T00:00:00'), b = new Date(t + 'T00:00:00');
+        var n = Math.floor((b - a) / 86400000) + 1;
+        return (n >= 1 && n < 100000) ? n : 1;
+    }
+    function wardBacklog(items) {
+        var res = { day: planDayIndex(), behind: 0, missedDays: 0, late: [], today: items };
+        if (!items || !items.length) return res;
+        if ((settings.unit || 'page') !== 'page') return res;
+        for (var q = 0; q < items.length; q++) { if (items[q].half) return res; }
+        var per = items.length;
+        var st0 = parseInt(settings.start, 10) || 1;
+        var first = items[0].p;
+        var done = Math.max(0, first - st0);
+        var expected = per * (res.day - 1);
+        var behind = Math.max(0, expected - done);
+        if (!behind) return res;
+        var have = {};
+        items.forEach(function (it) { have[it.p] = 1; });
+        var buf = [], need = behind + per;
+        for (var p = first; p <= KH_TOTAL && buf.length < need; p++) {
+            if (have[p]) continue;
+            var r = pages[String(p)];
+            if (r && r.st !== undefined) continue;
+            buf.push(p);
+        }
+        var late = buf.slice(0, behind);
+        var rest = buf.slice(behind);
+        res.late = late;
+        res.behind = late.length;
+        res.missedDays = Math.min(res.day - 1, Math.ceil(late.length / per));
+        res.today = rest.length ? rest.map(function (p) { return { p: p, half: null }; }) : items;
+        return res;
     }
     function nextNewItems() {
         var out = [];
@@ -1428,6 +1465,8 @@ function rangePageBounds(cat) {
     function renderPlan() {
         var box = el('planNew');
         var nn = nextNewItems();
+        var wb = wardBacklog(nn);
+        var nnUse = (wb.today && wb.today.length) ? wb.today : nn;
         if (!nn.length) {
             box.innerHTML = '<div class="empty">ما شاء الله، أتممت كل الصفحات من بداية خطتك.</div>';
         } else if (settings.unit === 'rub3' || settings.unit === 'hizb') {
@@ -1447,11 +1486,24 @@ function rangePageBounds(cat) {
                 '<button class="btn btn-primary btn-small" data-open="' + first + '">ابدأ الحفظ</button></div>' +
                 '<div class="muted">الورد اليومي: ' + nn.map(function (it) { return 'صفحة ' + it.p + (it.half ? (it.half === 1 ? ' (النصف الأول)' : ' (النصف الثاني)') : ''); }).join('، ') + '</div>';
         } else {
-            box.innerHTML = nn.map(function (it) {
+            box.innerHTML = nnUse.map(function (it) {
                 var sub = it.half ? (it.half === 1 ? 'النصف الأول من الصفحة' : 'النصف الثاني من الصفحة') : 'صفحة جديدة للحفظ';
                 return '<div class="planitem newi"><div><div class="pi-name">' + fmtPage(it.p) + '</div><div class="pi-sub">' + sub + '</div></div>' +
                     '<button class="btn btn-primary btn-small" data-open="' + it.p + '">ابدأ الحفظ</button></div>';
             }).join('');
+        }
+        if (nn.length) {
+            var head = '<div class="muted" style="font-weight:700">يوم ' + wb.day + ' من خطتك</div>';
+            if (wb.behind) {
+                head += '<div class="muted" style="color:#92400e;font-weight:700">فاتك ' + wb.behind + ' صفحة في ' + wb.missedDays + ' يوم — لسه مستحقة عليك</div>';
+                head += '<div class="muted" style="margin-top:8px;color:#92400e;font-weight:700">متأخر عليك (' + wb.behind + ' صفحة)</div>';
+                head += wb.late.map(function (p) {
+                    return '<div class="planitem newi"><div><div class="pi-name">' + fmtPage(p) + '</div><div class="pi-sub" style="color:#92400e">متأخر — كان مستحقًا قبل كده</div></div>' +
+                        '<button class="btn btn-primary btn-small" data-open="' + p + '">ابدأ الحفظ</button></div>';
+                }).join('');
+                head += '<div class="muted" style="margin-top:8px;font-weight:700">ورد اليوم (' + nnUse.length + ' صفحة)</div>';
+            }
+            box.innerHTML = head + box.innerHTML;
         }
         var cbx = el('catchupBox');
         if (cbx) {
@@ -2013,7 +2065,7 @@ function rangePageBounds(cat) {
     });
     el('pgPrev').addEventListener('click', function () { curPage--; renderMushaf(); });
     el('pgNext').addEventListener('click', function () { curPage++; renderMushaf(); });
-    el('btnSetStart').addEventListener('click', function () { settings.start = curPage; saveSettings(); renderSummary(); el('btnSetStart').textContent = 'تم'; setTimeout(function () { el('btnSetStart').textContent = 'اجعلها بداية الخطة'; }, 1500); });
+    el('btnSetStart').addEventListener('click', function () { settings.start = curPage; settings.planStartDate = todayStr(); saveSettings(); renderSummary(); el('btnSetStart').textContent = 'تم'; setTimeout(function () { el('btnSetStart').textContent = 'اجعلها بداية الخطة'; }, 1500); });
     el('btnMemorized').addEventListener('click', function () { markMemorized(curPage); render(); });
     el('btnMastered').addEventListener('click', function () { markMastered(curPage); render(); });
     el('btnResetPage').addEventListener('click', function () { resetPage(curPage); render(); });
