@@ -1,0 +1,39 @@
+name: patch62
+on: [push]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch 20.59
+        run: |
+          set -e
+          : > b64.txt
+          echo 'aW1wb3J0IGlvCmRlZiByZChwKTogcmV0dXJuIGlvLm9wZW4ocCwgZW5jb2Rpbmc9J3V0Zi04JykucmVhZCgpCmRlZiB3cihwLCBzKTogaW8ub3BlbihwLCAndycsIGVuY29kaW5nPSd1dGYtOCcpLndyaXRlKHMpCnMgPSByZCgnaW5kZXguaHRtbCcpCgojIDEpIHJlbW92ZSB0aGUgYXV0b21hdGljIHNlbGYtaGVhbCBvbiBib290CnN0YXJ0ID0gcy5pbmRleCgnICAgIChmdW5jdGlvbiBzZWxmSGVhbFJldmlldygpIHsnKQplbmQgPSBzLmluZGV4KCcgICAgfSkoKTsnLCBzdGFydCkgKyBsZW4oJyAgICB9KSgpO1xuJykKYmxvY2sg' >> b64.txt
+          echo 'PSBzW3N0YXJ0OmVuZF0KYXNzZXJ0ICdyZWJ1aWxkUmV2aWV3U2NoZWR1bGUnIGluIGJsb2NrIGFuZCAnaGVhbDIwNTMnIGluIGJsb2NrCnMgPSBzWzpzdGFydF0gKyAnICAgIC8vINmF2YHZiti0INij2Yog2KrYudiv2YrZhCDYqtmE2YLYp9im2Yog2YTYqtmI2LLZiti5INin2YTZhdix2KfYrNi52Kkg2LnZhtivINin2YTZgdiq2K0g4oCUINil2LnYp9iv2Kkg2KfZhNio2YbYp9ihINmK2K/ZiNmK2Kkg2KjYsy5cbicgKyBzW2VuZDpdCgojIDIpIHN0YXJ0UmV2aWV3VG9kYXkga2VlcHMgeWVzdGVyZGF5J3Mgc2xpY2UKb2xkID0g' >> b64.txt
+          echo 'IiIiICAgIGZ1bmN0aW9uIHN0YXJ0UmV2aWV3VG9kYXkoY2F0KSB7CiAgICAgICAgdmFyIGRtID0gY3ljbGVKdXpEYXlzKGNhdCk7CiAgICAgICAgdmFyIHQgPSB0b2RheVN0cigpOwogICAgICAgIHZhciBsaXN0ID0gY3ljbGVMaXN0KGNhdCk7CiAgICAgICAgdmFyIHNuYXAgPSB7fTsKICAgICAgICB2YXIgbiA9IDA7CiAgICAgICAgbGlzdC5mb3JFYWNoKGZ1bmN0aW9uIChwKSB7CiAgICAgICAgICAgIHZhciByID0gcGFnZXNbU3RyaW5nKHApXTsKICAgICAgICAgICAgaWYgKCFyIHx8IChyLnN0IHx8IDApICE9PSAwIHx8ICFy' >> b64.txt
+          echo 'LmR1ZSkgcmV0dXJuOwogICAgICAgICAgICBzbmFwW1N0cmluZyhwKV0gPSBKU09OLnBhcnNlKEpTT04uc3RyaW5naWZ5KHIpKTsKICAgICAgICAgICAgdmFyIGRkID0gZG0ubWFwW2p1ek9mKHApXTsKICAgICAgICAgICAgaWYgKGRkID09PSB1bmRlZmluZWQpIGRkID0gMDsKICAgICAgICAgICAgci5kdWUgPSBhZGREYXlzKHQsIGRkKTsKICAgICAgICAgICAgbisrOwogICAgICAgIH0pOyIiIgphc3NlcnQgcy5jb3VudChvbGQpID09IDEKbmV3ID0gIiIiICAgIGZ1bmN0aW9uIHN0YXJ0UmV2aWV3VG9kYXkoY2F0KSB7CiAgICAg' >> b64.txt
+          echo 'ICAgdmFyIGRtID0gY3ljbGVKdXpEYXlzKGNhdCk7CiAgICAgICAgdmFyIHQgPSB0b2RheVN0cigpOwogICAgICAgIHZhciBsaXN0ID0gY3ljbGVMaXN0KGNhdCk7CiAgICAgICAgdmFyIHNuYXAgPSB7fTsKICAgICAgICB2YXIgbiA9IDA7CiAgICAgICAgdmFyIGtlZXBEYXRlID0gbnVsbDsKICAgICAgICBsaXN0LmZvckVhY2goZnVuY3Rpb24gKHApIHsKICAgICAgICAgICAgdmFyIHIwID0gcGFnZXNbU3RyaW5nKHApXTsKICAgICAgICAgICAgaWYgKCFyMCB8fCAocjAuc3QgfHwgMCkgIT09IDAgfHwgIXIwLmR1ZSkgcmV0dXJu' >> b64.txt
+          echo 'OwogICAgICAgICAgICBpZiAocjAuZHVlIDwgdCAmJiAoa2VlcERhdGUgPT09IG51bGwgfHwgcjAuZHVlID4ga2VlcERhdGUpKSBrZWVwRGF0ZSA9IHIwLmR1ZTsKICAgICAgICB9KTsKICAgICAgICBsaXN0LmZvckVhY2goZnVuY3Rpb24gKHApIHsKICAgICAgICAgICAgdmFyIHIgPSBwYWdlc1tTdHJpbmcocCldOwogICAgICAgICAgICBpZiAoIXIgfHwgKHIuc3QgfHwgMCkgIT09IDAgfHwgIXIuZHVlKSByZXR1cm47CiAgICAgICAgICAgIGlmIChrZWVwRGF0ZSAmJiByLmR1ZSA9PT0ga2VlcERhdGUpIHJldHVybjsKICAgICAg' >> b64.txt
+          echo 'ICAgICAgc25hcFtTdHJpbmcocCldID0gSlNPTi5wYXJzZShKU09OLnN0cmluZ2lmeShyKSk7CiAgICAgICAgICAgIHZhciBkZCA9IGRtLm1hcFtqdXpPZihwKV07CiAgICAgICAgICAgIGlmIChkZCA9PT0gdW5kZWZpbmVkKSBkZCA9IDA7CiAgICAgICAgICAgIHIuZHVlID0gYWRkRGF5cyh0LCBkZCk7CiAgICAgICAgICAgIG4rKzsKICAgICAgICB9KTsiIiIKcyA9IHMucmVwbGFjZShvbGQsIG5ldywgMSkKCiMgMykgYmlnZ2VyIGJveGVkIGRhdGUgbGluZXMKbzEgPSAnPGRpdiBjbGFzcz0icmV2bGluZSIgaWQ9InJldlJhbmdl' >> b64.txt
+          echo 'T2xkIiBzdHlsZT0iZm9udC1zaXplOjEzcHg7Zm9udC13ZWlnaHQ6NzAwO2NvbG9yOiMxNzI1NWM7bGluZS1oZWlnaHQ6MS44Ij48L2Rpdj4nCmFzc2VydCBzLmNvdW50KG8xKSA9PSAxCnMgPSBzLnJlcGxhY2UobzEsICc8ZGl2IGNsYXNzPSJyZXZsaW5lIiBpZD0icmV2UmFuZ2VPbGQiIHN0eWxlPSJmb250LXNpemU6MTZweDtmb250LXdlaWdodDo4MDA7Y29sb3I6IzE3MjU1YztsaW5lLWhlaWdodDoyO2JhY2tncm91bmQ6I2VlZjJmZjtib3JkZXI6MXB4IHNvbGlkICNjN2QyZmU7Ym9yZGVyLXJhZGl1czoxMnB4O3BhZGRpbmc6' >> b64.txt
+          echo 'MTBweCAxNHB4O21hcmdpbjo4cHggMDt0ZXh0LWFsaWduOmNlbnRlciI+PC9kaXY+JywgMSkKbzIgPSAnPGRpdiBjbGFzcz0icmV2bGluZSIgaWQ9InJldlJhbmdlTmV3IiBzdHlsZT0iZm9udC1zaXplOjEzcHg7Zm9udC13ZWlnaHQ6NzAwO2NvbG9yOiMxNzI1NWM7bGluZS1oZWlnaHQ6MS44Ij48L2Rpdj4nCmFzc2VydCBzLmNvdW50KG8yKSA9PSAxCnMgPSBzLnJlcGxhY2UobzIsICc8ZGl2IGNsYXNzPSJyZXZsaW5lIiBpZD0icmV2UmFuZ2VOZXciIHN0eWxlPSJmb250LXNpemU6MTZweDtmb250LXdlaWdodDo4MDA7Y29sb3I6' >> b64.txt
+          echo 'IzE3MjU1YztsaW5lLWhlaWdodDoyO2JhY2tncm91bmQ6I2VlZjJmZjtib3JkZXI6MXB4IHNvbGlkICNjN2QyZmU7Ym9yZGVyLXJhZGl1czoxMnB4O3BhZGRpbmc6MTBweCAxNHB4O21hcmdpbjo4cHggMDt0ZXh0LWFsaWduOmNlbnRlciI+PC9kaXY+JywgMSkKCmFzc2VydCAidmFyIEFQUF9WRVJTSU9OID0gJzIwLjU4JyIgaW4gcwpzID0gcy5yZXBsYWNlKCJ2YXIgQVBQX1ZFUlNJT04gPSAnMjAuNTgnIiwgInZhciBBUFBfVkVSU0lPTiA9ICcyMC41OSciLCAxKQp3cignaW5kZXguaHRtbCcsIHMpCncgPSByZCgnc3cuanMnKQph' >> b64.txt
+          echo 'c3NlcnQgJ3JpaGxhdGktc2hlbGwtdjIwNTgnIGluIHcKd3IoJ3N3LmpzJywgdy5yZXBsYWNlKCdyaWhsYXRpLXNoZWxsLXYyMDU4JywgJ3JpaGxhdGktc2hlbGwtdjIwNTknKSkKcHJpbnQoJ3BhdGNoZWQgb2snKQo=' >> b64.txt
+          base64 -d b64.txt > patch59.py
+          rm b64.txt
+          test "$(wc -c < patch59.py)" -eq 3122
+          python3 patch59.py
+          grep -o "APP_VERSION = '[0-9.]*'" index.html
+          grep -o "shell-v[0-9]*" sw.js
+      - name: commit
+        run: |
+          set -e
+          git config user.name rihlati-bot
+          git config user.email rihlati-bot@users.noreply.github.com
+          git rm -q .github/workflows/patch62.yml
+          git add index.html sw.js
+          git commit -m "20.59: no automatic schedule rewrite on open, keep yesterday ward, bigger date box"
+          git push
