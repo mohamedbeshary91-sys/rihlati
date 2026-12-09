@@ -1,0 +1,31 @@
+name: patch73
+on: [push]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch 20.73
+        run: |
+          set -e
+          : > b64.txt
+          echo 'IyAtKi0gY29kaW5nOiB1dGYtOCAtKi0KaW1wb3J0IGlvCmRlZiByZChwKTogcmV0dXJuIGlvLm9wZW4ocCwgZW5jb2Rpbmc9J3V0Zi04JykucmVhZCgpCmRlZiB3cihwLCBzKTogaW8ub3BlbihwLCAndycsIGVuY29kaW5nPSd1dGYtOCcpLndyaXRlKHMpCnMgPSByZCgnaW5kZXguaHRtbCcpCmExID0gdSIiIiAgICAgICAgdmFyIG9kID0gb3ZlcmR1ZVBhZ2VzKCk7CiAgICAgICAgaWYgKCFpc0NhdGNoIHx8ICFvZC5sZW5ndGgpIHsgYm94LmlubmVySFRNTCA9ICcnOyBib3guc3R5bGUuZGlzcGxheSA9ICdub25lJzsgcmV0dXJu' >> b64.txt
+          echo 'OyB9CiAgICAgICAgdmFyIHQgPSB0b2RheVN0cigpOwogICAgICAgIHZhciBza2lwcGVkID0gc2V0dGluZ3MuY2F0Y2hTa2lwID09PSB0OwogICAgICAgIHZhciBkb25lID0gc2V0dGluZ3MuY2F0Y2hZZXMgPT09IHQ7CiAgICAgICAgdmFyIG4gPSBvZC5sZW5ndGg7CiAgICAgICAgdmFyIHNwID0gcmV2aWV3TGF0ZVNwbGl0KCk7IiIiCmFzc2VydCBzLmNvdW50KGExKSA9PSAxCm4xID0gdSIiIiAgICAgICAgdmFyIG9kID0gb3ZlcmR1ZVBhZ2VzKCk7CiAgICAgICAgdmFyIHNwID0gcmV2aWV3TGF0ZVNwbGl0KCk7CiAgICAgICAg' >> b64.txt
+          echo 'aWYgKCFpc0NhdGNoIHx8ICFvZC5sZW5ndGggfHwgIXNwLnRvdGFsKSB7IGJveC5pbm5lckhUTUwgPSAnJzsgYm94LnN0eWxlLmRpc3BsYXkgPSAnbm9uZSc7IHJldHVybjsgfQogICAgICAgIHZhciB0ID0gdG9kYXlTdHIoKTsKICAgICAgICB2YXIgc2tpcHBlZCA9IHNldHRpbmdzLmNhdGNoU2tpcCA9PT0gdDsKICAgICAgICB2YXIgZG9uZSA9IHNldHRpbmdzLmNhdGNoWWVzID09PSB0OwogICAgICAgIHZhciBuID0gb2QubGVuZ3RoOyIiIgpzID0gcy5yZXBsYWNlKGExLCBuMSwgMSkKYXNzZXJ0ICJ2YXIgQVBQX1ZFUlNJT04g' >> b64.txt
+          echo 'PSAnMjAuNzInIiBpbiBzCnMgPSBzLnJlcGxhY2UoInZhciBBUFBfVkVSU0lPTiA9ICcyMC43MiciLCAidmFyIEFQUF9WRVJTSU9OID0gJzIwLjczJyIsIDEpCndyKCdpbmRleC5odG1sJywgcykKdyA9IHJkKCdzdy5qcycpCmFzc2VydCAncmlobGF0aS1zaGVsbC12MjA3MicgaW4gdwp3cignc3cuanMnLCB3LnJlcGxhY2UoJ3JpaGxhdGktc2hlbGwtdjIwNzInLCAncmlobGF0aS1zaGVsbC12MjA3MycpKQpwcmludCgncGF0Y2hlZCAyMC43MycpCg==' >> b64.txt
+          base64 -d b64.txt > p.py
+          rm b64.txt
+          test "$(wc -c < p.py)" -eq 1153
+          python3 p.py
+          grep -o "APP_VERSION = '[0-9.]*'" index.html
+      - name: commit
+        run: |
+          set -e
+          git config user.name rihlati-bot
+          git config user.email rihlati-bot@users.noreply.github.com
+          git rm -q .github/workflows/patch73.yml
+          git add index.html sw.js
+          git commit -m "20.73: hide the catch-up card when nothing is late"
+          git push
