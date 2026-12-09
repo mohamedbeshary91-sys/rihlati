@@ -373,6 +373,18 @@ h2.c-salah { color: #6d28d9; }
                 <button class="btn btn-small" id="pgNext">الصفحة التالية</button>
             </div>
             <div class="mushafbox"><img id="pgImg" alt="صفحة من مصحف المدينة"></div>
+            <div class="row" id="pgHzRow" style="margin-top:8px;gap:6px;flex-wrap:wrap">
+                <button class="btn btn-soft btn-small" id="pgHzMurattal" style="flex:1;min-width:150px">اسمعها — الحصري المرتل</button>
+                <button class="btn btn-soft btn-small" id="pgHzMuallim" style="flex:1;min-width:150px">اسمعها — الحصري المعلم</button>
+            </div>
+            <div id="huzaryBar2" style="display:none;margin-top:8px;background:#f3eeda;border:1px solid #e3dcc4;border-radius:12px;padding:10px 12px">
+                <div class="row between" style="align-items:center;gap:8px">
+                    <button class="btn btn-small" id="hzPrev2">اللي قبلها</button>
+                    <button class="btn btn-primary btn-small" id="hzPlay2">تشغيل</button>
+                    <button class="btn btn-small" id="hzNext2">اللي بعدها</button>
+                </div>
+                <div class="muted" id="hzInfo2" style="font-size:12px;margin-top:6px"></div>
+            </div>
             <div class="row" id="pgStatusRow">
                 <span>الحالة:</span> <span class="badge b-new" id="pgBadge">جديد</span>
             </div>
@@ -582,7 +594,7 @@ h2.c-salah { color: #6d28d9; }
 (function () {
     'use strict';
     var KH_TOTAL = 604;
-    var APP_VERSION = '20.73';
+    var APP_VERSION = '20.74';
     var PAGE_CACHE = 'mo3tani-pages-v1';
     var KH_IMG = 'https://cdn.jsdelivr.net/gh/tarekeldeeb/madina_images@w1024/w1024_page';
     var KH_SURAHS = [[1, "الفاتحة", 1], [2, "البقرة", 2], [3, "آل عمران", 50], [4, "النساء", 77], [5, "المائدة", 106], [6, "الأنعام", 128], [7, "الأعراف", 151], [8, "الأنفال", 177], [9, "التوبة", 187], [10, "يونس", 208], [11, "هود", 221], [12, "يوسف", 235], [13, "الرعد", 249], [14, "ابراهيم", 255], [15, "الحجر", 262], [16, "النحل", 267], [17, "الإسراء", 282], [18, "الكهف", 293], [19, "مريم", 305], [20, "طه", 312], [21, "الأنبياء", 322], [22, "الحج", 332], [23, "المؤمنون", 342], [24, "النور", 350], [25, "الفرقان", 359], [26, "الشعراء", 367], [27, "النمل", 377], [28, "القصص", 385], [29, "العنكبوت", 396], [30, "الروم", 404], [31, "لقمان", 411], [32, "السجدة", 415], [33, "الأحزاب", 418], [34, "سبإ", 428], [35, "فاطر", 434], [36, "يس", 440], [37, "الصافات", 446], [38, "ص", 453], [39, "الزمر", 458], [40, "غافر", 467], [41, "فصلت", 477], [42, "الشورى", 483], [43, "الزخرف", 489], [44, "الدخان", 496], [45, "الجاثية", 499], [46, "الأحقاف", 502], [47, "محمد", 507], [48, "الفتح", 511], [49, "الحجرات", 515], [50, "ق", 518], [51, "الذاريات", 520], [52, "الطور", 523], [53, "النجم", 526], [54, "القمر", 528], [55, "الرحمن", 531], [56, "الواقعة", 534], [57, "الحديد", 537], [58, "المجادلة", 542], [59, "الحشر", 545], [60, "الممتحنة", 549], [61, "الصف", 551], [62, "الجمعة", 553], [63, "المنافقون", 554], [64, "التغابن", 556], [65, "الطلاق", 558], [66, "التحريم", 560], [67, "الملك", 562], [68, "القلم", 564], [69, "الحاقة", 566], [70, "المعارج", 568], [71, "نوح", 570], [72, "الجن", 572], [73, "المزمل", 574], [74, "المدثر", 575], [75, "القيامة", 577], [76, "الانسان", 578], [77, "المرسلات", 580], [78, "النبإ", 582], [79, "النازعات", 583], [80, "عبس", 585], [81, "التكوير", 586], [82, "الإنفطار", 587], [83, "المطففين", 587], [84, "الإنشقاق", 589], [85, "البروج", 590], [86, "الطارق", 591], [87, "الأعلى", 591], [88, "الغاشية", 592], [89, "الفجر", 593], [90, "البلد", 594], [91, "الشمس", 595], [92, "الليل", 595], [93, "الضحى", 596], [94, "الشرح", 596], [95, "التين", 597], [96, "العلق", 597], [97, "القدر", 598], [98, "البينة", 598], [99, "الزلزلة", 599], [100, "العاديات", 599], [101, "القارعة", 600], [102, "التكاثر", 600], [103, "العصر", 601], [104, "الهمزة", 601], [105, "الفيل", 601], [106, "قريش", 602], [107, "الماعون", 602], [108, "الكوثر", 602], [109, "الكافرون", 603], [110, "النصر", 603], [111, "المسد", 603], [112, "الإخلاص", 604], [113, "الفلق", 604], [114, "الناس", 604]];
@@ -1089,18 +1101,19 @@ function rangePageBounds(cat) {
         segs.forEach(function (sg) { for (var a = sg[1]; a <= sg[2]; a++) out.push({ s: sg[0], a: a }); });
         return out;
     }
-    function hzMsg(t) { var b = el('hzInfo'); if (b) b.textContent = t; var bar = el('huzaryBar'); if (bar) bar.style.display = ''; }
+    function hzMsg(t) {
+        ['hzInfo', 'hzInfo2'].forEach(function (id) { var x = el(id); if (x) x.textContent = t; });
+        ['huzaryBar', 'huzaryBar2'].forEach(function (id) { var y = el(id); if (y) y.style.display = ''; });
+    }
     function hzShow() {
         var it = hzList[hzIdx];
-        var info = el('hzInfo');
-        if (!it) { if (info) info.textContent = 'خلص الورد.'; return; }
-        if (info) info.textContent = hzSrc().label + ': ' + hzSurahName(it.s) + ' — آية ' + arNum(it.a) + ' (' + arNum(hzIdx + 1) + ' من ' + arNum(hzList.length) + ')';
-        var pb = el('hzPlay');
-        if (pb) pb.textContent = (hzAudio && !hzAudio.paused) ? 'إيقاف' : 'تشغيل';
+        var txt = it ? (hzSrc().label + ': ' + hzSurahName(it.s) + ' — آية ' + arNum(it.a) + ' (' + arNum(hzIdx + 1) + ' من ' + arNum(hzList.length) + ')') : 'خلص الورد.';
+        var pbt = (hzAudio && !hzAudio.paused) ? 'إيقاف' : 'تشغيل';
+        ['hzInfo', 'hzInfo2'].forEach(function (id) { var x = el(id); if (x) x.textContent = txt; });
+        ['hzPlay', 'hzPlay2'].forEach(function (id) { var y = el(id); if (y) y.textContent = pbt; });
     }
     function hzStart() {
-        var bar = el('huzaryBar');
-        if (bar) bar.style.display = '';
+        ['huzaryBar', 'huzaryBar2'].forEach(function (id) { var bar = el(id); if (bar) bar.style.display = ''; });
         if (!hzList.length) return;
         var it = hzList[hzIdx];
         if (!it) { hzShow(); return; }
@@ -2987,6 +3000,22 @@ function rangePageBounds(cat) {
     });
     if (el('hzNext')) el('hzNext').addEventListener('click', function () { if (hzIdx + 1 < hzList.length) { hzIdx++; hzStart(); } });
     if (el('hzPrev')) el('hzPrev').addEventListener('click', function () { if (hzIdx > 0) { hzIdx--; hzStart(); } });
+    function playCurPageWith(rec) {
+        settings.hzReciter = rec; saveSettings();
+        if (el('setHzReciter')) el('setHzReciter').value = rec;
+        hzList = []; hzIdx = 0;
+        if (hzAudio) { hzAudio.pause(); hzAudio = null; }
+        hzPlayPages([curPage]);
+    }
+    if (el('pgHzMurattal')) el('pgHzMurattal').addEventListener('click', function () { playCurPageWith('murattal'); });
+    if (el('pgHzMuallim')) el('pgHzMuallim').addEventListener('click', function () { playCurPageWith('muallim'); });
+    if (el('hzPlay2')) el('hzPlay2').addEventListener('click', function () {
+        if (!hzAudio || !hzList.length) return;
+        if (hzAudio.paused) { var pr2 = hzAudio.play(); if (pr2 && pr2.catch) pr2.catch(function () { hzMsg('مفيش نت — التلاوة محتاجة اتصال بالإنترنت.'); }); hzShow(); }
+        else { hzAudio.pause(); hzShow(); }
+    });
+    if (el('hzNext2')) el('hzNext2').addEventListener('click', function () { if (hzIdx + 1 < hzList.length) { hzIdx++; hzStart(); } });
+    if (el('hzPrev2')) el('hzPrev2').addEventListener('click', function () { if (hzIdx > 0) { hzIdx--; hzStart(); } });
     document.addEventListener('click', function (ev) {
         var node = ev.target;
         while (node && node !== document && !(node.getAttribute && node.getAttribute('data-audio'))) node = node.parentNode;
