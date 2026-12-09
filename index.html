@@ -272,6 +272,7 @@ h2.c-salah { color: #6d28d9; }
                 <div class="muted" id="hzInfo" style="font-size:12px;margin-top:6px"></div>
             </div>
         </div>
+        <div class="card" data-seg="review" id="resetCard" style="border-color:#e8c88a;background:#fffbeb"></div>
         <div id="undoBox" data-seg="review"></div>
         <div class="card" data-seg="review">
             <h2 class="c-rev">مراجعة اليوم</h2>
@@ -581,7 +582,7 @@ h2.c-salah { color: #6d28d9; }
 (function () {
     'use strict';
     var KH_TOTAL = 604;
-    var APP_VERSION = '20.64';
+    var APP_VERSION = '20.71';
     var PAGE_CACHE = 'mo3tani-pages-v1';
     var KH_IMG = 'https://cdn.jsdelivr.net/gh/tarekeldeeb/madina_images@w1024/w1024_page';
     var KH_SURAHS = [[1, "الفاتحة", 1], [2, "البقرة", 2], [3, "آل عمران", 50], [4, "النساء", 77], [5, "المائدة", 106], [6, "الأنعام", 128], [7, "الأعراف", 151], [8, "الأنفال", 177], [9, "التوبة", 187], [10, "يونس", 208], [11, "هود", 221], [12, "يوسف", 235], [13, "الرعد", 249], [14, "ابراهيم", 255], [15, "الحجر", 262], [16, "النحل", 267], [17, "الإسراء", 282], [18, "الكهف", 293], [19, "مريم", 305], [20, "طه", 312], [21, "الأنبياء", 322], [22, "الحج", 332], [23, "المؤمنون", 342], [24, "النور", 350], [25, "الفرقان", 359], [26, "الشعراء", 367], [27, "النمل", 377], [28, "القصص", 385], [29, "العنكبوت", 396], [30, "الروم", 404], [31, "لقمان", 411], [32, "السجدة", 415], [33, "الأحزاب", 418], [34, "سبإ", 428], [35, "فاطر", 434], [36, "يس", 440], [37, "الصافات", 446], [38, "ص", 453], [39, "الزمر", 458], [40, "غافر", 467], [41, "فصلت", 477], [42, "الشورى", 483], [43, "الزخرف", 489], [44, "الدخان", 496], [45, "الجاثية", 499], [46, "الأحقاف", 502], [47, "محمد", 507], [48, "الفتح", 511], [49, "الحجرات", 515], [50, "ق", 518], [51, "الذاريات", 520], [52, "الطور", 523], [53, "النجم", 526], [54, "القمر", 528], [55, "الرحمن", 531], [56, "الواقعة", 534], [57, "الحديد", 537], [58, "المجادلة", 542], [59, "الحشر", 545], [60, "الممتحنة", 549], [61, "الصف", 551], [62, "الجمعة", 553], [63, "المنافقون", 554], [64, "التغابن", 556], [65, "الطلاق", 558], [66, "التحريم", 560], [67, "الملك", 562], [68, "القلم", 564], [69, "الحاقة", 566], [70, "المعارج", 568], [71, "نوح", 570], [72, "الجن", 572], [73, "المزمل", 574], [74, "المدثر", 575], [75, "القيامة", 577], [76, "الانسان", 578], [77, "المرسلات", 580], [78, "النبإ", 582], [79, "النازعات", 583], [80, "عبس", 585], [81, "التكوير", 586], [82, "الإنفطار", 587], [83, "المطففين", 587], [84, "الإنشقاق", 589], [85, "البروج", 590], [86, "الطارق", 591], [87, "الأعلى", 591], [88, "الغاشية", 592], [89, "الفجر", 593], [90, "البلد", 594], [91, "الشمس", 595], [92, "الليل", 595], [93, "الضحى", 596], [94, "الشرح", 596], [95, "التين", 597], [96, "العلق", 597], [97, "القدر", 598], [98, "البينة", 598], [99, "الزلزلة", 599], [100, "العاديات", 599], [101, "القارعة", 600], [102, "التكاثر", 600], [103, "العصر", 601], [104, "الهمزة", 601], [105, "الفيل", 601], [106, "قريش", 602], [107, "الماعون", 602], [108, "الكوثر", 602], [109, "الكافرون", 603], [110, "النصر", 603], [111, "المسد", 603], [112, "الإخلاص", 604], [113, "الفلق", 604], [114, "الناس", 604]];
@@ -2062,6 +2063,60 @@ function rangePageBounds(cat) {
 
     }
 
+    function renderResetCard() {
+        var b = el('resetCard');
+        if (!b) return;
+        var t = todayStr();
+        var uid = settings.resetUndoId || '';
+        var alive = uid && undoLoad().some(function (u) { return u.id === uid; });
+        if (settings.resetAt === t && alive) {
+            b.innerHTML = '<div style="font-weight:700;color:#0e7a44">تم التصفير — المراجعة بدأت من الجزء ' + arNum(settings.resetJuz) + '، والنهارده يوم ' + arNum(planDayIndex()) + '.</div>' +
+                '<div class="row" style="margin-top:8px"><button class="btn btn-small" data-undo="' + uid + '">رجّعه</button></div>';
+            return;
+        }
+        var cur = parseInt(settings.resetJuz, 10) || 3;
+        if (cur < 1 || cur > 30) cur = 3;
+        var opts = '';
+        for (var j = 1; j <= 30; j++) opts += '<option value="' + j + '"' + (j === cur ? ' selected' : '') + '>الجزء ' + arNum(j) + '</option>';
+        b.innerHTML = '<div style="font-weight:700;margin-bottom:8px">الجزء اللي أنا فيه</div>' +
+            '<select id="resetJuz" style="width:100%">' + opts + '</select>' +
+            '<div class="row" style="margin-top:10px"><button class="btn btn-primary btn-small" data-resetstart="1">صفّر وابدأ من هنا</button></div>' +
+            '<div class="muted" style="margin-top:8px">هيشيل كل المراجعة المتراكمة، ويبدأ المراجعة من الجزء اللي تختاره، والنهارده يوم ١.</div>';
+    }
+    function resetReviewFrom(J) {
+        var t = todayStr();
+        var all = Object.keys(pages).map(function (k) { return parseInt(k, 10); }).filter(function (p) { return p >= 1 && p <= KH_TOTAL; });
+        if (!all.length) return;
+        all.sort(function (a, b) { return a - b; });
+        var snap = snapshotPages(all);
+        var before = { juzOldFrom: settings.juzOldFrom, planStartDate: settings.planStartDate, startOld: settings.startOld, startNew: settings.startNew, resetJuz: settings.resetJuz, resetAt: settings.resetAt || '', resetUndoId: settings.resetUndoId || '' };
+        settings.juzOldFrom = J;
+        var lists = { o: [], n: [] };
+        all.forEach(function (p) {
+            var r = pages[String(p)];
+            if (!r || (r.st || 0) < 0) return;
+            r.st = 0;
+            if (juzOf(p) < J) { r.due = ''; return; }
+            lists[((r.cat || 'n') === 'o') ? 'o' : 'n'].push(p);
+        });
+        ['o', 'n'].forEach(function (cat) {
+            var lst = lists[cat];
+            if (!lst.length) return;
+            var D = cat === 'o' ? (parseInt(settings.cycOld, 10) || 10) : (parseInt(settings.cycNew, 10) || 4);
+            var per = Math.max(1, Math.ceil(lst.length / D));
+            lst.forEach(function (p, i) { pages[String(p)].due = addDays(t, Math.floor(i / per)); });
+        });
+        settings.planStartDate = t;
+        settings.startOld = t;
+        settings.startNew = t;
+        settings.resetJuz = J;
+        settings.resetAt = t;
+        savePages();
+        pushUndo('صفّرت المراجعة وبدأت من الجزء ' + arNum(J), snap, 'mark', { planStart: before.planStartDate, settings: before });
+        var a = undoLoad();
+        settings.resetUndoId = (a && a[0] && a[0].id) ? a[0].id : '';
+        saveSettings();
+    }
     function renderCatchAsk() {
         var box = el('catchAsk');
         if (!box) return;
@@ -2210,6 +2265,7 @@ function rangePageBounds(cat) {
                 saveSalah();
                 return;
             }
+            if (u.extra && u.extra.settings) { Object.keys(u.extra.settings).forEach(function (k) { settings[k] = u.extra.settings[k]; }); saveSettings(); }
             if (u.extra && u.extra.planStart !== undefined) { settings.planStartDate = u.extra.planStart; saveSettings(); }
             Object.keys(u.snap).forEach(function (k) {
                 if (u.snap[k]) pages[k] = u.snap[k]; else delete pages[k];
@@ -2360,6 +2416,7 @@ function rangePageBounds(cat) {
         renderGoal();
         renderGrid();
         renderUndo();
+        renderResetCard();
         renderAch();
         renderInstall();
         renderSalah();
@@ -2702,6 +2759,15 @@ function rangePageBounds(cat) {
                 savePages();
                 render();
             });
+            return;
+        }
+        if (t.getAttribute('data-resetstart')) {
+            var selR = el('resetJuz');
+            var JR = selR ? parseInt(selR.value, 10) : (parseInt(settings.resetJuz, 10) || 3);
+            if (!JR || JR < 1 || JR > 30) return;
+            if (!confirm('تصفير كل المراجعة والبدء من الجزء ' + arNum(JR) + '؟ هيتشال أي تراكم، والمراجعة تبدأ من الجزء ' + arNum(JR) + ' والنهارده يوم ١.')) return;
+            withStableScroll(function () { resetReviewFrom(JR); render(); });
+            playChime('mark');
             return;
         }
         var rd = t.getAttribute('data-revd');
